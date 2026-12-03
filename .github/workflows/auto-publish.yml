@@ -15,6 +15,9 @@ permissions:
 jobs:
   generate:
     runs-on: ubuntu-latest
+    # tsup's dts build of the generated zod schemas exceeds Node's default heap.
+    env:
+      NODE_OPTIONS: --max-old-space-size=8192
     steps:
       - name: Checkout
         uses: actions/checkout@v4
