@@ -79,7 +79,7 @@ export type NewFundingRound = {
     /**
      * Round types to alert on. Defaults to equity-focused types when omitted. Set explicitly to include debt/grant types.
      */
-    roundTypes?: Array<'pre_seed' | 'seed' | 'angel' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'private_equity' | 'debt_financing' | 'grant' | 'convertible_note' | 'corporate_round' | 'undisclosed'> | null;
+    roundTypes?: Array<'angel' | 'convertible_note' | 'corporate_round' | 'debt_financing' | 'grant' | 'pre_seed' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j' | 'series_unknown' | 'undisclosed'> | null;
 };
 
 /**
@@ -99,7 +99,7 @@ export type FundingStageChanged = {
     /**
      * Only alert if new stage is one of these. Omit for any stage change.
      */
-    toStages?: Array<'pre_seed' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'private_equity' | 'public' | 'acquired'> | null;
+    toStages?: Array<'pre_seed' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j' | 'private_equity' | 'public' | 'acquired'> | null;
 };
 
 /**
@@ -166,6 +166,34 @@ export type JobPostingInFunction = {
      * Only alert if at least this many NEW matching postings are detected in a single check cycle. Omit for 1 (any new match).
      */
     minPostings?: number | null;
+};
+
+/**
+ * Job posting closed
+ */
+export type JobPostingClosed = {
+    /**
+     * Not used by this rule: each closed job alerts once. Omit.
+     */
+    lookbackDays?: null;
+    /**
+     * When true, this rule only fires via the fire-dummy endpoint and is skipped during normal pipeline runs.
+     */
+    isDummy?: boolean;
+    type: 'job_posting_closed';
+    entityType: 'company';
+    /**
+     * Only alert when the closed job's title contains any of these keywords. Omit for any title.
+     */
+    keywords?: Array<string> | null;
+    /**
+     * Only alert when the closed job is in any of these departments, such as Engineering or Sales. Omit for any department.
+     */
+    jobFunctions?: Array<'Accounting' | 'Administrative' | 'Advertising' | 'Analyst' | 'Art / Creative' | 'Business Development' | 'Consulting' | 'Customer Service' | 'Design' | 'Distribution' | 'Education' | 'Engineering' | 'Finance' | 'General Business' | 'Health Care Provider' | 'Human Resources' | 'Information Technology' | 'Legal' | 'Management' | 'Manufacturing' | 'Marketing' | 'Product Management' | 'Production' | 'Project Management' | 'Public Relations' | 'Purchasing' | 'Quality Assurance' | 'Research' | 'Sales' | 'Science' | 'Strategy / Planning' | 'Supply Chain' | 'Training' | 'Writing / Editing' | 'Community & Social Services' | 'Entrepreneurship' | 'Military & Protective Services' | 'Other' | 'Program & Product Management' | 'Real Estate'> | null;
+    /**
+     * Only alert for these seniority levels. Omit for any level.
+     */
+    seniorityLevels?: Array<'Internship' | 'Entry level' | 'Associate' | 'Mid-Senior level' | 'Director' | 'Executive'> | null;
 };
 
 /**
@@ -693,7 +721,7 @@ export type NewFundingRoundResponse = {
     /**
      * Round types to alert on. Defaults to equity-focused types when omitted. Set explicitly to include debt/grant types.
      */
-    roundTypes?: Array<'pre_seed' | 'seed' | 'angel' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'private_equity' | 'debt_financing' | 'grant' | 'convertible_note' | 'corporate_round' | 'undisclosed'> | null;
+    roundTypes?: Array<'angel' | 'convertible_note' | 'corporate_round' | 'debt_financing' | 'grant' | 'pre_seed' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j' | 'series_unknown' | 'undisclosed'> | null;
     /**
      * Unique rule ID. Use with removeRuleIds to delete a specific rule.
      */
@@ -717,7 +745,7 @@ export type FundingStageChangedResponse = {
     /**
      * Only alert if new stage is one of these. Omit for any stage change.
      */
-    toStages?: Array<'pre_seed' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'private_equity' | 'public' | 'acquired'> | null;
+    toStages?: Array<'pre_seed' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j' | 'private_equity' | 'public' | 'acquired'> | null;
     /**
      * Unique rule ID. Use with removeRuleIds to delete a specific rule.
      */
@@ -792,6 +820,38 @@ export type JobPostingInFunctionResponse = {
      * Only alert if at least this many NEW matching postings are detected in a single check cycle. Omit for 1 (any new match).
      */
     minPostings?: number | null;
+    /**
+     * Unique rule ID. Use with removeRuleIds to delete a specific rule.
+     */
+    id: string;
+};
+
+/**
+ * Job posting closed
+ */
+export type JobPostingClosedResponse = {
+    /**
+     * Not used by this rule: each closed job alerts once. Omit.
+     */
+    lookbackDays?: null;
+    /**
+     * When true, this rule only fires via the fire-dummy endpoint and is skipped during normal pipeline runs.
+     */
+    isDummy: boolean;
+    type: 'job_posting_closed';
+    entityType: 'company';
+    /**
+     * Only alert when the closed job's title contains any of these keywords. Omit for any title.
+     */
+    keywords?: Array<string> | null;
+    /**
+     * Only alert when the closed job is in any of these departments, such as Engineering or Sales. Omit for any department.
+     */
+    jobFunctions?: Array<'Accounting' | 'Administrative' | 'Advertising' | 'Analyst' | 'Art / Creative' | 'Business Development' | 'Consulting' | 'Customer Service' | 'Design' | 'Distribution' | 'Education' | 'Engineering' | 'Finance' | 'General Business' | 'Health Care Provider' | 'Human Resources' | 'Information Technology' | 'Legal' | 'Management' | 'Manufacturing' | 'Marketing' | 'Product Management' | 'Production' | 'Project Management' | 'Public Relations' | 'Purchasing' | 'Quality Assurance' | 'Research' | 'Sales' | 'Science' | 'Strategy / Planning' | 'Supply Chain' | 'Training' | 'Writing / Editing' | 'Community & Social Services' | 'Entrepreneurship' | 'Military & Protective Services' | 'Other' | 'Program & Product Management' | 'Real Estate'> | null;
+    /**
+     * Only alert for these seniority levels. Omit for any level.
+     */
+    seniorityLevels?: Array<'Internship' | 'Entry level' | 'Associate' | 'Mid-Senior level' | 'Director' | 'Executive'> | null;
     /**
      * Unique rule ID. Use with removeRuleIds to delete a specific rule.
      */
@@ -1351,6 +1411,10 @@ export type TrackerSignalOutput = {
      */
     linkedinUrl: string | null;
     /**
+     * The tracked company's or person's Crunchbase slug — e.g. `bill-gates` in https://www.crunchbase.com/person/bill-gates. Null when not known. For people, only set when they were added by their Crunchbase slug.
+     */
+    crunchbaseSlug?: string | null;
+    /**
      * Signal type (e.g. headcount_crossed_threshold).
      */
     type: string;
@@ -1361,7 +1425,7 @@ export type TrackerSignalOutput = {
     /**
      * Array of objects describing what changed. Shape depends on signal type.
      */
-    changeData: Array<FundingStageChange | LocationDeltaChange | CompanyLocationChange | FundingRoundChange | JobPostingChange | NewsArticleChange | LinkedInPostChange | ContactUpdateChange | PromotionChange | DemotionChange | RoleTenureChange | CompanyTenureChange | LayoffEventChange | TrackedEmployeeChange | InvestorChange | AcquisitionChange | AcceleratorChange | CertificationChange | DepartmentSizeChange | PersonReactionChange | PersonCommentChange | DepartedFromListChange | ScalarDeltaChange | PersonExperienceChange | TenureChange | NumericDeltaChange | NamedItemChange>;
+    changeData: Array<FundingStageChange | LocationDeltaChange | CompanyLocationChange | FundingRoundChange | JobPostingClosedChange | JobPostingChange | NewsArticleChange | LinkedInPostChange | ContactUpdateChange | PromotionChange | DemotionChange | RoleTenureChange | CompanyTenureChange | LayoffEventChange | TrackedEmployeeChange | InvestorChange | AcquisitionChange | AcceleratorChange | CertificationChange | DepartmentSizeChange | PersonReactionChange | PersonCommentChange | DepartedFromListChange | BaselineCapturedChange | ScalarDeltaChange | PersonExperienceChange | TenureChange | NumericDeltaChange | NamedItemChange>;
     /**
      * URLs providing proof or more information about this signal.
      */
@@ -1533,6 +1597,13 @@ export type JobPostingChange = {
      * Job posting status
      */
     status: 'active' | 'closed';
+};
+
+export type JobPostingClosedChange = JobPostingChange & {
+    /**
+     * ISO date when the job posting was seen closed
+     */
+    closedAt: string;
 };
 
 export type NewsArticleChange = {
@@ -2072,6 +2143,21 @@ export type DepartedFromListChange = {
      * Why the entity was removed — it no longer matches the list's query
      */
     reason: 'no_longer_matches';
+};
+
+export type BaselineCapturedChange = {
+    /**
+     * ID of the tracker list the entity belongs to
+     */
+    listId: string;
+    /**
+     * Name of the tracker list the entity belongs to
+     */
+    listName: string;
+    /**
+     * When the entity's first snapshot was stored. Monitoring compares against this snapshot from here on.
+     */
+    baselinedAt: string;
 };
 
 export type ScalarDeltaChange = {
@@ -4158,6 +4244,66 @@ export type GetOrgCreditsResponses = {
                         centiCreditCost: number;
                     }>;
                 };
+                intensiveWorkEmailReveal: {
+                    levels: Array<{
+                        limit?: number | null;
+                        centiCreditCost: number;
+                    }>;
+                };
+                intensivePersonalEmailReveal: {
+                    levels: Array<{
+                        limit?: number | null;
+                        centiCreditCost: number;
+                    }>;
+                };
+                intensiveAllEmailReveal: {
+                    levels: Array<{
+                        limit?: number | null;
+                        centiCreditCost: number;
+                    }>;
+                };
+                intensivePhoneReveal: {
+                    levels: Array<{
+                        limit?: number | null;
+                        centiCreditCost: number;
+                    }>;
+                };
+                intensiveCombinedReveal: {
+                    levels: Array<{
+                        limit?: number | null;
+                        centiCreditCost: number;
+                    }>;
+                };
+                ultimateWorkEmailReveal: {
+                    levels: Array<{
+                        limit?: number | null;
+                        centiCreditCost: number;
+                    }>;
+                };
+                ultimatePersonalEmailReveal: {
+                    levels: Array<{
+                        limit?: number | null;
+                        centiCreditCost: number;
+                    }>;
+                };
+                ultimateAllEmailReveal: {
+                    levels: Array<{
+                        limit?: number | null;
+                        centiCreditCost: number;
+                    }>;
+                };
+                ultimatePhoneReveal: {
+                    levels: Array<{
+                        limit?: number | null;
+                        centiCreditCost: number;
+                    }>;
+                };
+                ultimateCombinedReveal: {
+                    levels: Array<{
+                        limit?: number | null;
+                        centiCreditCost: number;
+                    }>;
+                };
                 getCompanyRevenue: {
                     levels: Array<{
                         limit?: number | null;
@@ -4567,6 +4713,18 @@ export type GetOrgCreditsResponses = {
                     }>;
                 };
                 githubRepoSearch: {
+                    levels: Array<{
+                        limit?: number | null;
+                        centiCreditCost: number;
+                    }>;
+                };
+                githubRepoForkers: {
+                    levels: Array<{
+                        limit?: number | null;
+                        centiCreditCost: number;
+                    }>;
+                };
+                companySocialProfileLookup: {
                     levels: Array<{
                         limit?: number | null;
                         centiCreditCost: number;
@@ -5887,6 +6045,337 @@ export type BuyCreditsResponses = {
 
 export type BuyCreditsResponse = BuyCreditsResponses[keyof BuyCreditsResponses];
 
+export type GetUsageStatsData = {
+    body?: never;
+    path?: never;
+    query: {
+        /**
+         * Your Fiber API key
+         */
+        apiKey: string;
+        /**
+         * Only include usage recorded on or after this timestamp (ISO 8601, interpreted as UTC, e.g. '2026-01-31' or '2026-01-31T10:00:00Z'). Omit to start from the earliest recorded usage.
+         */
+        startDate?: string | null;
+        /**
+         * Only include usage recorded on or before this timestamp (ISO 8601, interpreted as UTC; a date-only value covers that whole UTC day). Omit to include usage up to now.
+         */
+        endDate?: string | null;
+        /**
+         * Size of each time bucket. Bucket boundaries are aligned to UTC: weeks start Monday, months on the 1st. 'all' skips bucketing and returns a single row covering the whole range.
+         */
+        granularity?: 'day' | 'hour' | 'minute' | 'week' | 'month' | 'all';
+        /**
+         * Whether each bucket is one organization-wide row or split into one row per API key. When `apiKeyHash` is also set, rows are already scoped to that key, so `total` and `apiKey` produce the same rows.
+         */
+        groupBy?: 'total' | 'apiKey';
+        /**
+         * Only include usage made with the API key whose SHA-256 hash equals this value.
+         */
+        apiKeyHash?: string | null;
+    };
+    url: '/v1/usage-stats';
+};
+
+export type GetUsageStatsErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        /**
+         * The error message.
+         */
+        message: string;
+        /**
+         * Present on 402 responses. Contains a link to get more credits.
+         */
+        outOfCreditsAlert?: {
+            /**
+             * URL to top up credits or restart billing cycle to get fresh credits.
+             */
+            getMoreCreditsUrl: string;
+            /**
+             * Human-readable credits warning.
+             */
+            message: string;
+            /**
+             * Number of credits remaining in the current billing period.
+             */
+            availableCredits: number;
+        } | null;
+        [key: string]: unknown | string | {
+            /**
+             * URL to top up credits or restart billing cycle to get fresh credits.
+             */
+            getMoreCreditsUrl: string;
+            /**
+             * Human-readable credits warning.
+             */
+            message: string;
+            /**
+             * Number of credits remaining in the current billing period.
+             */
+            availableCredits: number;
+        } | null | undefined;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    422: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    429: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    500: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    503: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+};
+
+export type GetUsageStatsError = GetUsageStatsErrors[keyof GetUsageStatsErrors];
+
+export type GetUsageStatsResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        output: {
+            /**
+             * Usage buckets in ascending bucketStart order; a single unbucketed row when granularity is 'all'.
+             */
+            rows: Array<{
+                /**
+                 * Start of the time bucket (ISO 8601, UTC). Null when granularity is 'all', which returns a single unbucketed row.
+                 */
+                bucketStart?: string | null;
+                /**
+                 * The API key the usage in this row is attributed to. Null when the usage is not attributable to a single API key: unattributed dashboard and background usage, or an org-wide `groupBy: "total"` row without an `apiKeyHash` filter. Inside the object, `hash` is always present; `name`, `prefix`, and `mode` are null when the key has since been deleted.
+                 */
+                apiKeyInfo?: {
+                    /**
+                     * SHA-256 hash of the API key. Unlike the other fields here, the hash is always present — it is recorded when the key is used, so it survives even if the key has since been deleted. Use it as the stable identifier when attributing activity to keys, and as the `apiKeyHash` filter value on endpoints that accept one.
+                     */
+                    hash: string;
+                    /**
+                     * Name of the API key, as shown on your API keys page. Null when the key has since been deleted: the name is looked up from your current key list, and a deleted key is no longer on it — `hash` is the only field that still identifies it.
+                     */
+                    name?: string | null;
+                    /**
+                     * Non-secret prefix of the API key, for recognizing it at a glance. Null when the key has since been deleted, for the same reason as `name`.
+                     */
+                    prefix?: string | null;
+                    /**
+                     * Whether the key was a live or sandbox (`sk_test_...`) key. Null when the key has since been deleted, for the same reason as `name`.
+                     */
+                    mode?: 'LIVE' | 'TEST' | null;
+                } | null;
+                /**
+                 * Credits charged to your balance by the calls in this bucket.
+                 */
+                creditsCharged: number;
+                /**
+                 * Credits refunded back to your balance within this bucket.
+                 */
+                creditsRefunded: number;
+                /**
+                 * Number of distinct API calls recorded in this bucket.
+                 */
+                requestCount: number;
+            }>;
+        };
+        chargeInfo: {
+            method: 'charged-now';
+            creditsCharged: number;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'charging-later';
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'charged-for-async-process';
+            creditsCharged: number;
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'free';
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'credits-refunded';
+            creditsRefunded: number;
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        };
+        /**
+         * Warnings about extraneous fields in request
+         */
+        warnings?: Array<{
+            /**
+             * Full path to extraneous field (e.g., 'searchParams.ExtraField')
+             */
+            field: string;
+            /**
+             * Warning message
+             */
+            message: string;
+        }> | null;
+        /**
+         * Tips, recommendations, and suggestions for using this API effectively.
+         */
+        advice?: Array<string> | null;
+    };
+};
+
+export type GetUsageStatsResponse = GetUsageStatsResponses[keyof GetUsageStatsResponses];
+
 export type CardsAttachData = {
     body: {
         /**
@@ -6155,6 +6644,365 @@ export type CardsAttachResponses = {
 };
 
 export type CardsAttachResponse = CardsAttachResponses[keyof CardsAttachResponses];
+
+export type GetBillingHistoryData = {
+    body?: never;
+    path?: never;
+    query: {
+        /**
+         * Your Fiber API key
+         */
+        apiKey: string;
+        /**
+         * Only include purchases recorded on or after this date (ISO 8601, e.g. '2026-01-31'). Omit to start from the earliest purchase.
+         */
+        startDate?: string | null;
+        /**
+         * Only include purchases recorded on or before this date (ISO 8601, e.g. '2026-01-31'). Omit to include purchases up to now.
+         */
+        endDate?: string | null;
+    };
+    url: '/v1/billing-history';
+};
+
+export type GetBillingHistoryErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        /**
+         * The error message.
+         */
+        message: string;
+        /**
+         * Present on 402 responses. Contains a link to get more credits.
+         */
+        outOfCreditsAlert?: {
+            /**
+             * URL to top up credits or restart billing cycle to get fresh credits.
+             */
+            getMoreCreditsUrl: string;
+            /**
+             * Human-readable credits warning.
+             */
+            message: string;
+            /**
+             * Number of credits remaining in the current billing period.
+             */
+            availableCredits: number;
+        } | null;
+        [key: string]: unknown | string | {
+            /**
+             * URL to top up credits or restart billing cycle to get fresh credits.
+             */
+            getMoreCreditsUrl: string;
+            /**
+             * Human-readable credits warning.
+             */
+            message: string;
+            /**
+             * Number of credits remaining in the current billing period.
+             */
+            availableCredits: number;
+        } | null | undefined;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    422: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    429: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    500: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    503: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+};
+
+export type GetBillingHistoryError = GetBillingHistoryErrors[keyof GetBillingHistoryErrors];
+
+export type GetBillingHistoryResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        output: {
+            /**
+             * Purchase history, newest first.
+             */
+            entries: Array<{
+                /**
+                 * Whether the purchase succeeded. Failed purchases carry `failureReason` and the amount they attempted to charge instead of the payment IDs.
+                 */
+                success: true;
+                /**
+                 * When the purchase was recorded (ISO 8601, UTC).
+                 */
+                purchasedAt: string;
+                /**
+                 * What kind of purchase this was.
+                 */
+                purchaseType: 'topup' | 'autoTopup' | 'subscription';
+                /**
+                 * The credits this purchase grants (for a subscription entry, the plan allotment for that cycle). Confirm it was granted via `creditStatus`.
+                 */
+                creditsAdded: number;
+                /**
+                 * The amount actually paid, in US cents (USD). Null when the amount could not be retrieved for this entry — use the payment IDs to corroborate the exact charge.
+                 */
+                pricePaidCents?: number | null;
+                /**
+                 * Whether the charge has settled ('PAID') or is still in flight ('NOT_STARTED'). Null for subscription cycles, where the charge is confirmed by the invoice instead.
+                 */
+                paymentStatus?: 'NOT_STARTED' | 'PAID' | null;
+                /**
+                 * Whether the credits from this purchase were granted. Null for subscription cycles, which grant credits at period start.
+                 */
+                creditStatus?: 'NOT_STARTED' | 'CREDITS_GRANTED' | 'FAILED' | null;
+                /**
+                 * Payment intent ID for a one-off top-up (starts with 'pi_'). Null when the charge has not settled yet.
+                 */
+                stripePaymentIntentId?: string | null;
+                /**
+                 * Invoice ID for a subscription cycle (starts with 'in_').
+                 */
+                stripeInvoiceId?: string | null;
+                /**
+                 * Subscription ID the cycle belongs to (starts with 'sub_').
+                 */
+                stripeSubscriptionId?: string | null;
+            } | {
+                /**
+                 * Whether the purchase succeeded. Failed purchases carry `failureReason` and the amount they attempted to charge instead of the payment IDs.
+                 */
+                success: false;
+                /**
+                 * When the purchase was recorded (ISO 8601, UTC).
+                 */
+                purchasedAt: string;
+                /**
+                 * What kind of purchase this was.
+                 */
+                purchaseType: 'topup' | 'autoTopup';
+                /**
+                 * The credits this purchase granted. Usually 0 for a failed purchase — `creditStatus` tells you whether credits were still granted.
+                 */
+                creditsAdded: number;
+                /**
+                 * The amount this purchase attempted to charge, in US cents (USD). Nothing was charged.
+                 */
+                attemptedPriceCents: number;
+                /**
+                 * A failed purchase moves no money.
+                 */
+                pricePaidCents: 0;
+                /**
+                 * Why the payment failed, as a short machine-readable code (for example 'card_declined', 'insufficient_funds', or 'all_methods_failed'). Null when no reason was recorded.
+                 */
+                failureReason?: string | null;
+                /**
+                 * The charge failed; see `failureReason`.
+                 */
+                paymentStatus: 'FAILED';
+                /**
+                 * Whether credits from this failed purchase were granted.
+                 */
+                creditStatus: 'NOT_STARTED' | 'CREDITS_GRANTED' | 'FAILED';
+            }>;
+        };
+        chargeInfo: {
+            method: 'charged-now';
+            creditsCharged: number;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'charging-later';
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'charged-for-async-process';
+            creditsCharged: number;
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'free';
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'credits-refunded';
+            creditsRefunded: number;
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        };
+        /**
+         * Warnings about extraneous fields in request
+         */
+        warnings?: Array<{
+            /**
+             * Full path to extraneous field (e.g., 'searchParams.ExtraField')
+             */
+            field: string;
+            /**
+             * Warning message
+             */
+            message: string;
+        }> | null;
+        /**
+         * Tips, recommendations, and suggestions for using this API effectively.
+         */
+        advice?: Array<string> | null;
+    };
+};
+
+export type GetBillingHistoryResponse = GetBillingHistoryResponses[keyof GetBillingHistoryResponses];
 
 export type GetAllApiKeysData = {
     body: {
@@ -8683,6 +9531,39 @@ export type ListApiRequestsResponses = {
                  * The input you sent with this call.
                  */
                 request?: unknown;
+                /**
+                 * Identifier that ties this request to its billing records — every charge and refund recorded for this call carries it. Quote it when reconciling your credit balance against individual requests. Null when the call never went through billing (free endpoints, or calls rejected before billing ran).
+                 */
+                groupCallId?: string | null;
+                /**
+                 * Credits this request charged, in credits. Null when no billing record exists for the call (see `groupCallId`).
+                 */
+                creditsCharged?: number | null;
+                /**
+                 * Credits refunded for this request, in credits, when a refund was issued against it. Null when no refund was recorded.
+                 */
+                creditsRefunded?: number | null;
+                /**
+                 * The API key that made this request. Null only when the request was rejected before authentication completed, so no key was involved. Inside the object, `hash` is always present; `name`, `prefix`, and `mode` are null when the key has since been deleted.
+                 */
+                apiKeyInfo?: {
+                    /**
+                     * SHA-256 hash of the API key. Unlike the other fields here, the hash is always present — it is recorded when the key is used, so it survives even if the key has since been deleted. Use it as the stable identifier when attributing activity to keys, and as the `apiKeyHash` filter value on endpoints that accept one.
+                     */
+                    hash: string;
+                    /**
+                     * Name of the API key, as shown on your API keys page. Null when the key has since been deleted: the name is looked up from your current key list, and a deleted key is no longer on it — `hash` is the only field that still identifies it.
+                     */
+                    name?: string | null;
+                    /**
+                     * Non-secret prefix of the API key, for recognizing it at a glance. Null when the key has since been deleted, for the same reason as `name`.
+                     */
+                    prefix?: string | null;
+                    /**
+                     * Whether the key was a live or sandbox (`sk_test_...`) key. Null when the key has since been deleted, for the same reason as `name`.
+                     */
+                    mode?: 'LIVE' | 'TEST' | null;
+                } | null;
             }>;
             /**
              * The pagination cursor for the next page of results. Null if there are no more results.
@@ -9029,6 +9910,39 @@ export type DownloadApiRequestsResponses = {
                  * The input you sent with this call.
                  */
                 request?: unknown;
+                /**
+                 * Identifier that ties this request to its billing records — every charge and refund recorded for this call carries it. Quote it when reconciling your credit balance against individual requests. Null when the call never went through billing (free endpoints, or calls rejected before billing ran).
+                 */
+                groupCallId?: string | null;
+                /**
+                 * Credits this request charged, in credits. Null when no billing record exists for the call (see `groupCallId`).
+                 */
+                creditsCharged?: number | null;
+                /**
+                 * Credits refunded for this request, in credits, when a refund was issued against it. Null when no refund was recorded.
+                 */
+                creditsRefunded?: number | null;
+                /**
+                 * The API key that made this request. Null only when the request was rejected before authentication completed, so no key was involved. Inside the object, `hash` is always present; `name`, `prefix`, and `mode` are null when the key has since been deleted.
+                 */
+                apiKeyInfo?: {
+                    /**
+                     * SHA-256 hash of the API key. Unlike the other fields here, the hash is always present — it is recorded when the key is used, so it survives even if the key has since been deleted. Use it as the stable identifier when attributing activity to keys, and as the `apiKeyHash` filter value on endpoints that accept one.
+                     */
+                    hash: string;
+                    /**
+                     * Name of the API key, as shown on your API keys page. Null when the key has since been deleted: the name is looked up from your current key list, and a deleted key is no longer on it — `hash` is the only field that still identifies it.
+                     */
+                    name?: string | null;
+                    /**
+                     * Non-secret prefix of the API key, for recognizing it at a glance. Null when the key has since been deleted, for the same reason as `name`.
+                     */
+                    prefix?: string | null;
+                    /**
+                     * Whether the key was a live or sandbox (`sk_test_...`) key. Null when the key has since been deleted, for the same reason as `name`.
+                     */
+                    mode?: 'LIVE' | 'TEST' | null;
+                } | null;
             }>;
             /**
              * True when more than 5000 matching requests exist. Narrow `from`/`to` and retry.
@@ -13779,6 +14693,13 @@ export type PollBatchLiveEnrichResponses = {
                         title?: string | null;
                         date_published?: string | null;
                     }> | null;
+                    awards?: Array<{
+                        title?: string | null;
+                        summary?: string | null;
+                        linkedin_company_id?: string | null;
+                        company_name?: string | null;
+                        date?: string | null;
+                    }> | null;
                     certifications?: Array<{
                         title?: string | null;
                         credential_id?: string | null;
@@ -13801,6 +14722,7 @@ export type PollBatchLiveEnrichResponses = {
                         field_of_study_id?: string | null;
                         field_of_study_name?: string | null;
                         degree?: string | null;
+                        degree_level?: 'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate' | null;
                         grade?: string | null;
                         start_date?: string | null;
                         end_date?: string | null;
@@ -13891,6 +14813,12 @@ export type PollBatchLiveEnrichResponses = {
                     primary_slug: string;
                     slugs?: Array<string> | null;
                     summary?: string | null;
+                    test_scores?: Array<{
+                        test_date?: string | null;
+                        test_description?: string | null;
+                        test_name?: string | null;
+                        test_score?: string | null;
+                    }> | null;
                     url?: string | null;
                     user_id?: string | null;
                     volunteering?: Array<{
@@ -13940,6 +14868,7 @@ export type PollBatchLiveEnrichResponses = {
                         }> | null;
                     } | null;
                     is_top_voice?: boolean | null;
+                    pronouns?: string | null;
                     current_job?: {
                         linkedin_company_id?: string | null;
                         is_current?: boolean | null;
@@ -13993,6 +14922,7 @@ export type PollBatchLiveEnrichResponses = {
                         field_of_study_id?: string | null;
                         field_of_study_name?: string | null;
                         degree?: string | null;
+                        degree_level?: 'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate' | null;
                         grade?: string | null;
                         start_date?: string | null;
                         end_date?: string | null;
@@ -16292,7 +17222,7 @@ export type GithubLookupPollResponses = {
 
 export type GithubLookupPollResponse = GithubLookupPollResponses[keyof GithubLookupPollResponses];
 
-export type LookalikesPollData = {
+export type LookalikesBulkPollData = {
     body: {
         /**
          * Your Fiber API key
@@ -16305,10 +17235,10 @@ export type LookalikesPollData = {
     };
     path?: never;
     query?: never;
-    url: '/v1/lookalikes/poll';
+    url: '/v1/lookalikes/bulk/poll';
 };
 
-export type LookalikesPollErrors = {
+export type LookalikesBulkPollErrors = {
     /**
      * Default Response
      */
@@ -16431,9 +17361,9 @@ export type LookalikesPollErrors = {
     };
 };
 
-export type LookalikesPollError = LookalikesPollErrors[keyof LookalikesPollErrors];
+export type LookalikesBulkPollError = LookalikesBulkPollErrors[keyof LookalikesBulkPollErrors];
 
-export type LookalikesPollResponses = {
+export type LookalikesBulkPollResponses = {
     /**
      * Default Response
      */
@@ -16460,11 +17390,11 @@ export type LookalikesPollResponses = {
                  */
                 bucketsFound: number;
                 /**
-                 * Candidates selected for grading across all groupings.
+                 * Candidate companies found across all groupings.
                  */
                 candidatesFound: number;
                 /**
-                 * Candidates graded so far, out of candidatesFound.
+                 * Candidates reviewed so far, out of candidatesFound.
                  */
                 reviewsCompleted: number;
             };
@@ -16477,7 +17407,20 @@ export type LookalikesPollResponses = {
              */
             unresolvedDomains: Array<string>;
             /**
-             * Company groupings. Each grouping's graded findings appear when the run completes.
+             * Inputs that were matched through the domain they now redirect to, for example after a company renamed its website. These inputs did contribute to the results; they are listed so you can confirm the match.
+             */
+            redirectedDomains: Array<{
+                /**
+                 * The input exactly as you submitted it (it may be a URL rather than a bare domain), so you can match it against your own list.
+                 */
+                submittedInput: string;
+                /**
+                 * The domain the company was matched on.
+                 */
+                matchedDomain: string;
+            }>;
+            /**
+             * Company groupings. Each grouping's lookalikes appear when the run completes.
              */
             buckets: Array<{
                 /**
@@ -16493,7 +17436,7 @@ export type LookalikesPollResponses = {
                  */
                 memberCompanyNames: Array<string>;
                 /**
-                 * Graded lookalike companies for this grouping, best first.
+                 * Lookalike companies for this grouping, best first.
                  */
                 findings: Array<{
                     /**
@@ -16505,7 +17448,7 @@ export type LookalikesPollResponses = {
                      */
                     domain?: string | null;
                     /**
-                     * How closely this company resembles the bucket's companies (1-10; higher is more similar).
+                     * How closely this company resembles the companies you asked about (1-10; higher is more similar).
                      */
                     similarityScore: number;
                     /**
@@ -16517,7 +17460,7 @@ export type LookalikesPollResponses = {
                      */
                     matchConfidence: 'stretch' | 'likely' | 'definite';
                     /**
-                     * Why this company was selected, referencing the patterns in your input list.
+                     * Why this company is a match for the companies you asked about.
                      */
                     rationale: string;
                 }>;
@@ -16650,9 +17593,9 @@ export type LookalikesPollResponses = {
     };
 };
 
-export type LookalikesPollResponse = LookalikesPollResponses[keyof LookalikesPollResponses];
+export type LookalikesBulkPollResponse = LookalikesBulkPollResponses[keyof LookalikesBulkPollResponses];
 
-export type LookalikesExportCsvData = {
+export type LookalikesBulkExportCsvData = {
     body: {
         /**
          * Your Fiber API key
@@ -16665,10 +17608,10 @@ export type LookalikesExportCsvData = {
     };
     path?: never;
     query?: never;
-    url: '/v1/lookalikes/export-csv';
+    url: '/v1/lookalikes/bulk/export-csv';
 };
 
-export type LookalikesExportCsvErrors = {
+export type LookalikesBulkExportCsvErrors = {
     /**
      * Default Response
      */
@@ -16791,9 +17734,9 @@ export type LookalikesExportCsvErrors = {
     };
 };
 
-export type LookalikesExportCsvError = LookalikesExportCsvErrors[keyof LookalikesExportCsvErrors];
+export type LookalikesBulkExportCsvError = LookalikesBulkExportCsvErrors[keyof LookalikesBulkExportCsvErrors];
 
-export type LookalikesExportCsvResponses = {
+export type LookalikesBulkExportCsvResponses = {
     /**
      * Default Response
      */
@@ -16804,7 +17747,7 @@ export type LookalikesExportCsvResponses = {
              */
             filename: string;
             /**
-             * The graded target list as CSV text with a header row. Columns: bucket, rank_in_bucket, domain, name, similarity_score, opportunity_score, match_confidence, why_this_target.
+             * The lookalike list as CSV text with a header row. Columns: bucket, rank_in_bucket, domain, name, similarity_score, opportunity_score, match_confidence, why_this_target.
              */
             csv: string;
         };
@@ -16931,7 +17874,7 @@ export type LookalikesExportCsvResponses = {
     };
 };
 
-export type LookalikesExportCsvResponse = LookalikesExportCsvResponses[keyof LookalikesExportCsvResponses];
+export type LookalikesBulkExportCsvResponse = LookalikesBulkExportCsvResponses[keyof LookalikesBulkExportCsvResponses];
 
 export type GithubToLinkedInPollingData = {
     body: {
@@ -27982,6 +28925,296 @@ export type DeleteAudienceResponses = {
 
 export type DeleteAudienceResponse = DeleteAudienceResponses[keyof DeleteAudienceResponses];
 
+export type UpdateAudienceData = {
+    body: {
+        /**
+         * Your Fiber API key
+         */
+        apiKey: string;
+        /**
+         * The new name for the audience. Leading and trailing whitespace is removed. Names do not need to be unique.
+         */
+        name: string;
+    };
+    path: {
+        /**
+         * The unique ID of the audience.
+         */
+        audienceId: string;
+    };
+    query?: never;
+    url: '/v1/audiences/{audienceId}';
+};
+
+export type UpdateAudienceErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        /**
+         * The error message.
+         */
+        message: string;
+        /**
+         * Present on 402 responses. Contains a link to get more credits.
+         */
+        outOfCreditsAlert?: {
+            /**
+             * URL to top up credits or restart billing cycle to get fresh credits.
+             */
+            getMoreCreditsUrl: string;
+            /**
+             * Human-readable credits warning.
+             */
+            message: string;
+            /**
+             * Number of credits remaining in the current billing period.
+             */
+            availableCredits: number;
+        } | null;
+        [key: string]: unknown | string | {
+            /**
+             * URL to top up credits or restart billing cycle to get fresh credits.
+             */
+            getMoreCreditsUrl: string;
+            /**
+             * Human-readable credits warning.
+             */
+            message: string;
+            /**
+             * Number of credits remaining in the current billing period.
+             */
+            availableCredits: number;
+        } | null | undefined;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    422: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    429: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    500: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    503: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+};
+
+export type UpdateAudienceError = UpdateAudienceErrors[keyof UpdateAudienceErrors];
+
+export type UpdateAudienceResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        output: {
+            /**
+             * The unique ID of the audience.
+             */
+            audienceId: string;
+            /**
+             * The updated name of the audience.
+             */
+            name: string;
+            /**
+             * The timestamp when the audience was last updated.
+             */
+            updatedAt: string;
+        };
+        chargeInfo: {
+            method: 'charged-now';
+            creditsCharged: number;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'charging-later';
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'charged-for-async-process';
+            creditsCharged: number;
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'free';
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'credits-refunded';
+            creditsRefunded: number;
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        };
+        /**
+         * Warnings about extraneous fields in request
+         */
+        warnings?: Array<{
+            /**
+             * Full path to extraneous field (e.g., 'searchParams.ExtraField')
+             */
+            field: string;
+            /**
+             * Warning message
+             */
+            message: string;
+        }> | null;
+        /**
+         * Tips, recommendations, and suggestions for using this API effectively.
+         */
+        advice?: Array<string> | null;
+    };
+};
+
+export type UpdateAudienceResponse = UpdateAudienceResponses[keyof UpdateAudienceResponses];
+
 export type ListAudiencesData = {
     body?: never;
     path?: never;
@@ -29324,6 +30557,31 @@ export type UpdateAudienceSearchParamsData = {
                     year: number;
                 }> | null;
             } | null;
+            vestingSchedule?: {
+                scope?: 'main' | 'any' | null;
+                shapes?: Array<'frontloaded' | 'backloaded' | 'even' | 'erratic'> | null;
+                totalYears?: {
+                    lowerBound?: number | null;
+                    upperBound?: number | null;
+                } | null;
+                cadences?: Array<'annually' | 'semi-annually' | 'quarterly' | 'monthly' | 'other' | 'mixed'> | null;
+                hasOneYearCliff?: boolean | null;
+            } | null;
+            salaries?: {
+                jobFamilySlugs?: Array<string> | null;
+                medianTotalCompensationUsd?: {
+                    lowerBound?: number | null;
+                    upperBound?: number | null;
+                } | null;
+                maxLevelTotalCompensationUsd?: {
+                    lowerBound?: number | null;
+                    upperBound?: number | null;
+                } | null;
+                minLevelTotalCompensationUsd?: {
+                    lowerBound?: number | null;
+                    upperBound?: number | null;
+                } | null;
+            } | null;
             jobPostingsV2?: {
                 anyOf?: Array<{
                     jobPostingStatus?: 'active' | 'closed' | 'either' | null;
@@ -30289,6 +31547,206 @@ export type UpdateAudienceSearchParamsData = {
                 allOf?: Array<string> | null;
                 noneOf?: Array<string> | null;
             } | null;
+            fundingRoundsV2?: {
+                anyOf?: Array<{
+                    roundTypes?: {
+                        anyOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                        noneOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                    } | null;
+                    roundDate?: {
+                        strategy: 'absolute';
+                        range?: {
+                            lowerBound?: string | null;
+                            upperBound?: string | null;
+                        } | null;
+                    } | {
+                        strategy: 'relative';
+                        window?: {
+                            method: 'within';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        } | {
+                            method: 'calendar';
+                            which: 'current' | 'previous';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                        } | null;
+                    } | null;
+                    investors?: {
+                        anyOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                        allOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                        noneOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                    } | null;
+                }> | null;
+                allOf?: Array<{
+                    roundTypes?: {
+                        anyOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                        noneOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                    } | null;
+                    roundDate?: {
+                        strategy: 'absolute';
+                        range?: {
+                            lowerBound?: string | null;
+                            upperBound?: string | null;
+                        } | null;
+                    } | {
+                        strategy: 'relative';
+                        window?: {
+                            method: 'within';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        } | {
+                            method: 'calendar';
+                            which: 'current' | 'previous';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                        } | null;
+                    } | null;
+                    investors?: {
+                        anyOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                        allOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                        noneOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                    } | null;
+                }> | null;
+                noneOf?: Array<{
+                    roundTypes?: {
+                        anyOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                        noneOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                    } | null;
+                    roundDate?: {
+                        strategy: 'absolute';
+                        range?: {
+                            lowerBound?: string | null;
+                            upperBound?: string | null;
+                        } | null;
+                    } | {
+                        strategy: 'relative';
+                        window?: {
+                            method: 'within';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        } | {
+                            method: 'calendar';
+                            which: 'current' | 'previous';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                        } | null;
+                    } | null;
+                    investors?: {
+                        anyOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                        allOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                        noneOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                    } | null;
+                }> | null;
+            } | null;
             revenueRangeUSD?: {
                 lowerBound?: number | null;
                 upperBound?: number | null;
@@ -30356,7 +31814,7 @@ export type UpdateAudienceSearchParamsData = {
                 noneOf?: Array<'raised-from-top-vc' | 'is-government' | 'is-school' | 'venture-backed-startup'> | null;
             } | null;
             /**
-             * Filter companies by the industries they are tagged with on LinkedIn. To get the list of valid values, each with its company count, use the `getIndustries` endpoint (`GET /v1/enums/industries`), and hide values with very small counts from your filter UI, since a value with only a handful of companies behind it is a no-op filter. Values must match the enum exactly — a misspelled or retired value returns zero results with no error or warning. This filter matches LinkedIn's own industry tags, which are narrow and granular. For broader matching use `industriesV2` (Fiber's standardized categories, listed as `fiberIndustries` in the same response) or `crunchbaseCategories` / `crunchbaseCategoryGroups` for Crunchbase's taxonomy — the three are separate classifications and are not interchangeable.
+             * Filter companies by the industries they are tagged with on LinkedIn. To get the list of valid values, each with its company count, use the `getIndustries` endpoint (`GET /v1/enums/industries`), and hide values with very small counts from your filter UI, since a value with only a handful of companies behind it is a no-op filter. This filter matches LinkedIn's own industry tags, which are narrow and granular. For broader matching use `industriesV2` (Fiber's standardized categories, listed as `fiberIndustries` in the same response) or `crunchbaseCategories` / `crunchbaseCategoryGroups` for Crunchbase's taxonomy — the three are separate classifications and are not interchangeable.
              */
             linkedinIndustries?: {
                 anyOf?: Array<string> | null;
@@ -30512,6 +31970,9 @@ export type UpdateAudienceSearchParamsData = {
                 } | {
                     identifier: 'linkedin-user-id';
                     user_id: string;
+                } | {
+                    identifier: 'crunchbase-slug';
+                    crunchbase_slug: string;
                 }> | null;
                 noneOf?: Array<{
                     identifier: 'linkedin-slug';
@@ -30522,6 +31983,9 @@ export type UpdateAudienceSearchParamsData = {
                 } | {
                     identifier: 'linkedin-user-id';
                     user_id: string;
+                } | {
+                    identifier: 'crunchbase-slug';
+                    crunchbase_slug: string;
                 }> | null;
             } | null;
             startedInRole?: {
@@ -30769,8 +32233,8 @@ export type UpdateAudienceSearchParamsData = {
                     } | {
                         method: 'level';
                         criteria: {
-                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                         };
                     } | null;
                     fieldOfStudy?: {
@@ -30895,8 +32359,8 @@ export type UpdateAudienceSearchParamsData = {
                     } | {
                         method: 'level';
                         criteria: {
-                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                         };
                     } | null;
                     fieldOfStudy?: {
@@ -31338,8 +32802,8 @@ export type UpdateAudienceSearchParamsData = {
                     } | {
                         method: 'level';
                         criteria: {
-                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                         };
                     } | null;
                     schoolNameKeywords?: {
@@ -31472,8 +32936,8 @@ export type UpdateAudienceSearchParamsData = {
                     } | {
                         method: 'level';
                         criteria: {
-                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                         };
                     } | null;
                     schoolNameKeywords?: {
@@ -33785,6 +35249,31 @@ export type CompanySearchData = {
                     year: number;
                 }> | null;
             } | null;
+            vestingSchedule?: {
+                scope?: 'main' | 'any' | null;
+                shapes?: Array<'frontloaded' | 'backloaded' | 'even' | 'erratic'> | null;
+                totalYears?: {
+                    lowerBound?: number | null;
+                    upperBound?: number | null;
+                } | null;
+                cadences?: Array<'annually' | 'semi-annually' | 'quarterly' | 'monthly' | 'other' | 'mixed'> | null;
+                hasOneYearCliff?: boolean | null;
+            } | null;
+            salaries?: {
+                jobFamilySlugs?: Array<string> | null;
+                medianTotalCompensationUsd?: {
+                    lowerBound?: number | null;
+                    upperBound?: number | null;
+                } | null;
+                maxLevelTotalCompensationUsd?: {
+                    lowerBound?: number | null;
+                    upperBound?: number | null;
+                } | null;
+                minLevelTotalCompensationUsd?: {
+                    lowerBound?: number | null;
+                    upperBound?: number | null;
+                } | null;
+            } | null;
             jobPostingsV2?: {
                 anyOf?: Array<{
                     jobPostingStatus?: 'active' | 'closed' | 'either' | null;
@@ -34750,6 +36239,206 @@ export type CompanySearchData = {
                 allOf?: Array<string> | null;
                 noneOf?: Array<string> | null;
             } | null;
+            fundingRoundsV2?: {
+                anyOf?: Array<{
+                    roundTypes?: {
+                        anyOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                        noneOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                    } | null;
+                    roundDate?: {
+                        strategy: 'absolute';
+                        range?: {
+                            lowerBound?: string | null;
+                            upperBound?: string | null;
+                        } | null;
+                    } | {
+                        strategy: 'relative';
+                        window?: {
+                            method: 'within';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        } | {
+                            method: 'calendar';
+                            which: 'current' | 'previous';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                        } | null;
+                    } | null;
+                    investors?: {
+                        anyOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                        allOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                        noneOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                    } | null;
+                }> | null;
+                allOf?: Array<{
+                    roundTypes?: {
+                        anyOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                        noneOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                    } | null;
+                    roundDate?: {
+                        strategy: 'absolute';
+                        range?: {
+                            lowerBound?: string | null;
+                            upperBound?: string | null;
+                        } | null;
+                    } | {
+                        strategy: 'relative';
+                        window?: {
+                            method: 'within';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        } | {
+                            method: 'calendar';
+                            which: 'current' | 'previous';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                        } | null;
+                    } | null;
+                    investors?: {
+                        anyOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                        allOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                        noneOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                    } | null;
+                }> | null;
+                noneOf?: Array<{
+                    roundTypes?: {
+                        anyOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                        noneOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                    } | null;
+                    roundDate?: {
+                        strategy: 'absolute';
+                        range?: {
+                            lowerBound?: string | null;
+                            upperBound?: string | null;
+                        } | null;
+                    } | {
+                        strategy: 'relative';
+                        window?: {
+                            method: 'within';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        } | {
+                            method: 'calendar';
+                            which: 'current' | 'previous';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                        } | null;
+                    } | null;
+                    investors?: {
+                        anyOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                        allOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                        noneOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                    } | null;
+                }> | null;
+            } | null;
             revenueRangeUSD?: {
                 lowerBound?: number | null;
                 upperBound?: number | null;
@@ -34817,7 +36506,7 @@ export type CompanySearchData = {
                 noneOf?: Array<'raised-from-top-vc' | 'is-government' | 'is-school' | 'venture-backed-startup'> | null;
             } | null;
             /**
-             * Filter companies by the industries they are tagged with on LinkedIn. To get the list of valid values, each with its company count, use the `getIndustries` endpoint (`GET /v1/enums/industries`), and hide values with very small counts from your filter UI, since a value with only a handful of companies behind it is a no-op filter. Values must match the enum exactly — a misspelled or retired value returns zero results with no error or warning. This filter matches LinkedIn's own industry tags, which are narrow and granular. For broader matching use `industriesV2` (Fiber's standardized categories, listed as `fiberIndustries` in the same response) or `crunchbaseCategories` / `crunchbaseCategoryGroups` for Crunchbase's taxonomy — the three are separate classifications and are not interchangeable.
+             * Filter companies by the industries they are tagged with on LinkedIn. To get the list of valid values, each with its company count, use the `getIndustries` endpoint (`GET /v1/enums/industries`), and hide values with very small counts from your filter UI, since a value with only a handful of companies behind it is a no-op filter. This filter matches LinkedIn's own industry tags, which are narrow and granular. For broader matching use `industriesV2` (Fiber's standardized categories, listed as `fiberIndustries` in the same response) or `crunchbaseCategories` / `crunchbaseCategoryGroups` for Crunchbase's taxonomy — the three are separate classifications and are not interchangeable.
              */
             linkedinIndustries?: {
                 anyOf?: Array<string> | null;
@@ -34847,6 +36536,10 @@ export type CompanySearchData = {
          * When true, returns an estimated total count of matching companies in the response and charges one additional count credit. The count does not account for exclusion lists.
          */
         includeCount?: boolean | null;
+        /**
+         * When true, each company also carries a `matches` block with a capped sample of the people and job postings behind its filters, plus the total count.
+         */
+        includeMatches?: boolean | null;
     };
     path?: never;
     query?: never;
@@ -35027,6 +36720,45 @@ export type CompanySearchResponses = {
                     list: 'fortune-500-usa' | 'forbes-global-2000';
                     year: number;
                     rank: number;
+                }> | null;
+                vesting_schedules?: Array<{
+                    variant: string;
+                    stock_type?: string | null;
+                    total_years: number;
+                    has_one_year_cliff?: boolean | null;
+                    notes?: string | null;
+                    years: Array<{
+                        year: number;
+                        percent_of_grant: number;
+                        cadence: 'annually' | 'semi-annually' | 'quarterly' | 'monthly' | 'other';
+                        vesting_events_per_year: number;
+                        percent_per_vesting_event: number;
+                    }>;
+                    shape: 'frontloaded' | 'backloaded' | 'even' | 'erratic';
+                    cadence: 'annually' | 'semi-annually' | 'quarterly' | 'monthly' | 'other' | 'mixed';
+                    max_percent_per_year: number;
+                    min_percent_per_year: number;
+                }> | null;
+                salary_levels?: Array<{
+                    name: string;
+                    slug: string;
+                    median_total_compensation_usd?: number | null;
+                    submissions_last_24_months?: number | null;
+                    titles: Array<{
+                        name: string;
+                        slug?: string | null;
+                        total_compensation_usd?: number | null;
+                        submission_count?: number | null;
+                    }>;
+                    levels: Array<{
+                        name: string;
+                        slug: string;
+                        order: number;
+                        total_compensation_usd: number;
+                        submission_count?: number | null;
+                    }>;
+                    min_level_total_compensation_usd?: number | null;
+                    max_level_total_compensation_usd?: number | null;
                 }> | null;
                 founded_on_consensus?: string | null;
                 github_usernames?: Array<string> | null;
@@ -37077,9 +38809,104 @@ export type CompanySearchResponses = {
                     marketing?: Array<string> | null;
                     payment?: Array<string> | null;
                 } | null;
+                /**
+                 * The people and job postings that made this company match. Only returned when `includeMatches` is true.
+                 */
+                matches?: {
+                    /**
+                     * One entry per rule in `searchParams.employees.rules`, in the same order. Null when the search has no employees filter.
+                     */
+                    employee_rules?: Array<{
+                        /**
+                         * Position of the rule in `searchParams.employees.rules` that these matches belong to, starting at 0.
+                         */
+                        rule_index: number;
+                        /**
+                         * How many people at this company satisfy the rule. Null when the rule has no countable people: it asks that all or none of the employees match, or the company was returned through an OR joiner without matching this rule.
+                         */
+                        total_count?: {
+                            /**
+                             * Number of matches found.
+                             */
+                            count: number;
+                            /**
+                             * True when more matches exist than were counted, so `count` is a minimum.
+                             */
+                            is_lower_bound: boolean;
+                        } | null;
+                        /**
+                         * A capped sample of the matching people, most recent start first.
+                         */
+                        people: Array<{
+                            /**
+                             * LinkedIn profile URL of the person.
+                             */
+                            linkedin_url?: string | null;
+                            /**
+                             * Full name of the person.
+                             */
+                            name?: string | null;
+                            /**
+                             * Title of the person's matching role at this company.
+                             */
+                            title?: string | null;
+                            /**
+                             * When the person's matching role at this company started.
+                             */
+                            start_date?: string | null;
+                            /**
+                             * How precise `start_date` is. "month" means the month and year are known. "year" means only the year is known, so `start_date` is set to January 1 of that year. Null if unknown.
+                             */
+                            start_date_precision?: 'year' | 'month' | null;
+                        }>;
+                    }> | null;
+                    /**
+                     * The postings behind `searchParams.jobPostingsV2`. Null when the search has no job postings filter.
+                     */
+                    job_postings?: {
+                        /**
+                         * How many postings at this company satisfy the filter.
+                         */
+                        total_count: {
+                            /**
+                             * Number of matches found.
+                             */
+                            count: number;
+                            /**
+                             * True when more matches exist than were counted, so `count` is a minimum.
+                             */
+                            is_lower_bound: boolean;
+                        };
+                        /**
+                         * A capped sample of the matching postings, newest first.
+                         */
+                        postings: Array<{
+                            /**
+                             * Unique job identifier
+                             */
+                            job_id: string;
+                            /**
+                             * Job title/position
+                             */
+                            title?: string | null;
+                            /**
+                             * When the job was posted
+                             */
+                            posted_at?: string | null;
+                            /**
+                             * LinkedIn job URL
+                             */
+                            job_url?: string | null;
+                            /**
+                             * Job status
+                             */
+                            status: 'active' | 'closed';
+                        }>;
+                    } | null;
+                } | null;
             }>;
             /**
-             * The estimated total number of companies who match your search parameters. Note that this does not account for exclusion lists.
+             * The estimated total number of companies who match your search parameters. Note that this does not account for exclusion lists. Null when an `employees` filter is used, because the estimate does not reflect it — a `warnings` entry explains when this happens.
              */
             estimatedCount?: number | null;
             /**
@@ -37592,6 +39419,31 @@ export type CompanyCountData = {
                     };
                     year: number;
                 }> | null;
+            } | null;
+            vestingSchedule?: {
+                scope?: 'main' | 'any' | null;
+                shapes?: Array<'frontloaded' | 'backloaded' | 'even' | 'erratic'> | null;
+                totalYears?: {
+                    lowerBound?: number | null;
+                    upperBound?: number | null;
+                } | null;
+                cadences?: Array<'annually' | 'semi-annually' | 'quarterly' | 'monthly' | 'other' | 'mixed'> | null;
+                hasOneYearCliff?: boolean | null;
+            } | null;
+            salaries?: {
+                jobFamilySlugs?: Array<string> | null;
+                medianTotalCompensationUsd?: {
+                    lowerBound?: number | null;
+                    upperBound?: number | null;
+                } | null;
+                maxLevelTotalCompensationUsd?: {
+                    lowerBound?: number | null;
+                    upperBound?: number | null;
+                } | null;
+                minLevelTotalCompensationUsd?: {
+                    lowerBound?: number | null;
+                    upperBound?: number | null;
+                } | null;
             } | null;
             jobPostingsV2?: {
                 anyOf?: Array<{
@@ -38558,6 +40410,206 @@ export type CompanyCountData = {
                 allOf?: Array<string> | null;
                 noneOf?: Array<string> | null;
             } | null;
+            fundingRoundsV2?: {
+                anyOf?: Array<{
+                    roundTypes?: {
+                        anyOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                        noneOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                    } | null;
+                    roundDate?: {
+                        strategy: 'absolute';
+                        range?: {
+                            lowerBound?: string | null;
+                            upperBound?: string | null;
+                        } | null;
+                    } | {
+                        strategy: 'relative';
+                        window?: {
+                            method: 'within';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        } | {
+                            method: 'calendar';
+                            which: 'current' | 'previous';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                        } | null;
+                    } | null;
+                    investors?: {
+                        anyOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                        allOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                        noneOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                    } | null;
+                }> | null;
+                allOf?: Array<{
+                    roundTypes?: {
+                        anyOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                        noneOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                    } | null;
+                    roundDate?: {
+                        strategy: 'absolute';
+                        range?: {
+                            lowerBound?: string | null;
+                            upperBound?: string | null;
+                        } | null;
+                    } | {
+                        strategy: 'relative';
+                        window?: {
+                            method: 'within';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        } | {
+                            method: 'calendar';
+                            which: 'current' | 'previous';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                        } | null;
+                    } | null;
+                    investors?: {
+                        anyOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                        allOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                        noneOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                    } | null;
+                }> | null;
+                noneOf?: Array<{
+                    roundTypes?: {
+                        anyOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                        noneOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                    } | null;
+                    roundDate?: {
+                        strategy: 'absolute';
+                        range?: {
+                            lowerBound?: string | null;
+                            upperBound?: string | null;
+                        } | null;
+                    } | {
+                        strategy: 'relative';
+                        window?: {
+                            method: 'within';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        } | {
+                            method: 'calendar';
+                            which: 'current' | 'previous';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                        } | null;
+                    } | null;
+                    investors?: {
+                        anyOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                        allOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                        noneOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                    } | null;
+                }> | null;
+            } | null;
             revenueRangeUSD?: {
                 lowerBound?: number | null;
                 upperBound?: number | null;
@@ -38625,7 +40677,7 @@ export type CompanyCountData = {
                 noneOf?: Array<'raised-from-top-vc' | 'is-government' | 'is-school' | 'venture-backed-startup'> | null;
             } | null;
             /**
-             * Filter companies by the industries they are tagged with on LinkedIn. To get the list of valid values, each with its company count, use the `getIndustries` endpoint (`GET /v1/enums/industries`), and hide values with very small counts from your filter UI, since a value with only a handful of companies behind it is a no-op filter. Values must match the enum exactly — a misspelled or retired value returns zero results with no error or warning. This filter matches LinkedIn's own industry tags, which are narrow and granular. For broader matching use `industriesV2` (Fiber's standardized categories, listed as `fiberIndustries` in the same response) or `crunchbaseCategories` / `crunchbaseCategoryGroups` for Crunchbase's taxonomy — the three are separate classifications and are not interchangeable.
+             * Filter companies by the industries they are tagged with on LinkedIn. To get the list of valid values, each with its company count, use the `getIndustries` endpoint (`GET /v1/enums/industries`), and hide values with very small counts from your filter UI, since a value with only a handful of companies behind it is a no-op filter. This filter matches LinkedIn's own industry tags, which are narrow and granular. For broader matching use `industriesV2` (Fiber's standardized categories, listed as `fiberIndustries` in the same response) or `crunchbaseCategories` / `crunchbaseCategoryGroups` for Crunchbase's taxonomy — the three are separate classifications and are not interchangeable.
              */
             linkedinIndustries?: {
                 anyOf?: Array<string> | null;
@@ -38781,9 +40833,9 @@ export type CompanyCountResponses = {
     200: {
         output: {
             /**
-             * The number of companies matching the search filters.
+             * The number of companies matching the search filters. Null when an `employees` filter is used, because the count does not reflect it — a `warnings` entry explains when this happens.
              */
-            count: number;
+            count?: number | null;
         };
         chargeInfo: {
             method: 'charged-now';
@@ -38953,7 +41005,7 @@ export type JobPostingSearchData = {
              */
             title?: Array<string> | null;
             /**
-             * Filter by job status: true=active, false=closed, no_preference=both
+             * Filter by job status: true=active, false=closed, no_preference=both. Defaults to true (active only) when omitted.
              */
             isActive?: 'true' | 'false' | 'no_preference' | null;
             /**
@@ -39508,7 +41560,7 @@ export type JobPostingSearchCountData = {
              */
             title?: Array<string> | null;
             /**
-             * Filter by job status: true=active, false=closed, no_preference=both
+             * Filter by job status: true=active, false=closed, no_preference=both. Defaults to true (active only) when omitted.
              */
             isActive?: 'true' | 'false' | 'no_preference' | null;
             /**
@@ -40022,6 +42074,9 @@ export type PeopleSearchData = {
                 } | {
                     identifier: 'linkedin-user-id';
                     user_id: string;
+                } | {
+                    identifier: 'crunchbase-slug';
+                    crunchbase_slug: string;
                 }> | null;
                 noneOf?: Array<{
                     identifier: 'linkedin-slug';
@@ -40032,6 +42087,9 @@ export type PeopleSearchData = {
                 } | {
                     identifier: 'linkedin-user-id';
                     user_id: string;
+                } | {
+                    identifier: 'crunchbase-slug';
+                    crunchbase_slug: string;
                 }> | null;
             } | null;
             startedInRole?: {
@@ -40279,8 +42337,8 @@ export type PeopleSearchData = {
                     } | {
                         method: 'level';
                         criteria: {
-                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                         };
                     } | null;
                     fieldOfStudy?: {
@@ -40405,8 +42463,8 @@ export type PeopleSearchData = {
                     } | {
                         method: 'level';
                         criteria: {
-                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                         };
                     } | null;
                     fieldOfStudy?: {
@@ -40848,8 +42906,8 @@ export type PeopleSearchData = {
                     } | {
                         method: 'level';
                         criteria: {
-                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                         };
                     } | null;
                     schoolNameKeywords?: {
@@ -40982,8 +43040,8 @@ export type PeopleSearchData = {
                     } | {
                         method: 'level';
                         criteria: {
-                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                         };
                     } | null;
                     schoolNameKeywords?: {
@@ -41541,6 +43599,13 @@ export type PeopleSearchResponses = {
                     title?: string | null;
                     date_published?: string | null;
                 }> | null;
+                awards?: Array<{
+                    title?: string | null;
+                    summary?: string | null;
+                    linkedin_company_id?: string | null;
+                    company_name?: string | null;
+                    date?: string | null;
+                }> | null;
                 certifications?: Array<{
                     title?: string | null;
                     credential_id?: string | null;
@@ -41563,6 +43628,7 @@ export type PeopleSearchResponses = {
                     field_of_study_id?: string | null;
                     field_of_study_name?: string | null;
                     degree?: string | null;
+                    degree_level?: 'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate' | null;
                     grade?: string | null;
                     start_date?: string | null;
                     end_date?: string | null;
@@ -41653,6 +43719,12 @@ export type PeopleSearchResponses = {
                 primary_slug: string;
                 slugs?: Array<string> | null;
                 summary?: string | null;
+                test_scores?: Array<{
+                    test_date?: string | null;
+                    test_description?: string | null;
+                    test_name?: string | null;
+                    test_score?: string | null;
+                }> | null;
                 url?: string | null;
                 user_id?: string | null;
                 volunteering?: Array<{
@@ -41702,6 +43774,7 @@ export type PeopleSearchResponses = {
                     }> | null;
                 } | null;
                 is_top_voice?: boolean | null;
+                pronouns?: string | null;
                 current_job?: {
                     linkedin_company_id?: string | null;
                     is_current?: boolean | null;
@@ -41755,6 +43828,7 @@ export type PeopleSearchResponses = {
                     field_of_study_id?: string | null;
                     field_of_study_name?: string | null;
                     degree?: string | null;
+                    degree_level?: 'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate' | null;
                     grade?: string | null;
                     start_date?: string | null;
                     end_date?: string | null;
@@ -42091,6 +44165,9 @@ export type PeopleSearchCountData = {
                 } | {
                     identifier: 'linkedin-user-id';
                     user_id: string;
+                } | {
+                    identifier: 'crunchbase-slug';
+                    crunchbase_slug: string;
                 }> | null;
                 noneOf?: Array<{
                     identifier: 'linkedin-slug';
@@ -42101,6 +44178,9 @@ export type PeopleSearchCountData = {
                 } | {
                     identifier: 'linkedin-user-id';
                     user_id: string;
+                } | {
+                    identifier: 'crunchbase-slug';
+                    crunchbase_slug: string;
                 }> | null;
             } | null;
             startedInRole?: {
@@ -42348,8 +44428,8 @@ export type PeopleSearchCountData = {
                     } | {
                         method: 'level';
                         criteria: {
-                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                         };
                     } | null;
                     fieldOfStudy?: {
@@ -42474,8 +44554,8 @@ export type PeopleSearchCountData = {
                     } | {
                         method: 'level';
                         criteria: {
-                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                         };
                     } | null;
                     fieldOfStudy?: {
@@ -42917,8 +44997,8 @@ export type PeopleSearchCountData = {
                     } | {
                         method: 'level';
                         criteria: {
-                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                         };
                     } | null;
                     schoolNameKeywords?: {
@@ -43051,8 +45131,8 @@ export type PeopleSearchCountData = {
                     } | {
                         method: 'level';
                         criteria: {
-                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                         };
                     } | null;
                     schoolNameKeywords?: {
@@ -44108,6 +46188,31 @@ export type PaginatedCombinedSearchData = {
                         year: number;
                     }> | null;
                 } | null;
+                vestingSchedule?: {
+                    scope?: 'main' | 'any' | null;
+                    shapes?: Array<'frontloaded' | 'backloaded' | 'even' | 'erratic'> | null;
+                    totalYears?: {
+                        lowerBound?: number | null;
+                        upperBound?: number | null;
+                    } | null;
+                    cadences?: Array<'annually' | 'semi-annually' | 'quarterly' | 'monthly' | 'other' | 'mixed'> | null;
+                    hasOneYearCliff?: boolean | null;
+                } | null;
+                salaries?: {
+                    jobFamilySlugs?: Array<string> | null;
+                    medianTotalCompensationUsd?: {
+                        lowerBound?: number | null;
+                        upperBound?: number | null;
+                    } | null;
+                    maxLevelTotalCompensationUsd?: {
+                        lowerBound?: number | null;
+                        upperBound?: number | null;
+                    } | null;
+                    minLevelTotalCompensationUsd?: {
+                        lowerBound?: number | null;
+                        upperBound?: number | null;
+                    } | null;
+                } | null;
                 jobPostingsV2?: {
                     anyOf?: Array<{
                         jobPostingStatus?: 'active' | 'closed' | 'either' | null;
@@ -45073,6 +47178,206 @@ export type PaginatedCombinedSearchData = {
                     allOf?: Array<string> | null;
                     noneOf?: Array<string> | null;
                 } | null;
+                fundingRoundsV2?: {
+                    anyOf?: Array<{
+                        roundTypes?: {
+                            anyOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                            noneOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                        } | null;
+                        roundDate?: {
+                            strategy: 'absolute';
+                            range?: {
+                                lowerBound?: string | null;
+                                upperBound?: string | null;
+                            } | null;
+                        } | {
+                            strategy: 'relative';
+                            window?: {
+                                method: 'within';
+                                period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                                lowerBound?: number | null;
+                                upperBound?: number | null;
+                            } | {
+                                method: 'calendar';
+                                which: 'current' | 'previous';
+                                period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                            } | null;
+                        } | null;
+                        investors?: {
+                            anyOf?: Array<{
+                                type: 'domain';
+                                domain: string;
+                            } | {
+                                type: 'linkedin-url';
+                                linkedin_url: string;
+                            } | {
+                                type: 'linkedin-slug';
+                                linkedin_slug: string;
+                            } | {
+                                type: 'linkedin-org-id';
+                                org_id: string;
+                            }> | null;
+                            allOf?: Array<{
+                                type: 'domain';
+                                domain: string;
+                            } | {
+                                type: 'linkedin-url';
+                                linkedin_url: string;
+                            } | {
+                                type: 'linkedin-slug';
+                                linkedin_slug: string;
+                            } | {
+                                type: 'linkedin-org-id';
+                                org_id: string;
+                            }> | null;
+                            noneOf?: Array<{
+                                type: 'domain';
+                                domain: string;
+                            } | {
+                                type: 'linkedin-url';
+                                linkedin_url: string;
+                            } | {
+                                type: 'linkedin-slug';
+                                linkedin_slug: string;
+                            } | {
+                                type: 'linkedin-org-id';
+                                org_id: string;
+                            }> | null;
+                        } | null;
+                    }> | null;
+                    allOf?: Array<{
+                        roundTypes?: {
+                            anyOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                            noneOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                        } | null;
+                        roundDate?: {
+                            strategy: 'absolute';
+                            range?: {
+                                lowerBound?: string | null;
+                                upperBound?: string | null;
+                            } | null;
+                        } | {
+                            strategy: 'relative';
+                            window?: {
+                                method: 'within';
+                                period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                                lowerBound?: number | null;
+                                upperBound?: number | null;
+                            } | {
+                                method: 'calendar';
+                                which: 'current' | 'previous';
+                                period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                            } | null;
+                        } | null;
+                        investors?: {
+                            anyOf?: Array<{
+                                type: 'domain';
+                                domain: string;
+                            } | {
+                                type: 'linkedin-url';
+                                linkedin_url: string;
+                            } | {
+                                type: 'linkedin-slug';
+                                linkedin_slug: string;
+                            } | {
+                                type: 'linkedin-org-id';
+                                org_id: string;
+                            }> | null;
+                            allOf?: Array<{
+                                type: 'domain';
+                                domain: string;
+                            } | {
+                                type: 'linkedin-url';
+                                linkedin_url: string;
+                            } | {
+                                type: 'linkedin-slug';
+                                linkedin_slug: string;
+                            } | {
+                                type: 'linkedin-org-id';
+                                org_id: string;
+                            }> | null;
+                            noneOf?: Array<{
+                                type: 'domain';
+                                domain: string;
+                            } | {
+                                type: 'linkedin-url';
+                                linkedin_url: string;
+                            } | {
+                                type: 'linkedin-slug';
+                                linkedin_slug: string;
+                            } | {
+                                type: 'linkedin-org-id';
+                                org_id: string;
+                            }> | null;
+                        } | null;
+                    }> | null;
+                    noneOf?: Array<{
+                        roundTypes?: {
+                            anyOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                            noneOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                        } | null;
+                        roundDate?: {
+                            strategy: 'absolute';
+                            range?: {
+                                lowerBound?: string | null;
+                                upperBound?: string | null;
+                            } | null;
+                        } | {
+                            strategy: 'relative';
+                            window?: {
+                                method: 'within';
+                                period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                                lowerBound?: number | null;
+                                upperBound?: number | null;
+                            } | {
+                                method: 'calendar';
+                                which: 'current' | 'previous';
+                                period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                            } | null;
+                        } | null;
+                        investors?: {
+                            anyOf?: Array<{
+                                type: 'domain';
+                                domain: string;
+                            } | {
+                                type: 'linkedin-url';
+                                linkedin_url: string;
+                            } | {
+                                type: 'linkedin-slug';
+                                linkedin_slug: string;
+                            } | {
+                                type: 'linkedin-org-id';
+                                org_id: string;
+                            }> | null;
+                            allOf?: Array<{
+                                type: 'domain';
+                                domain: string;
+                            } | {
+                                type: 'linkedin-url';
+                                linkedin_url: string;
+                            } | {
+                                type: 'linkedin-slug';
+                                linkedin_slug: string;
+                            } | {
+                                type: 'linkedin-org-id';
+                                org_id: string;
+                            }> | null;
+                            noneOf?: Array<{
+                                type: 'domain';
+                                domain: string;
+                            } | {
+                                type: 'linkedin-url';
+                                linkedin_url: string;
+                            } | {
+                                type: 'linkedin-slug';
+                                linkedin_slug: string;
+                            } | {
+                                type: 'linkedin-org-id';
+                                org_id: string;
+                            }> | null;
+                        } | null;
+                    }> | null;
+                } | null;
                 revenueRangeUSD?: {
                     lowerBound?: number | null;
                     upperBound?: number | null;
@@ -45140,7 +47445,7 @@ export type PaginatedCombinedSearchData = {
                     noneOf?: Array<'raised-from-top-vc' | 'is-government' | 'is-school' | 'venture-backed-startup'> | null;
                 } | null;
                 /**
-                 * Filter companies by the industries they are tagged with on LinkedIn. To get the list of valid values, each with its company count, use the `getIndustries` endpoint (`GET /v1/enums/industries`), and hide values with very small counts from your filter UI, since a value with only a handful of companies behind it is a no-op filter. Values must match the enum exactly — a misspelled or retired value returns zero results with no error or warning. This filter matches LinkedIn's own industry tags, which are narrow and granular. For broader matching use `industriesV2` (Fiber's standardized categories, listed as `fiberIndustries` in the same response) or `crunchbaseCategories` / `crunchbaseCategoryGroups` for Crunchbase's taxonomy — the three are separate classifications and are not interchangeable.
+                 * Filter companies by the industries they are tagged with on LinkedIn. To get the list of valid values, each with its company count, use the `getIndustries` endpoint (`GET /v1/enums/industries`), and hide values with very small counts from your filter UI, since a value with only a handful of companies behind it is a no-op filter. This filter matches LinkedIn's own industry tags, which are narrow and granular. For broader matching use `industriesV2` (Fiber's standardized categories, listed as `fiberIndustries` in the same response) or `crunchbaseCategories` / `crunchbaseCategoryGroups` for Crunchbase's taxonomy — the three are separate classifications and are not interchangeable.
                  */
                 linkedinIndustries?: {
                     anyOf?: Array<string> | null;
@@ -45307,6 +47612,9 @@ export type PaginatedCombinedSearchData = {
                     } | {
                         identifier: 'linkedin-user-id';
                         user_id: string;
+                    } | {
+                        identifier: 'crunchbase-slug';
+                        crunchbase_slug: string;
                     }> | null;
                     noneOf?: Array<{
                         identifier: 'linkedin-slug';
@@ -45317,6 +47625,9 @@ export type PaginatedCombinedSearchData = {
                     } | {
                         identifier: 'linkedin-user-id';
                         user_id: string;
+                    } | {
+                        identifier: 'crunchbase-slug';
+                        crunchbase_slug: string;
                     }> | null;
                 } | null;
                 startedInRole?: {
@@ -45564,8 +47875,8 @@ export type PaginatedCombinedSearchData = {
                         } | {
                             method: 'level';
                             criteria: {
-                                anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                                noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                                anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                                noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                             };
                         } | null;
                         fieldOfStudy?: {
@@ -45690,8 +48001,8 @@ export type PaginatedCombinedSearchData = {
                         } | {
                             method: 'level';
                             criteria: {
-                                anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                                noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                                anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                                noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                             };
                         } | null;
                         fieldOfStudy?: {
@@ -46133,8 +48444,8 @@ export type PaginatedCombinedSearchData = {
                         } | {
                             method: 'level';
                             criteria: {
-                                anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                                noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                                anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                                noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                             };
                         } | null;
                         schoolNameKeywords?: {
@@ -46267,8 +48578,8 @@ export type PaginatedCombinedSearchData = {
                         } | {
                             method: 'level';
                             criteria: {
-                                anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                                noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                                anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                                noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                             };
                         } | null;
                         schoolNameKeywords?: {
@@ -46832,6 +49143,45 @@ export type PaginatedCombinedSearchResponses = {
                     list: 'fortune-500-usa' | 'forbes-global-2000';
                     year: number;
                     rank: number;
+                }> | null;
+                vesting_schedules?: Array<{
+                    variant: string;
+                    stock_type?: string | null;
+                    total_years: number;
+                    has_one_year_cliff?: boolean | null;
+                    notes?: string | null;
+                    years: Array<{
+                        year: number;
+                        percent_of_grant: number;
+                        cadence: 'annually' | 'semi-annually' | 'quarterly' | 'monthly' | 'other';
+                        vesting_events_per_year: number;
+                        percent_per_vesting_event: number;
+                    }>;
+                    shape: 'frontloaded' | 'backloaded' | 'even' | 'erratic';
+                    cadence: 'annually' | 'semi-annually' | 'quarterly' | 'monthly' | 'other' | 'mixed';
+                    max_percent_per_year: number;
+                    min_percent_per_year: number;
+                }> | null;
+                salary_levels?: Array<{
+                    name: string;
+                    slug: string;
+                    median_total_compensation_usd?: number | null;
+                    submissions_last_24_months?: number | null;
+                    titles: Array<{
+                        name: string;
+                        slug?: string | null;
+                        total_compensation_usd?: number | null;
+                        submission_count?: number | null;
+                    }>;
+                    levels: Array<{
+                        name: string;
+                        slug: string;
+                        order: number;
+                        total_compensation_usd: number;
+                        submission_count?: number | null;
+                    }>;
+                    min_level_total_compensation_usd?: number | null;
+                    max_level_total_compensation_usd?: number | null;
                 }> | null;
                 founded_on_consensus?: string | null;
                 github_usernames?: Array<string> | null;
@@ -48889,6 +51239,13 @@ export type PaginatedCombinedSearchResponses = {
                     title?: string | null;
                     date_published?: string | null;
                 }> | null;
+                awards?: Array<{
+                    title?: string | null;
+                    summary?: string | null;
+                    linkedin_company_id?: string | null;
+                    company_name?: string | null;
+                    date?: string | null;
+                }> | null;
                 certifications?: Array<{
                     title?: string | null;
                     credential_id?: string | null;
@@ -48911,6 +51268,7 @@ export type PaginatedCombinedSearchResponses = {
                     field_of_study_id?: string | null;
                     field_of_study_name?: string | null;
                     degree?: string | null;
+                    degree_level?: 'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate' | null;
                     grade?: string | null;
                     start_date?: string | null;
                     end_date?: string | null;
@@ -49001,6 +51359,12 @@ export type PaginatedCombinedSearchResponses = {
                 primary_slug: string;
                 slugs?: Array<string> | null;
                 summary?: string | null;
+                test_scores?: Array<{
+                    test_date?: string | null;
+                    test_description?: string | null;
+                    test_name?: string | null;
+                    test_score?: string | null;
+                }> | null;
                 url?: string | null;
                 user_id?: string | null;
                 volunteering?: Array<{
@@ -49050,6 +51414,7 @@ export type PaginatedCombinedSearchResponses = {
                     }> | null;
                 } | null;
                 is_top_voice?: boolean | null;
+                pronouns?: string | null;
                 current_job?: {
                     linkedin_company_id?: string | null;
                     is_current?: boolean | null;
@@ -49103,6 +51468,7 @@ export type PaginatedCombinedSearchResponses = {
                     field_of_study_id?: string | null;
                     field_of_study_name?: string | null;
                     degree?: string | null;
+                    degree_level?: 'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate' | null;
                     grade?: string | null;
                     start_date?: string | null;
                     end_date?: string | null;
@@ -50552,6 +52918,31 @@ export type CombinedSearchCountData = {
                     year: number;
                 }> | null;
             } | null;
+            vestingSchedule?: {
+                scope?: 'main' | 'any' | null;
+                shapes?: Array<'frontloaded' | 'backloaded' | 'even' | 'erratic'> | null;
+                totalYears?: {
+                    lowerBound?: number | null;
+                    upperBound?: number | null;
+                } | null;
+                cadences?: Array<'annually' | 'semi-annually' | 'quarterly' | 'monthly' | 'other' | 'mixed'> | null;
+                hasOneYearCliff?: boolean | null;
+            } | null;
+            salaries?: {
+                jobFamilySlugs?: Array<string> | null;
+                medianTotalCompensationUsd?: {
+                    lowerBound?: number | null;
+                    upperBound?: number | null;
+                } | null;
+                maxLevelTotalCompensationUsd?: {
+                    lowerBound?: number | null;
+                    upperBound?: number | null;
+                } | null;
+                minLevelTotalCompensationUsd?: {
+                    lowerBound?: number | null;
+                    upperBound?: number | null;
+                } | null;
+            } | null;
             jobPostingsV2?: {
                 anyOf?: Array<{
                     jobPostingStatus?: 'active' | 'closed' | 'either' | null;
@@ -51517,6 +53908,206 @@ export type CombinedSearchCountData = {
                 allOf?: Array<string> | null;
                 noneOf?: Array<string> | null;
             } | null;
+            fundingRoundsV2?: {
+                anyOf?: Array<{
+                    roundTypes?: {
+                        anyOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                        noneOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                    } | null;
+                    roundDate?: {
+                        strategy: 'absolute';
+                        range?: {
+                            lowerBound?: string | null;
+                            upperBound?: string | null;
+                        } | null;
+                    } | {
+                        strategy: 'relative';
+                        window?: {
+                            method: 'within';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        } | {
+                            method: 'calendar';
+                            which: 'current' | 'previous';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                        } | null;
+                    } | null;
+                    investors?: {
+                        anyOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                        allOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                        noneOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                    } | null;
+                }> | null;
+                allOf?: Array<{
+                    roundTypes?: {
+                        anyOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                        noneOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                    } | null;
+                    roundDate?: {
+                        strategy: 'absolute';
+                        range?: {
+                            lowerBound?: string | null;
+                            upperBound?: string | null;
+                        } | null;
+                    } | {
+                        strategy: 'relative';
+                        window?: {
+                            method: 'within';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        } | {
+                            method: 'calendar';
+                            which: 'current' | 'previous';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                        } | null;
+                    } | null;
+                    investors?: {
+                        anyOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                        allOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                        noneOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                    } | null;
+                }> | null;
+                noneOf?: Array<{
+                    roundTypes?: {
+                        anyOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                        noneOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                    } | null;
+                    roundDate?: {
+                        strategy: 'absolute';
+                        range?: {
+                            lowerBound?: string | null;
+                            upperBound?: string | null;
+                        } | null;
+                    } | {
+                        strategy: 'relative';
+                        window?: {
+                            method: 'within';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        } | {
+                            method: 'calendar';
+                            which: 'current' | 'previous';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                        } | null;
+                    } | null;
+                    investors?: {
+                        anyOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                        allOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                        noneOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                    } | null;
+                }> | null;
+            } | null;
             revenueRangeUSD?: {
                 lowerBound?: number | null;
                 upperBound?: number | null;
@@ -51584,7 +54175,7 @@ export type CombinedSearchCountData = {
                 noneOf?: Array<'raised-from-top-vc' | 'is-government' | 'is-school' | 'venture-backed-startup'> | null;
             } | null;
             /**
-             * Filter companies by the industries they are tagged with on LinkedIn. To get the list of valid values, each with its company count, use the `getIndustries` endpoint (`GET /v1/enums/industries`), and hide values with very small counts from your filter UI, since a value with only a handful of companies behind it is a no-op filter. Values must match the enum exactly — a misspelled or retired value returns zero results with no error or warning. This filter matches LinkedIn's own industry tags, which are narrow and granular. For broader matching use `industriesV2` (Fiber's standardized categories, listed as `fiberIndustries` in the same response) or `crunchbaseCategories` / `crunchbaseCategoryGroups` for Crunchbase's taxonomy — the three are separate classifications and are not interchangeable.
+             * Filter companies by the industries they are tagged with on LinkedIn. To get the list of valid values, each with its company count, use the `getIndustries` endpoint (`GET /v1/enums/industries`), and hide values with very small counts from your filter UI, since a value with only a handful of companies behind it is a no-op filter. This filter matches LinkedIn's own industry tags, which are narrow and granular. For broader matching use `industriesV2` (Fiber's standardized categories, listed as `fiberIndustries` in the same response) or `crunchbaseCategories` / `crunchbaseCategoryGroups` for Crunchbase's taxonomy — the three are separate classifications and are not interchangeable.
              */
             linkedinIndustries?: {
                 anyOf?: Array<string> | null;
@@ -51740,6 +54331,9 @@ export type CombinedSearchCountData = {
                 } | {
                     identifier: 'linkedin-user-id';
                     user_id: string;
+                } | {
+                    identifier: 'crunchbase-slug';
+                    crunchbase_slug: string;
                 }> | null;
                 noneOf?: Array<{
                     identifier: 'linkedin-slug';
@@ -51750,6 +54344,9 @@ export type CombinedSearchCountData = {
                 } | {
                     identifier: 'linkedin-user-id';
                     user_id: string;
+                } | {
+                    identifier: 'crunchbase-slug';
+                    crunchbase_slug: string;
                 }> | null;
             } | null;
             startedInRole?: {
@@ -51997,8 +54594,8 @@ export type CombinedSearchCountData = {
                     } | {
                         method: 'level';
                         criteria: {
-                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                         };
                     } | null;
                     fieldOfStudy?: {
@@ -52123,8 +54720,8 @@ export type CombinedSearchCountData = {
                     } | {
                         method: 'level';
                         criteria: {
-                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                         };
                     } | null;
                     fieldOfStudy?: {
@@ -52566,8 +55163,8 @@ export type CombinedSearchCountData = {
                     } | {
                         method: 'level';
                         criteria: {
-                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                         };
                     } | null;
                     schoolNameKeywords?: {
@@ -52700,8 +55297,8 @@ export type CombinedSearchCountData = {
                     } | {
                         method: 'level';
                         criteria: {
-                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                         };
                     } | null;
                     schoolNameKeywords?: {
@@ -53580,6 +56177,45 @@ export type QuickCompanyResolveResponses = {
                         list: 'fortune-500-usa' | 'forbes-global-2000';
                         year: number;
                         rank: number;
+                    }> | null;
+                    vesting_schedules?: Array<{
+                        variant: string;
+                        stock_type?: string | null;
+                        total_years: number;
+                        has_one_year_cliff?: boolean | null;
+                        notes?: string | null;
+                        years: Array<{
+                            year: number;
+                            percent_of_grant: number;
+                            cadence: 'annually' | 'semi-annually' | 'quarterly' | 'monthly' | 'other';
+                            vesting_events_per_year: number;
+                            percent_per_vesting_event: number;
+                        }>;
+                        shape: 'frontloaded' | 'backloaded' | 'even' | 'erratic';
+                        cadence: 'annually' | 'semi-annually' | 'quarterly' | 'monthly' | 'other' | 'mixed';
+                        max_percent_per_year: number;
+                        min_percent_per_year: number;
+                    }> | null;
+                    salary_levels?: Array<{
+                        name: string;
+                        slug: string;
+                        median_total_compensation_usd?: number | null;
+                        submissions_last_24_months?: number | null;
+                        titles: Array<{
+                            name: string;
+                            slug?: string | null;
+                            total_compensation_usd?: number | null;
+                            submission_count?: number | null;
+                        }>;
+                        levels: Array<{
+                            name: string;
+                            slug: string;
+                            order: number;
+                            total_compensation_usd: number;
+                            submission_count?: number | null;
+                        }>;
+                        min_level_total_compensation_usd?: number | null;
+                        max_level_total_compensation_usd?: number | null;
                     }> | null;
                     founded_on_consensus?: string | null;
                     github_usernames?: Array<string> | null;
@@ -55765,7 +58401,7 @@ export type QuickPersonResolveData = {
          */
         apiKey: string;
         /**
-         * People to resolve. Each entry is an { identifier, value } pair where identifier is "linkedinSlug", "linkedinUserId", "linkedinUrl", or "entityUrn". Max 100 per request. You are charged only for the ones that resolve.
+         * People to resolve. Each entry is an { identifier, value } pair where identifier is "linkedinSlug", "linkedinUserId", "linkedinUrl", "entityUrn", or "crunchbaseSlug". Max 100 per request. You are charged only for the ones that resolve.
          */
         people: Array<{
             identifier: 'linkedinUrl';
@@ -55789,6 +58425,12 @@ export type QuickPersonResolveData = {
             identifier: 'entityUrn';
             /**
              * LinkedIn entity URN (e.g. 'ACoAAA8BYqEBCGLg_vT_ca6mMEqkpp9nVffJ3hc'). The opaque id LinkedIn uses internally.
+             */
+            value: string;
+        } | {
+            identifier: 'crunchbaseSlug';
+            /**
+             * The person's unique identifier from their Crunchbase URL (e.g. 'bill-gates'), or the full URL (e.g. 'https://www.crunchbase.com/person/bill-gates').
              */
             value: string;
         }>;
@@ -55929,21 +58571,41 @@ export type QuickPersonResolveResponses = {
      */
     200: {
         output: {
+            /**
+             * One result per supplied person, in the same order.
+             */
             data: Array<{
                 /**
                  * The identifier type you supplied, echoed back.
                  */
-                identifier: 'linkedinUrl' | 'linkedinSlug' | 'linkedinUserId' | 'entityUrn';
+                identifier: 'linkedinUrl' | 'linkedinSlug' | 'linkedinUserId' | 'entityUrn' | 'crunchbaseSlug';
                 /**
                  * The identifier value you supplied, echoed back.
                  */
                 value: string;
+                /**
+                 * We hold a profile for this person.
+                 */
+                status: 'found';
+                /**
+                 * True when `status` is `found`. Kept for compatibility with earlier versions of this endpoint — branch on `status` instead.
+                 */
                 found: boolean;
+                /**
+                 * The person's profile.
+                 */
                 person?: {
                     articles?: Array<{
                         id?: string | null;
                         title?: string | null;
                         date_published?: string | null;
+                    }> | null;
+                    awards?: Array<{
+                        title?: string | null;
+                        summary?: string | null;
+                        linkedin_company_id?: string | null;
+                        company_name?: string | null;
+                        date?: string | null;
                     }> | null;
                     certifications?: Array<{
                         title?: string | null;
@@ -55967,6 +58629,7 @@ export type QuickPersonResolveResponses = {
                         field_of_study_id?: string | null;
                         field_of_study_name?: string | null;
                         degree?: string | null;
+                        degree_level?: 'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate' | null;
                         grade?: string | null;
                         start_date?: string | null;
                         end_date?: string | null;
@@ -56057,6 +58720,12 @@ export type QuickPersonResolveResponses = {
                     primary_slug: string;
                     slugs?: Array<string> | null;
                     summary?: string | null;
+                    test_scores?: Array<{
+                        test_date?: string | null;
+                        test_description?: string | null;
+                        test_name?: string | null;
+                        test_score?: string | null;
+                    }> | null;
                     url?: string | null;
                     user_id?: string | null;
                     volunteering?: Array<{
@@ -56106,6 +58775,7 @@ export type QuickPersonResolveResponses = {
                         }> | null;
                     } | null;
                     is_top_voice?: boolean | null;
+                    pronouns?: string | null;
                     current_job?: {
                         linkedin_company_id?: string | null;
                         is_current?: boolean | null;
@@ -56159,6 +58829,7 @@ export type QuickPersonResolveResponses = {
                         field_of_study_id?: string | null;
                         field_of_study_name?: string | null;
                         degree?: string | null;
+                        degree_level?: 'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate' | null;
                         grade?: string | null;
                         start_date?: string | null;
                         end_date?: string | null;
@@ -56213,6 +58884,80 @@ export type QuickPersonResolveResponses = {
                         cleaned_title?: string | null;
                     }> | null;
                 } | null;
+                /**
+                 * True when this person has opted out of data processing. No data is returned for them and you are not charged for this row.
+                 */
+                optedOut: boolean;
+            } | {
+                /**
+                 * The identifier type you supplied, echoed back.
+                 */
+                identifier: 'linkedinUrl' | 'linkedinSlug' | 'linkedinUserId' | 'entityUrn' | 'crunchbaseSlug';
+                /**
+                 * The identifier value you supplied, echoed back.
+                 */
+                value: string;
+                /**
+                 * The value is valid but we hold no profile for that person. A miss is not billed.
+                 */
+                status: 'not_found';
+                /**
+                 * True when `status` is `found`. Kept for compatibility with earlier versions of this endpoint — branch on `status` instead.
+                 */
+                found: boolean;
+                person: null;
+                /**
+                 * True when this person has opted out of data processing. No data is returned for them and you are not charged for this row.
+                 */
+                optedOut: boolean;
+            } | {
+                /**
+                 * The identifier type you supplied, echoed back.
+                 */
+                identifier: 'linkedinUrl' | 'linkedinSlug' | 'linkedinUserId' | 'entityUrn' | 'crunchbaseSlug';
+                /**
+                 * The identifier value you supplied, echoed back.
+                 */
+                value: string;
+                /**
+                 * The person asked to be erased. No data is returned and you are not charged for this row.
+                 */
+                status: 'opted_out';
+                /**
+                 * True when `status` is `found`. Kept for compatibility with earlier versions of this endpoint — branch on `status` instead.
+                 */
+                found: boolean;
+                person: null;
+                /**
+                 * True when this person has opted out of data processing. No data is returned for them and you are not charged for this row.
+                 */
+                optedOut: boolean;
+            } | {
+                /**
+                 * The identifier type you supplied, echoed back.
+                 */
+                identifier: 'linkedinUrl' | 'linkedinSlug' | 'linkedinUserId' | 'entityUrn' | 'crunchbaseSlug';
+                /**
+                 * The identifier value you supplied, echoed back.
+                 */
+                value: string;
+                /**
+                 * The value can never resolve as the identifier type you declared. Nothing was looked up and you are not charged for this row.
+                 */
+                status: 'rejected';
+                /**
+                 * True when `status` is `found`. Kept for compatibility with earlier versions of this endpoint — branch on `status` instead.
+                 */
+                found: boolean;
+                person: null;
+                /**
+                 * What is wrong with this value.
+                 */
+                reason: 'empty' | 'not_a_linkedin_profile_url' | 'not_a_linkedin_slug' | 'not_a_linkedin_user_id' | 'not_a_crunchbase_person_url' | 'crunchbase_organization_url' | 'crunchbase_uuid';
+                /**
+                 * How to correct this value.
+                 */
+                message: string;
                 /**
                  * True when this person has opted out of data processing. No data is returned for them and you are not charged for this row.
                  */
@@ -56901,6 +59646,9 @@ export type StealthFoundersSearchData = {
                 } | {
                     identifier: 'linkedin-user-id';
                     user_id: string;
+                } | {
+                    identifier: 'crunchbase-slug';
+                    crunchbase_slug: string;
                 }> | null;
                 noneOf?: Array<{
                     identifier: 'linkedin-slug';
@@ -56911,6 +59659,9 @@ export type StealthFoundersSearchData = {
                 } | {
                     identifier: 'linkedin-user-id';
                     user_id: string;
+                } | {
+                    identifier: 'crunchbase-slug';
+                    crunchbase_slug: string;
                 }> | null;
             } | null;
             startedInRole?: {
@@ -57053,8 +59804,8 @@ export type StealthFoundersSearchData = {
                     } | {
                         method: 'level';
                         criteria: {
-                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                         };
                     } | null;
                     fieldOfStudy?: {
@@ -57179,8 +59930,8 @@ export type StealthFoundersSearchData = {
                     } | {
                         method: 'level';
                         criteria: {
-                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                         };
                     } | null;
                     fieldOfStudy?: {
@@ -57622,8 +60373,8 @@ export type StealthFoundersSearchData = {
                     } | {
                         method: 'level';
                         criteria: {
-                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                         };
                     } | null;
                     schoolNameKeywords?: {
@@ -57756,8 +60507,8 @@ export type StealthFoundersSearchData = {
                     } | {
                         method: 'level';
                         criteria: {
-                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                         };
                     } | null;
                     schoolNameKeywords?: {
@@ -58334,6 +61085,7 @@ export type StealthFoundersSearchResponses = {
                         field_of_study_id?: string | null;
                         field_of_study_name?: string | null;
                         degree?: string | null;
+                        degree_level?: 'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate' | null;
                         grade?: string | null;
                         start_date?: string | null;
                         end_date?: string | null;
@@ -58780,6 +61532,9 @@ export type StealthFoundersCountData = {
                 } | {
                     identifier: 'linkedin-user-id';
                     user_id: string;
+                } | {
+                    identifier: 'crunchbase-slug';
+                    crunchbase_slug: string;
                 }> | null;
                 noneOf?: Array<{
                     identifier: 'linkedin-slug';
@@ -58790,6 +61545,9 @@ export type StealthFoundersCountData = {
                 } | {
                     identifier: 'linkedin-user-id';
                     user_id: string;
+                } | {
+                    identifier: 'crunchbase-slug';
+                    crunchbase_slug: string;
                 }> | null;
             } | null;
             startedInRole?: {
@@ -58932,8 +61690,8 @@ export type StealthFoundersCountData = {
                     } | {
                         method: 'level';
                         criteria: {
-                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                         };
                     } | null;
                     fieldOfStudy?: {
@@ -59058,8 +61816,8 @@ export type StealthFoundersCountData = {
                     } | {
                         method: 'level';
                         criteria: {
-                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                         };
                     } | null;
                     fieldOfStudy?: {
@@ -59501,8 +62259,8 @@ export type StealthFoundersCountData = {
                     } | {
                         method: 'level';
                         criteria: {
-                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                         };
                     } | null;
                     schoolNameKeywords?: {
@@ -59635,8 +62393,8 @@ export type StealthFoundersCountData = {
                     } | {
                         method: 'level';
                         criteria: {
-                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                         };
                     } | null;
                     schoolNameKeywords?: {
@@ -61479,9 +64237,180 @@ export type SyncBudgetedContactRevealData = {
             value: string;
         } | null;
         /**
-         * Stored contact details plus the broadest live search. Waits 90 seconds when timeBudgetMs is omitted. Priced by this choice and what is delivered, not by how long the lookup takes.
+         * Stored contact details plus a broader live search. Waits 90 seconds when timeBudgetMs is omitted. Priced by this choice and what is delivered, not by how long the lookup takes.
          */
         depth: 'medium';
+        /**
+         * Whether to check email addresses for deliverability before returning them.
+         */
+        validateEmails?: boolean;
+    } | {
+        /**
+         * Your Fiber API key
+         */
+        apiKey: string;
+        /**
+         * The person's LinkedIn identifier. Accepts a full LinkedIn profile URL (e.g. 'https://www.linkedin.com/in/williamhgates/'), a bare slug (e.g. 'williamhgates'), a Sales Navigator URN (e.g. 'ACwAAA-001MBbIvJon'), or a numeric LinkedIn user ID (e.g. '443105112').
+         */
+        linkedinUrl: string;
+        /**
+         * Which email and phone types to look for.
+         */
+        enrichmentType?: {
+            getWorkEmails?: boolean;
+            getPersonalEmails?: boolean;
+            getPhoneNumbers?: boolean;
+        };
+        /**
+         * How long this call may run, in milliseconds. Omit to use the default for the chosen depth.
+         */
+        timeBudgetMs?: number | null;
+        /**
+         * Optional current company of the person. When provided, work emails whose domain does not match this company are returned in unmatchedWorkEmails instead of emails. Set identifier to 'linkedinUrl', 'linkedinSlug', 'linkedinOrgId', or 'domain' and provide the corresponding value.
+         */
+        company?: {
+            identifier: 'linkedinUrl';
+            /**
+             * LinkedIn company URL (e.g. 'https://www.linkedin.com/company/openai').
+             */
+            value: string;
+        } | {
+            identifier: 'linkedinSlug';
+            /**
+             * LinkedIn company slug (e.g. 'openai').
+             */
+            value: string;
+        } | {
+            identifier: 'linkedinOrgId';
+            /**
+             * LinkedIn numeric organization ID (e.g. '11130470').
+             */
+            value: string;
+        } | {
+            identifier: 'domain';
+            /**
+             * Company website domain (e.g. 'openai.com').
+             */
+            value: string;
+        } | null;
+        /**
+         * Everything medium searches, plus more live sources for emails. Waits 120 seconds when timeBudgetMs is omitted. Priced by this choice and what is delivered, not by how long the lookup takes.
+         */
+        depth: 'thorough';
+        /**
+         * Whether to check email addresses for deliverability before returning them.
+         */
+        validateEmails?: boolean;
+    } | {
+        /**
+         * Your Fiber API key
+         */
+        apiKey: string;
+        /**
+         * The person's LinkedIn identifier. Accepts a full LinkedIn profile URL (e.g. 'https://www.linkedin.com/in/williamhgates/'), a bare slug (e.g. 'williamhgates'), a Sales Navigator URN (e.g. 'ACwAAA-001MBbIvJon'), or a numeric LinkedIn user ID (e.g. '443105112').
+         */
+        linkedinUrl: string;
+        /**
+         * Which email and phone types to look for.
+         */
+        enrichmentType?: {
+            getWorkEmails?: boolean;
+            getPersonalEmails?: boolean;
+            getPhoneNumbers?: boolean;
+        };
+        /**
+         * How long this call may run, in milliseconds. Omit to use the default for the chosen depth.
+         */
+        timeBudgetMs?: number | null;
+        /**
+         * Optional current company of the person. When provided, work emails whose domain does not match this company are returned in unmatchedWorkEmails instead of emails. Set identifier to 'linkedinUrl', 'linkedinSlug', 'linkedinOrgId', or 'domain' and provide the corresponding value.
+         */
+        company?: {
+            identifier: 'linkedinUrl';
+            /**
+             * LinkedIn company URL (e.g. 'https://www.linkedin.com/company/openai').
+             */
+            value: string;
+        } | {
+            identifier: 'linkedinSlug';
+            /**
+             * LinkedIn company slug (e.g. 'openai').
+             */
+            value: string;
+        } | {
+            identifier: 'linkedinOrgId';
+            /**
+             * LinkedIn numeric organization ID (e.g. '11130470').
+             */
+            value: string;
+        } | {
+            identifier: 'domain';
+            /**
+             * Company website domain (e.g. 'openai.com').
+             */
+            value: string;
+        } | null;
+        /**
+         * Everything thorough searches, plus more email sources and mobile number lookups. Waits 180 seconds when timeBudgetMs is omitted. Priced by this choice and what is delivered, not by how long the lookup takes.
+         */
+        depth: 'intensive';
+        /**
+         * Whether to check email addresses for deliverability before returning them.
+         */
+        validateEmails?: boolean;
+    } | {
+        /**
+         * Your Fiber API key
+         */
+        apiKey: string;
+        /**
+         * The person's LinkedIn identifier. Accepts a full LinkedIn profile URL (e.g. 'https://www.linkedin.com/in/williamhgates/'), a bare slug (e.g. 'williamhgates'), a Sales Navigator URN (e.g. 'ACwAAA-001MBbIvJon'), or a numeric LinkedIn user ID (e.g. '443105112').
+         */
+        linkedinUrl: string;
+        /**
+         * Which email and phone types to look for.
+         */
+        enrichmentType?: {
+            getWorkEmails?: boolean;
+            getPersonalEmails?: boolean;
+            getPhoneNumbers?: boolean;
+        };
+        /**
+         * How long this call may run, in milliseconds. Omit to use the default for the chosen depth.
+         */
+        timeBudgetMs?: number | null;
+        /**
+         * Optional current company of the person. When provided, work emails whose domain does not match this company are returned in unmatchedWorkEmails instead of emails. Set identifier to 'linkedinUrl', 'linkedinSlug', 'linkedinOrgId', or 'domain' and provide the corresponding value.
+         */
+        company?: {
+            identifier: 'linkedinUrl';
+            /**
+             * LinkedIn company URL (e.g. 'https://www.linkedin.com/company/openai').
+             */
+            value: string;
+        } | {
+            identifier: 'linkedinSlug';
+            /**
+             * LinkedIn company slug (e.g. 'openai').
+             */
+            value: string;
+        } | {
+            identifier: 'linkedinOrgId';
+            /**
+             * LinkedIn numeric organization ID (e.g. '11130470').
+             */
+            value: string;
+        } | {
+            identifier: 'domain';
+            /**
+             * Company website domain (e.g. 'openai.com').
+             */
+            value: string;
+        } | null;
+        /**
+         * The broadest live search: everything intensive searches, plus more sources, more mobile number lookups and the longest wait on slower sources. Waits 300 seconds when timeBudgetMs is omitted. Priced by this choice and what is delivered, not by how long the lookup takes.
+         */
+        depth: 'ultimate';
         /**
          * Whether to check email addresses for deliverability before returning them.
          */
@@ -66058,6 +68987,13 @@ export type ProfileLiveEnrichResponses = {
                     title?: string | null;
                     date_published?: string | null;
                 }> | null;
+                awards?: Array<{
+                    title?: string | null;
+                    summary?: string | null;
+                    linkedin_company_id?: string | null;
+                    company_name?: string | null;
+                    date?: string | null;
+                }> | null;
                 certifications?: Array<{
                     title?: string | null;
                     credential_id?: string | null;
@@ -66080,6 +69016,7 @@ export type ProfileLiveEnrichResponses = {
                     field_of_study_id?: string | null;
                     field_of_study_name?: string | null;
                     degree?: string | null;
+                    degree_level?: 'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate' | null;
                     grade?: string | null;
                     start_date?: string | null;
                     end_date?: string | null;
@@ -66170,6 +69107,12 @@ export type ProfileLiveEnrichResponses = {
                 primary_slug: string;
                 slugs?: Array<string> | null;
                 summary?: string | null;
+                test_scores?: Array<{
+                    test_date?: string | null;
+                    test_description?: string | null;
+                    test_name?: string | null;
+                    test_score?: string | null;
+                }> | null;
                 url?: string | null;
                 user_id?: string | null;
                 volunteering?: Array<{
@@ -66219,6 +69162,7 @@ export type ProfileLiveEnrichResponses = {
                     }> | null;
                 } | null;
                 is_top_voice?: boolean | null;
+                pronouns?: string | null;
                 current_job?: {
                     linkedin_company_id?: string | null;
                     is_current?: boolean | null;
@@ -66272,6 +69216,7 @@ export type ProfileLiveEnrichResponses = {
                     field_of_study_id?: string | null;
                     field_of_study_name?: string | null;
                     degree?: string | null;
+                    degree_level?: 'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate' | null;
                     grade?: string | null;
                     start_date?: string | null;
                     end_date?: string | null;
@@ -70936,6 +73881,10 @@ export type ReverseEmailLookupData = {
          * The email address of a person whose LinkedIn profile you want to find.
          */
         email: string;
+        /**
+         * When true, an email we recently found no profile for is searched again instead of returning the saved not-found result. A retry takes as long as a first lookup and, if it still finds nothing, is billed as a miss; the saved not-found result is free. Omit for the normal behaviour.
+         */
+        refreshNotFoundResults?: boolean | null;
     };
     path?: never;
     query?: never;
@@ -71092,6 +74041,13 @@ export type ReverseEmailLookupResponses = {
                     title?: string | null;
                     date_published?: string | null;
                 }> | null;
+                awards?: Array<{
+                    title?: string | null;
+                    summary?: string | null;
+                    linkedin_company_id?: string | null;
+                    company_name?: string | null;
+                    date?: string | null;
+                }> | null;
                 certifications?: Array<{
                     title?: string | null;
                     credential_id?: string | null;
@@ -71114,6 +74070,7 @@ export type ReverseEmailLookupResponses = {
                     field_of_study_id?: string | null;
                     field_of_study_name?: string | null;
                     degree?: string | null;
+                    degree_level?: 'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate' | null;
                     grade?: string | null;
                     start_date?: string | null;
                     end_date?: string | null;
@@ -71204,6 +74161,12 @@ export type ReverseEmailLookupResponses = {
                 primary_slug: string;
                 slugs?: Array<string> | null;
                 summary?: string | null;
+                test_scores?: Array<{
+                    test_date?: string | null;
+                    test_description?: string | null;
+                    test_name?: string | null;
+                    test_score?: string | null;
+                }> | null;
                 url?: string | null;
                 user_id?: string | null;
                 volunteering?: Array<{
@@ -71253,6 +74216,7 @@ export type ReverseEmailLookupResponses = {
                     }> | null;
                 } | null;
                 is_top_voice?: boolean | null;
+                pronouns?: string | null;
                 current_job?: {
                     linkedin_company_id?: string | null;
                     is_current?: boolean | null;
@@ -71306,6 +74270,7 @@ export type ReverseEmailLookupResponses = {
                     field_of_study_id?: string | null;
                     field_of_study_name?: string | null;
                     degree?: string | null;
+                    degree_level?: 'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate' | null;
                     grade?: string | null;
                     start_date?: string | null;
                     end_date?: string | null;
@@ -71973,6 +74938,13 @@ export type LiteReverseEmailLookupResponses = {
                     title?: string | null;
                     date_published?: string | null;
                 }> | null;
+                awards?: Array<{
+                    title?: string | null;
+                    summary?: string | null;
+                    linkedin_company_id?: string | null;
+                    company_name?: string | null;
+                    date?: string | null;
+                }> | null;
                 certifications?: Array<{
                     title?: string | null;
                     credential_id?: string | null;
@@ -71995,6 +74967,7 @@ export type LiteReverseEmailLookupResponses = {
                     field_of_study_id?: string | null;
                     field_of_study_name?: string | null;
                     degree?: string | null;
+                    degree_level?: 'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate' | null;
                     grade?: string | null;
                     start_date?: string | null;
                     end_date?: string | null;
@@ -72085,6 +75058,12 @@ export type LiteReverseEmailLookupResponses = {
                 primary_slug: string;
                 slugs?: Array<string> | null;
                 summary?: string | null;
+                test_scores?: Array<{
+                    test_date?: string | null;
+                    test_description?: string | null;
+                    test_name?: string | null;
+                    test_score?: string | null;
+                }> | null;
                 url?: string | null;
                 user_id?: string | null;
                 volunteering?: Array<{
@@ -72134,6 +75113,7 @@ export type LiteReverseEmailLookupResponses = {
                     }> | null;
                 } | null;
                 is_top_voice?: boolean | null;
+                pronouns?: string | null;
                 current_job?: {
                     linkedin_company_id?: string | null;
                     is_current?: boolean | null;
@@ -72187,6 +75167,7 @@ export type LiteReverseEmailLookupResponses = {
                     field_of_study_id?: string | null;
                     field_of_study_name?: string | null;
                     degree?: string | null;
+                    degree_level?: 'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate' | null;
                     grade?: string | null;
                     start_date?: string | null;
                     end_date?: string | null;
@@ -72548,6 +75529,13 @@ export type ReversePhoneLookupResponses = {
                         title?: string | null;
                         date_published?: string | null;
                     }> | null;
+                    awards?: Array<{
+                        title?: string | null;
+                        summary?: string | null;
+                        linkedin_company_id?: string | null;
+                        company_name?: string | null;
+                        date?: string | null;
+                    }> | null;
                     certifications?: Array<{
                         title?: string | null;
                         credential_id?: string | null;
@@ -72570,6 +75558,7 @@ export type ReversePhoneLookupResponses = {
                         field_of_study_id?: string | null;
                         field_of_study_name?: string | null;
                         degree?: string | null;
+                        degree_level?: 'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate' | null;
                         grade?: string | null;
                         start_date?: string | null;
                         end_date?: string | null;
@@ -72660,6 +75649,12 @@ export type ReversePhoneLookupResponses = {
                     primary_slug: string;
                     slugs?: Array<string> | null;
                     summary?: string | null;
+                    test_scores?: Array<{
+                        test_date?: string | null;
+                        test_description?: string | null;
+                        test_name?: string | null;
+                        test_score?: string | null;
+                    }> | null;
                     url?: string | null;
                     user_id?: string | null;
                     volunteering?: Array<{
@@ -72709,6 +75704,7 @@ export type ReversePhoneLookupResponses = {
                         }> | null;
                     } | null;
                     is_top_voice?: boolean | null;
+                    pronouns?: string | null;
                     current_job?: {
                         linkedin_company_id?: string | null;
                         is_current?: boolean | null;
@@ -72762,6 +75758,7 @@ export type ReversePhoneLookupResponses = {
                         field_of_study_id?: string | null;
                         field_of_study_name?: string | null;
                         degree?: string | null;
+                        degree_level?: 'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate' | null;
                         grade?: string | null;
                         start_date?: string | null;
                         end_date?: string | null;
@@ -74063,6 +77060,13 @@ export type KitchenSinkProfileResponses = {
                     title?: string | null;
                     date_published?: string | null;
                 }> | null;
+                awards?: Array<{
+                    title?: string | null;
+                    summary?: string | null;
+                    linkedin_company_id?: string | null;
+                    company_name?: string | null;
+                    date?: string | null;
+                }> | null;
                 certifications?: Array<{
                     title?: string | null;
                     credential_id?: string | null;
@@ -74085,6 +77089,7 @@ export type KitchenSinkProfileResponses = {
                     field_of_study_id?: string | null;
                     field_of_study_name?: string | null;
                     degree?: string | null;
+                    degree_level?: 'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate' | null;
                     grade?: string | null;
                     start_date?: string | null;
                     end_date?: string | null;
@@ -74175,6 +77180,12 @@ export type KitchenSinkProfileResponses = {
                 primary_slug: string;
                 slugs?: Array<string> | null;
                 summary?: string | null;
+                test_scores?: Array<{
+                    test_date?: string | null;
+                    test_description?: string | null;
+                    test_name?: string | null;
+                    test_score?: string | null;
+                }> | null;
                 url?: string | null;
                 user_id?: string | null;
                 volunteering?: Array<{
@@ -74224,6 +77235,7 @@ export type KitchenSinkProfileResponses = {
                     }> | null;
                 } | null;
                 is_top_voice?: boolean | null;
+                pronouns?: string | null;
                 current_job?: {
                     linkedin_company_id?: string | null;
                     is_current?: boolean | null;
@@ -74277,6 +77289,7 @@ export type KitchenSinkProfileResponses = {
                     field_of_study_id?: string | null;
                     field_of_study_name?: string | null;
                     degree?: string | null;
+                    degree_level?: 'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate' | null;
                     grade?: string | null;
                     start_date?: string | null;
                     end_date?: string | null;
@@ -74705,6 +77718,45 @@ export type KitchenSinkCompanyResponses = {
                     list: 'fortune-500-usa' | 'forbes-global-2000';
                     year: number;
                     rank: number;
+                }> | null;
+                vesting_schedules?: Array<{
+                    variant: string;
+                    stock_type?: string | null;
+                    total_years: number;
+                    has_one_year_cliff?: boolean | null;
+                    notes?: string | null;
+                    years: Array<{
+                        year: number;
+                        percent_of_grant: number;
+                        cadence: 'annually' | 'semi-annually' | 'quarterly' | 'monthly' | 'other';
+                        vesting_events_per_year: number;
+                        percent_per_vesting_event: number;
+                    }>;
+                    shape: 'frontloaded' | 'backloaded' | 'even' | 'erratic';
+                    cadence: 'annually' | 'semi-annually' | 'quarterly' | 'monthly' | 'other' | 'mixed';
+                    max_percent_per_year: number;
+                    min_percent_per_year: number;
+                }> | null;
+                salary_levels?: Array<{
+                    name: string;
+                    slug: string;
+                    median_total_compensation_usd?: number | null;
+                    submissions_last_24_months?: number | null;
+                    titles: Array<{
+                        name: string;
+                        slug?: string | null;
+                        total_compensation_usd?: number | null;
+                        submission_count?: number | null;
+                    }>;
+                    levels: Array<{
+                        name: string;
+                        slug: string;
+                        order: number;
+                        total_compensation_usd: number;
+                        submission_count?: number | null;
+                    }>;
+                    min_level_total_compensation_usd?: number | null;
+                    max_level_total_compensation_usd?: number | null;
                 }> | null;
                 founded_on_consensus?: string | null;
                 github_usernames?: Array<string> | null;
@@ -77150,6 +80202,13 @@ export type KitchenSinkBulkProfileResponses = {
                     title?: string | null;
                     date_published?: string | null;
                 }> | null;
+                awards?: Array<{
+                    title?: string | null;
+                    summary?: string | null;
+                    linkedin_company_id?: string | null;
+                    company_name?: string | null;
+                    date?: string | null;
+                }> | null;
                 certifications?: Array<{
                     title?: string | null;
                     credential_id?: string | null;
@@ -77172,6 +80231,7 @@ export type KitchenSinkBulkProfileResponses = {
                     field_of_study_id?: string | null;
                     field_of_study_name?: string | null;
                     degree?: string | null;
+                    degree_level?: 'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate' | null;
                     grade?: string | null;
                     start_date?: string | null;
                     end_date?: string | null;
@@ -77262,6 +80322,12 @@ export type KitchenSinkBulkProfileResponses = {
                 primary_slug: string;
                 slugs?: Array<string> | null;
                 summary?: string | null;
+                test_scores?: Array<{
+                    test_date?: string | null;
+                    test_description?: string | null;
+                    test_name?: string | null;
+                    test_score?: string | null;
+                }> | null;
                 url?: string | null;
                 user_id?: string | null;
                 volunteering?: Array<{
@@ -77311,6 +80377,7 @@ export type KitchenSinkBulkProfileResponses = {
                     }> | null;
                 } | null;
                 is_top_voice?: boolean | null;
+                pronouns?: string | null;
                 current_job?: {
                     linkedin_company_id?: string | null;
                     is_current?: boolean | null;
@@ -77364,6 +80431,7 @@ export type KitchenSinkBulkProfileResponses = {
                     field_of_study_id?: string | null;
                     field_of_study_name?: string | null;
                     degree?: string | null;
+                    degree_level?: 'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate' | null;
                     grade?: string | null;
                     start_date?: string | null;
                     end_date?: string | null;
@@ -77794,6 +80862,45 @@ export type KitchenSinkBulkCompanyResponses = {
                     list: 'fortune-500-usa' | 'forbes-global-2000';
                     year: number;
                     rank: number;
+                }> | null;
+                vesting_schedules?: Array<{
+                    variant: string;
+                    stock_type?: string | null;
+                    total_years: number;
+                    has_one_year_cliff?: boolean | null;
+                    notes?: string | null;
+                    years: Array<{
+                        year: number;
+                        percent_of_grant: number;
+                        cadence: 'annually' | 'semi-annually' | 'quarterly' | 'monthly' | 'other';
+                        vesting_events_per_year: number;
+                        percent_per_vesting_event: number;
+                    }>;
+                    shape: 'frontloaded' | 'backloaded' | 'even' | 'erratic';
+                    cadence: 'annually' | 'semi-annually' | 'quarterly' | 'monthly' | 'other' | 'mixed';
+                    max_percent_per_year: number;
+                    min_percent_per_year: number;
+                }> | null;
+                salary_levels?: Array<{
+                    name: string;
+                    slug: string;
+                    median_total_compensation_usd?: number | null;
+                    submissions_last_24_months?: number | null;
+                    titles: Array<{
+                        name: string;
+                        slug?: string | null;
+                        total_compensation_usd?: number | null;
+                        submission_count?: number | null;
+                    }>;
+                    levels: Array<{
+                        name: string;
+                        slug: string;
+                        order: number;
+                        total_compensation_usd: number;
+                        submission_count?: number | null;
+                    }>;
+                    min_level_total_compensation_usd?: number | null;
+                    max_level_total_compensation_usd?: number | null;
                 }> | null;
                 founded_on_consensus?: string | null;
                 github_usernames?: Array<string> | null;
@@ -82296,6 +85403,31 @@ export type NlpSearchParseResponses = {
                             year: number;
                         }> | null;
                     } | null;
+                    vestingSchedule?: {
+                        scope?: 'main' | 'any' | null;
+                        shapes?: Array<'frontloaded' | 'backloaded' | 'even' | 'erratic'> | null;
+                        totalYears?: {
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        } | null;
+                        cadences?: Array<'annually' | 'semi-annually' | 'quarterly' | 'monthly' | 'other' | 'mixed'> | null;
+                        hasOneYearCliff?: boolean | null;
+                    } | null;
+                    salaries?: {
+                        jobFamilySlugs?: Array<string> | null;
+                        medianTotalCompensationUsd?: {
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        } | null;
+                        maxLevelTotalCompensationUsd?: {
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        } | null;
+                        minLevelTotalCompensationUsd?: {
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        } | null;
+                    } | null;
                     jobPostingsV2?: {
                         anyOf?: Array<{
                             jobPostingStatus?: 'active' | 'closed' | 'either' | null;
@@ -83261,6 +86393,206 @@ export type NlpSearchParseResponses = {
                         allOf?: Array<string> | null;
                         noneOf?: Array<string> | null;
                     } | null;
+                    fundingRoundsV2?: {
+                        anyOf?: Array<{
+                            roundTypes?: {
+                                anyOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                                noneOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                            } | null;
+                            roundDate?: {
+                                strategy: 'absolute';
+                                range?: {
+                                    lowerBound?: string | null;
+                                    upperBound?: string | null;
+                                } | null;
+                            } | {
+                                strategy: 'relative';
+                                window?: {
+                                    method: 'within';
+                                    period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                                    lowerBound?: number | null;
+                                    upperBound?: number | null;
+                                } | {
+                                    method: 'calendar';
+                                    which: 'current' | 'previous';
+                                    period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                                } | null;
+                            } | null;
+                            investors?: {
+                                anyOf?: Array<{
+                                    type: 'domain';
+                                    domain: string;
+                                } | {
+                                    type: 'linkedin-url';
+                                    linkedin_url: string;
+                                } | {
+                                    type: 'linkedin-slug';
+                                    linkedin_slug: string;
+                                } | {
+                                    type: 'linkedin-org-id';
+                                    org_id: string;
+                                }> | null;
+                                allOf?: Array<{
+                                    type: 'domain';
+                                    domain: string;
+                                } | {
+                                    type: 'linkedin-url';
+                                    linkedin_url: string;
+                                } | {
+                                    type: 'linkedin-slug';
+                                    linkedin_slug: string;
+                                } | {
+                                    type: 'linkedin-org-id';
+                                    org_id: string;
+                                }> | null;
+                                noneOf?: Array<{
+                                    type: 'domain';
+                                    domain: string;
+                                } | {
+                                    type: 'linkedin-url';
+                                    linkedin_url: string;
+                                } | {
+                                    type: 'linkedin-slug';
+                                    linkedin_slug: string;
+                                } | {
+                                    type: 'linkedin-org-id';
+                                    org_id: string;
+                                }> | null;
+                            } | null;
+                        }> | null;
+                        allOf?: Array<{
+                            roundTypes?: {
+                                anyOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                                noneOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                            } | null;
+                            roundDate?: {
+                                strategy: 'absolute';
+                                range?: {
+                                    lowerBound?: string | null;
+                                    upperBound?: string | null;
+                                } | null;
+                            } | {
+                                strategy: 'relative';
+                                window?: {
+                                    method: 'within';
+                                    period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                                    lowerBound?: number | null;
+                                    upperBound?: number | null;
+                                } | {
+                                    method: 'calendar';
+                                    which: 'current' | 'previous';
+                                    period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                                } | null;
+                            } | null;
+                            investors?: {
+                                anyOf?: Array<{
+                                    type: 'domain';
+                                    domain: string;
+                                } | {
+                                    type: 'linkedin-url';
+                                    linkedin_url: string;
+                                } | {
+                                    type: 'linkedin-slug';
+                                    linkedin_slug: string;
+                                } | {
+                                    type: 'linkedin-org-id';
+                                    org_id: string;
+                                }> | null;
+                                allOf?: Array<{
+                                    type: 'domain';
+                                    domain: string;
+                                } | {
+                                    type: 'linkedin-url';
+                                    linkedin_url: string;
+                                } | {
+                                    type: 'linkedin-slug';
+                                    linkedin_slug: string;
+                                } | {
+                                    type: 'linkedin-org-id';
+                                    org_id: string;
+                                }> | null;
+                                noneOf?: Array<{
+                                    type: 'domain';
+                                    domain: string;
+                                } | {
+                                    type: 'linkedin-url';
+                                    linkedin_url: string;
+                                } | {
+                                    type: 'linkedin-slug';
+                                    linkedin_slug: string;
+                                } | {
+                                    type: 'linkedin-org-id';
+                                    org_id: string;
+                                }> | null;
+                            } | null;
+                        }> | null;
+                        noneOf?: Array<{
+                            roundTypes?: {
+                                anyOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                                noneOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                            } | null;
+                            roundDate?: {
+                                strategy: 'absolute';
+                                range?: {
+                                    lowerBound?: string | null;
+                                    upperBound?: string | null;
+                                } | null;
+                            } | {
+                                strategy: 'relative';
+                                window?: {
+                                    method: 'within';
+                                    period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                                    lowerBound?: number | null;
+                                    upperBound?: number | null;
+                                } | {
+                                    method: 'calendar';
+                                    which: 'current' | 'previous';
+                                    period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                                } | null;
+                            } | null;
+                            investors?: {
+                                anyOf?: Array<{
+                                    type: 'domain';
+                                    domain: string;
+                                } | {
+                                    type: 'linkedin-url';
+                                    linkedin_url: string;
+                                } | {
+                                    type: 'linkedin-slug';
+                                    linkedin_slug: string;
+                                } | {
+                                    type: 'linkedin-org-id';
+                                    org_id: string;
+                                }> | null;
+                                allOf?: Array<{
+                                    type: 'domain';
+                                    domain: string;
+                                } | {
+                                    type: 'linkedin-url';
+                                    linkedin_url: string;
+                                } | {
+                                    type: 'linkedin-slug';
+                                    linkedin_slug: string;
+                                } | {
+                                    type: 'linkedin-org-id';
+                                    org_id: string;
+                                }> | null;
+                                noneOf?: Array<{
+                                    type: 'domain';
+                                    domain: string;
+                                } | {
+                                    type: 'linkedin-url';
+                                    linkedin_url: string;
+                                } | {
+                                    type: 'linkedin-slug';
+                                    linkedin_slug: string;
+                                } | {
+                                    type: 'linkedin-org-id';
+                                    org_id: string;
+                                }> | null;
+                            } | null;
+                        }> | null;
+                    } | null;
                     revenueRangeUSD?: {
                         lowerBound?: number | null;
                         upperBound?: number | null;
@@ -83328,7 +86660,7 @@ export type NlpSearchParseResponses = {
                         noneOf?: Array<'raised-from-top-vc' | 'is-government' | 'is-school' | 'venture-backed-startup'> | null;
                     } | null;
                     /**
-                     * Filter companies by the industries they are tagged with on LinkedIn. To get the list of valid values, each with its company count, use the `getIndustries` endpoint (`GET /v1/enums/industries`), and hide values with very small counts from your filter UI, since a value with only a handful of companies behind it is a no-op filter. Values must match the enum exactly — a misspelled or retired value returns zero results with no error or warning. This filter matches LinkedIn's own industry tags, which are narrow and granular. For broader matching use `industriesV2` (Fiber's standardized categories, listed as `fiberIndustries` in the same response) or `crunchbaseCategories` / `crunchbaseCategoryGroups` for Crunchbase's taxonomy — the three are separate classifications and are not interchangeable.
+                     * Filter companies by the industries they are tagged with on LinkedIn. To get the list of valid values, each with its company count, use the `getIndustries` endpoint (`GET /v1/enums/industries`), and hide values with very small counts from your filter UI, since a value with only a handful of companies behind it is a no-op filter. This filter matches LinkedIn's own industry tags, which are narrow and granular. For broader matching use `industriesV2` (Fiber's standardized categories, listed as `fiberIndustries` in the same response) or `crunchbaseCategories` / `crunchbaseCategoryGroups` for Crunchbase's taxonomy — the three are separate classifications and are not interchangeable.
                      */
                     linkedinIndustries?: {
                         anyOf?: Array<string> | null;
@@ -83484,6 +86816,9 @@ export type NlpSearchParseResponses = {
                         } | {
                             identifier: 'linkedin-user-id';
                             user_id: string;
+                        } | {
+                            identifier: 'crunchbase-slug';
+                            crunchbase_slug: string;
                         }> | null;
                         noneOf?: Array<{
                             identifier: 'linkedin-slug';
@@ -83494,6 +86829,9 @@ export type NlpSearchParseResponses = {
                         } | {
                             identifier: 'linkedin-user-id';
                             user_id: string;
+                        } | {
+                            identifier: 'crunchbase-slug';
+                            crunchbase_slug: string;
                         }> | null;
                     } | null;
                     startedInRole?: {
@@ -83741,8 +87079,8 @@ export type NlpSearchParseResponses = {
                             } | {
                                 method: 'level';
                                 criteria: {
-                                    anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                                    noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                                    anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                                    noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                                 };
                             } | null;
                             fieldOfStudy?: {
@@ -83867,8 +87205,8 @@ export type NlpSearchParseResponses = {
                             } | {
                                 method: 'level';
                                 criteria: {
-                                    anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                                    noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                                    anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                                    noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                                 };
                             } | null;
                             fieldOfStudy?: {
@@ -84310,8 +87648,8 @@ export type NlpSearchParseResponses = {
                             } | {
                                 method: 'level';
                                 criteria: {
-                                    anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                                    noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                                    anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                                    noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                                 };
                             } | null;
                             schoolNameKeywords?: {
@@ -84444,8 +87782,8 @@ export type NlpSearchParseResponses = {
                             } | {
                                 method: 'level';
                                 criteria: {
-                                    anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                                    noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                                    anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                                    noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                                 };
                             } | null;
                             schoolNameKeywords?: {
@@ -85578,6 +88916,31 @@ export type SlushieRunResponses = {
                             year: number;
                         }> | null;
                     } | null;
+                    vestingSchedule?: {
+                        scope?: 'main' | 'any' | null;
+                        shapes?: Array<'frontloaded' | 'backloaded' | 'even' | 'erratic'> | null;
+                        totalYears?: {
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        } | null;
+                        cadences?: Array<'annually' | 'semi-annually' | 'quarterly' | 'monthly' | 'other' | 'mixed'> | null;
+                        hasOneYearCliff?: boolean | null;
+                    } | null;
+                    salaries?: {
+                        jobFamilySlugs?: Array<string> | null;
+                        medianTotalCompensationUsd?: {
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        } | null;
+                        maxLevelTotalCompensationUsd?: {
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        } | null;
+                        minLevelTotalCompensationUsd?: {
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        } | null;
+                    } | null;
                     jobPostingsV2?: {
                         anyOf?: Array<{
                             jobPostingStatus?: 'active' | 'closed' | 'either' | null;
@@ -86543,6 +89906,206 @@ export type SlushieRunResponses = {
                         allOf?: Array<string> | null;
                         noneOf?: Array<string> | null;
                     } | null;
+                    fundingRoundsV2?: {
+                        anyOf?: Array<{
+                            roundTypes?: {
+                                anyOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                                noneOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                            } | null;
+                            roundDate?: {
+                                strategy: 'absolute';
+                                range?: {
+                                    lowerBound?: string | null;
+                                    upperBound?: string | null;
+                                } | null;
+                            } | {
+                                strategy: 'relative';
+                                window?: {
+                                    method: 'within';
+                                    period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                                    lowerBound?: number | null;
+                                    upperBound?: number | null;
+                                } | {
+                                    method: 'calendar';
+                                    which: 'current' | 'previous';
+                                    period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                                } | null;
+                            } | null;
+                            investors?: {
+                                anyOf?: Array<{
+                                    type: 'domain';
+                                    domain: string;
+                                } | {
+                                    type: 'linkedin-url';
+                                    linkedin_url: string;
+                                } | {
+                                    type: 'linkedin-slug';
+                                    linkedin_slug: string;
+                                } | {
+                                    type: 'linkedin-org-id';
+                                    org_id: string;
+                                }> | null;
+                                allOf?: Array<{
+                                    type: 'domain';
+                                    domain: string;
+                                } | {
+                                    type: 'linkedin-url';
+                                    linkedin_url: string;
+                                } | {
+                                    type: 'linkedin-slug';
+                                    linkedin_slug: string;
+                                } | {
+                                    type: 'linkedin-org-id';
+                                    org_id: string;
+                                }> | null;
+                                noneOf?: Array<{
+                                    type: 'domain';
+                                    domain: string;
+                                } | {
+                                    type: 'linkedin-url';
+                                    linkedin_url: string;
+                                } | {
+                                    type: 'linkedin-slug';
+                                    linkedin_slug: string;
+                                } | {
+                                    type: 'linkedin-org-id';
+                                    org_id: string;
+                                }> | null;
+                            } | null;
+                        }> | null;
+                        allOf?: Array<{
+                            roundTypes?: {
+                                anyOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                                noneOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                            } | null;
+                            roundDate?: {
+                                strategy: 'absolute';
+                                range?: {
+                                    lowerBound?: string | null;
+                                    upperBound?: string | null;
+                                } | null;
+                            } | {
+                                strategy: 'relative';
+                                window?: {
+                                    method: 'within';
+                                    period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                                    lowerBound?: number | null;
+                                    upperBound?: number | null;
+                                } | {
+                                    method: 'calendar';
+                                    which: 'current' | 'previous';
+                                    period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                                } | null;
+                            } | null;
+                            investors?: {
+                                anyOf?: Array<{
+                                    type: 'domain';
+                                    domain: string;
+                                } | {
+                                    type: 'linkedin-url';
+                                    linkedin_url: string;
+                                } | {
+                                    type: 'linkedin-slug';
+                                    linkedin_slug: string;
+                                } | {
+                                    type: 'linkedin-org-id';
+                                    org_id: string;
+                                }> | null;
+                                allOf?: Array<{
+                                    type: 'domain';
+                                    domain: string;
+                                } | {
+                                    type: 'linkedin-url';
+                                    linkedin_url: string;
+                                } | {
+                                    type: 'linkedin-slug';
+                                    linkedin_slug: string;
+                                } | {
+                                    type: 'linkedin-org-id';
+                                    org_id: string;
+                                }> | null;
+                                noneOf?: Array<{
+                                    type: 'domain';
+                                    domain: string;
+                                } | {
+                                    type: 'linkedin-url';
+                                    linkedin_url: string;
+                                } | {
+                                    type: 'linkedin-slug';
+                                    linkedin_slug: string;
+                                } | {
+                                    type: 'linkedin-org-id';
+                                    org_id: string;
+                                }> | null;
+                            } | null;
+                        }> | null;
+                        noneOf?: Array<{
+                            roundTypes?: {
+                                anyOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                                noneOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                            } | null;
+                            roundDate?: {
+                                strategy: 'absolute';
+                                range?: {
+                                    lowerBound?: string | null;
+                                    upperBound?: string | null;
+                                } | null;
+                            } | {
+                                strategy: 'relative';
+                                window?: {
+                                    method: 'within';
+                                    period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                                    lowerBound?: number | null;
+                                    upperBound?: number | null;
+                                } | {
+                                    method: 'calendar';
+                                    which: 'current' | 'previous';
+                                    period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                                } | null;
+                            } | null;
+                            investors?: {
+                                anyOf?: Array<{
+                                    type: 'domain';
+                                    domain: string;
+                                } | {
+                                    type: 'linkedin-url';
+                                    linkedin_url: string;
+                                } | {
+                                    type: 'linkedin-slug';
+                                    linkedin_slug: string;
+                                } | {
+                                    type: 'linkedin-org-id';
+                                    org_id: string;
+                                }> | null;
+                                allOf?: Array<{
+                                    type: 'domain';
+                                    domain: string;
+                                } | {
+                                    type: 'linkedin-url';
+                                    linkedin_url: string;
+                                } | {
+                                    type: 'linkedin-slug';
+                                    linkedin_slug: string;
+                                } | {
+                                    type: 'linkedin-org-id';
+                                    org_id: string;
+                                }> | null;
+                                noneOf?: Array<{
+                                    type: 'domain';
+                                    domain: string;
+                                } | {
+                                    type: 'linkedin-url';
+                                    linkedin_url: string;
+                                } | {
+                                    type: 'linkedin-slug';
+                                    linkedin_slug: string;
+                                } | {
+                                    type: 'linkedin-org-id';
+                                    org_id: string;
+                                }> | null;
+                            } | null;
+                        }> | null;
+                    } | null;
                     revenueRangeUSD?: {
                         lowerBound?: number | null;
                         upperBound?: number | null;
@@ -86610,7 +90173,7 @@ export type SlushieRunResponses = {
                         noneOf?: Array<'raised-from-top-vc' | 'is-government' | 'is-school' | 'venture-backed-startup'> | null;
                     } | null;
                     /**
-                     * Filter companies by the industries they are tagged with on LinkedIn. To get the list of valid values, each with its company count, use the `getIndustries` endpoint (`GET /v1/enums/industries`), and hide values with very small counts from your filter UI, since a value with only a handful of companies behind it is a no-op filter. Values must match the enum exactly — a misspelled or retired value returns zero results with no error or warning. This filter matches LinkedIn's own industry tags, which are narrow and granular. For broader matching use `industriesV2` (Fiber's standardized categories, listed as `fiberIndustries` in the same response) or `crunchbaseCategories` / `crunchbaseCategoryGroups` for Crunchbase's taxonomy — the three are separate classifications and are not interchangeable.
+                     * Filter companies by the industries they are tagged with on LinkedIn. To get the list of valid values, each with its company count, use the `getIndustries` endpoint (`GET /v1/enums/industries`), and hide values with very small counts from your filter UI, since a value with only a handful of companies behind it is a no-op filter. This filter matches LinkedIn's own industry tags, which are narrow and granular. For broader matching use `industriesV2` (Fiber's standardized categories, listed as `fiberIndustries` in the same response) or `crunchbaseCategories` / `crunchbaseCategoryGroups` for Crunchbase's taxonomy — the three are separate classifications and are not interchangeable.
                      */
                     linkedinIndustries?: {
                         anyOf?: Array<string> | null;
@@ -86766,6 +90329,9 @@ export type SlushieRunResponses = {
                         } | {
                             identifier: 'linkedin-user-id';
                             user_id: string;
+                        } | {
+                            identifier: 'crunchbase-slug';
+                            crunchbase_slug: string;
                         }> | null;
                         noneOf?: Array<{
                             identifier: 'linkedin-slug';
@@ -86776,6 +90342,9 @@ export type SlushieRunResponses = {
                         } | {
                             identifier: 'linkedin-user-id';
                             user_id: string;
+                        } | {
+                            identifier: 'crunchbase-slug';
+                            crunchbase_slug: string;
                         }> | null;
                     } | null;
                     startedInRole?: {
@@ -87023,8 +90592,8 @@ export type SlushieRunResponses = {
                             } | {
                                 method: 'level';
                                 criteria: {
-                                    anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                                    noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                                    anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                                    noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                                 };
                             } | null;
                             fieldOfStudy?: {
@@ -87149,8 +90718,8 @@ export type SlushieRunResponses = {
                             } | {
                                 method: 'level';
                                 criteria: {
-                                    anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                                    noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                                    anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                                    noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                                 };
                             } | null;
                             fieldOfStudy?: {
@@ -87592,8 +91161,8 @@ export type SlushieRunResponses = {
                             } | {
                                 method: 'level';
                                 criteria: {
-                                    anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                                    noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                                    anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                                    noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                                 };
                             } | null;
                             schoolNameKeywords?: {
@@ -87726,8 +91295,8 @@ export type SlushieRunResponses = {
                             } | {
                                 method: 'level';
                                 criteria: {
-                                    anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                                    noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                                    anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                                    noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                                 };
                             } | null;
                             schoolNameKeywords?: {
@@ -88241,6 +91810,45 @@ export type SlushieRunResponses = {
                         list: 'fortune-500-usa' | 'forbes-global-2000';
                         year: number;
                         rank: number;
+                    }> | null;
+                    vesting_schedules?: Array<{
+                        variant: string;
+                        stock_type?: string | null;
+                        total_years: number;
+                        has_one_year_cliff?: boolean | null;
+                        notes?: string | null;
+                        years: Array<{
+                            year: number;
+                            percent_of_grant: number;
+                            cadence: 'annually' | 'semi-annually' | 'quarterly' | 'monthly' | 'other';
+                            vesting_events_per_year: number;
+                            percent_per_vesting_event: number;
+                        }>;
+                        shape: 'frontloaded' | 'backloaded' | 'even' | 'erratic';
+                        cadence: 'annually' | 'semi-annually' | 'quarterly' | 'monthly' | 'other' | 'mixed';
+                        max_percent_per_year: number;
+                        min_percent_per_year: number;
+                    }> | null;
+                    salary_levels?: Array<{
+                        name: string;
+                        slug: string;
+                        median_total_compensation_usd?: number | null;
+                        submissions_last_24_months?: number | null;
+                        titles: Array<{
+                            name: string;
+                            slug?: string | null;
+                            total_compensation_usd?: number | null;
+                            submission_count?: number | null;
+                        }>;
+                        levels: Array<{
+                            name: string;
+                            slug: string;
+                            order: number;
+                            total_compensation_usd: number;
+                            submission_count?: number | null;
+                        }>;
+                        min_level_total_compensation_usd?: number | null;
+                        max_level_total_compensation_usd?: number | null;
                     }> | null;
                     founded_on_consensus?: string | null;
                     github_usernames?: Array<string> | null;
@@ -90306,6 +93914,13 @@ export type SlushieRunResponses = {
                         title?: string | null;
                         date_published?: string | null;
                     }> | null;
+                    awards?: Array<{
+                        title?: string | null;
+                        summary?: string | null;
+                        linkedin_company_id?: string | null;
+                        company_name?: string | null;
+                        date?: string | null;
+                    }> | null;
                     certifications?: Array<{
                         title?: string | null;
                         credential_id?: string | null;
@@ -90328,6 +93943,7 @@ export type SlushieRunResponses = {
                         field_of_study_id?: string | null;
                         field_of_study_name?: string | null;
                         degree?: string | null;
+                        degree_level?: 'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate' | null;
                         grade?: string | null;
                         start_date?: string | null;
                         end_date?: string | null;
@@ -90418,6 +94034,12 @@ export type SlushieRunResponses = {
                     primary_slug: string;
                     slugs?: Array<string> | null;
                     summary?: string | null;
+                    test_scores?: Array<{
+                        test_date?: string | null;
+                        test_description?: string | null;
+                        test_name?: string | null;
+                        test_score?: string | null;
+                    }> | null;
                     url?: string | null;
                     user_id?: string | null;
                     volunteering?: Array<{
@@ -90467,6 +94089,7 @@ export type SlushieRunResponses = {
                         }> | null;
                     } | null;
                     is_top_voice?: boolean | null;
+                    pronouns?: string | null;
                     current_job?: {
                         linkedin_company_id?: string | null;
                         is_current?: boolean | null;
@@ -90520,6 +94143,7 @@ export type SlushieRunResponses = {
                         field_of_study_id?: string | null;
                         field_of_study_name?: string | null;
                         degree?: string | null;
+                        degree_level?: 'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate' | null;
                         grade?: string | null;
                         start_date?: string | null;
                         end_date?: string | null;
@@ -91105,6 +94729,31 @@ export type CreateSavedSearchData = {
                         };
                         year: number;
                     }> | null;
+                } | null;
+                vestingSchedule?: {
+                    scope?: 'main' | 'any' | null;
+                    shapes?: Array<'frontloaded' | 'backloaded' | 'even' | 'erratic'> | null;
+                    totalYears?: {
+                        lowerBound?: number | null;
+                        upperBound?: number | null;
+                    } | null;
+                    cadences?: Array<'annually' | 'semi-annually' | 'quarterly' | 'monthly' | 'other' | 'mixed'> | null;
+                    hasOneYearCliff?: boolean | null;
+                } | null;
+                salaries?: {
+                    jobFamilySlugs?: Array<string> | null;
+                    medianTotalCompensationUsd?: {
+                        lowerBound?: number | null;
+                        upperBound?: number | null;
+                    } | null;
+                    maxLevelTotalCompensationUsd?: {
+                        lowerBound?: number | null;
+                        upperBound?: number | null;
+                    } | null;
+                    minLevelTotalCompensationUsd?: {
+                        lowerBound?: number | null;
+                        upperBound?: number | null;
+                    } | null;
                 } | null;
                 jobPostingsV2?: {
                     anyOf?: Array<{
@@ -92071,6 +95720,206 @@ export type CreateSavedSearchData = {
                     allOf?: Array<string> | null;
                     noneOf?: Array<string> | null;
                 } | null;
+                fundingRoundsV2?: {
+                    anyOf?: Array<{
+                        roundTypes?: {
+                            anyOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                            noneOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                        } | null;
+                        roundDate?: {
+                            strategy: 'absolute';
+                            range?: {
+                                lowerBound?: string | null;
+                                upperBound?: string | null;
+                            } | null;
+                        } | {
+                            strategy: 'relative';
+                            window?: {
+                                method: 'within';
+                                period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                                lowerBound?: number | null;
+                                upperBound?: number | null;
+                            } | {
+                                method: 'calendar';
+                                which: 'current' | 'previous';
+                                period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                            } | null;
+                        } | null;
+                        investors?: {
+                            anyOf?: Array<{
+                                type: 'domain';
+                                domain: string;
+                            } | {
+                                type: 'linkedin-url';
+                                linkedin_url: string;
+                            } | {
+                                type: 'linkedin-slug';
+                                linkedin_slug: string;
+                            } | {
+                                type: 'linkedin-org-id';
+                                org_id: string;
+                            }> | null;
+                            allOf?: Array<{
+                                type: 'domain';
+                                domain: string;
+                            } | {
+                                type: 'linkedin-url';
+                                linkedin_url: string;
+                            } | {
+                                type: 'linkedin-slug';
+                                linkedin_slug: string;
+                            } | {
+                                type: 'linkedin-org-id';
+                                org_id: string;
+                            }> | null;
+                            noneOf?: Array<{
+                                type: 'domain';
+                                domain: string;
+                            } | {
+                                type: 'linkedin-url';
+                                linkedin_url: string;
+                            } | {
+                                type: 'linkedin-slug';
+                                linkedin_slug: string;
+                            } | {
+                                type: 'linkedin-org-id';
+                                org_id: string;
+                            }> | null;
+                        } | null;
+                    }> | null;
+                    allOf?: Array<{
+                        roundTypes?: {
+                            anyOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                            noneOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                        } | null;
+                        roundDate?: {
+                            strategy: 'absolute';
+                            range?: {
+                                lowerBound?: string | null;
+                                upperBound?: string | null;
+                            } | null;
+                        } | {
+                            strategy: 'relative';
+                            window?: {
+                                method: 'within';
+                                period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                                lowerBound?: number | null;
+                                upperBound?: number | null;
+                            } | {
+                                method: 'calendar';
+                                which: 'current' | 'previous';
+                                period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                            } | null;
+                        } | null;
+                        investors?: {
+                            anyOf?: Array<{
+                                type: 'domain';
+                                domain: string;
+                            } | {
+                                type: 'linkedin-url';
+                                linkedin_url: string;
+                            } | {
+                                type: 'linkedin-slug';
+                                linkedin_slug: string;
+                            } | {
+                                type: 'linkedin-org-id';
+                                org_id: string;
+                            }> | null;
+                            allOf?: Array<{
+                                type: 'domain';
+                                domain: string;
+                            } | {
+                                type: 'linkedin-url';
+                                linkedin_url: string;
+                            } | {
+                                type: 'linkedin-slug';
+                                linkedin_slug: string;
+                            } | {
+                                type: 'linkedin-org-id';
+                                org_id: string;
+                            }> | null;
+                            noneOf?: Array<{
+                                type: 'domain';
+                                domain: string;
+                            } | {
+                                type: 'linkedin-url';
+                                linkedin_url: string;
+                            } | {
+                                type: 'linkedin-slug';
+                                linkedin_slug: string;
+                            } | {
+                                type: 'linkedin-org-id';
+                                org_id: string;
+                            }> | null;
+                        } | null;
+                    }> | null;
+                    noneOf?: Array<{
+                        roundTypes?: {
+                            anyOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                            noneOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                        } | null;
+                        roundDate?: {
+                            strategy: 'absolute';
+                            range?: {
+                                lowerBound?: string | null;
+                                upperBound?: string | null;
+                            } | null;
+                        } | {
+                            strategy: 'relative';
+                            window?: {
+                                method: 'within';
+                                period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                                lowerBound?: number | null;
+                                upperBound?: number | null;
+                            } | {
+                                method: 'calendar';
+                                which: 'current' | 'previous';
+                                period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                            } | null;
+                        } | null;
+                        investors?: {
+                            anyOf?: Array<{
+                                type: 'domain';
+                                domain: string;
+                            } | {
+                                type: 'linkedin-url';
+                                linkedin_url: string;
+                            } | {
+                                type: 'linkedin-slug';
+                                linkedin_slug: string;
+                            } | {
+                                type: 'linkedin-org-id';
+                                org_id: string;
+                            }> | null;
+                            allOf?: Array<{
+                                type: 'domain';
+                                domain: string;
+                            } | {
+                                type: 'linkedin-url';
+                                linkedin_url: string;
+                            } | {
+                                type: 'linkedin-slug';
+                                linkedin_slug: string;
+                            } | {
+                                type: 'linkedin-org-id';
+                                org_id: string;
+                            }> | null;
+                            noneOf?: Array<{
+                                type: 'domain';
+                                domain: string;
+                            } | {
+                                type: 'linkedin-url';
+                                linkedin_url: string;
+                            } | {
+                                type: 'linkedin-slug';
+                                linkedin_slug: string;
+                            } | {
+                                type: 'linkedin-org-id';
+                                org_id: string;
+                            }> | null;
+                        } | null;
+                    }> | null;
+                } | null;
                 revenueRangeUSD?: {
                     lowerBound?: number | null;
                     upperBound?: number | null;
@@ -92138,7 +95987,7 @@ export type CreateSavedSearchData = {
                     noneOf?: Array<'raised-from-top-vc' | 'is-government' | 'is-school' | 'venture-backed-startup'> | null;
                 } | null;
                 /**
-                 * Filter companies by the industries they are tagged with on LinkedIn. To get the list of valid values, each with its company count, use the `getIndustries` endpoint (`GET /v1/enums/industries`), and hide values with very small counts from your filter UI, since a value with only a handful of companies behind it is a no-op filter. Values must match the enum exactly — a misspelled or retired value returns zero results with no error or warning. This filter matches LinkedIn's own industry tags, which are narrow and granular. For broader matching use `industriesV2` (Fiber's standardized categories, listed as `fiberIndustries` in the same response) or `crunchbaseCategories` / `crunchbaseCategoryGroups` for Crunchbase's taxonomy — the three are separate classifications and are not interchangeable.
+                 * Filter companies by the industries they are tagged with on LinkedIn. To get the list of valid values, each with its company count, use the `getIndustries` endpoint (`GET /v1/enums/industries`), and hide values with very small counts from your filter UI, since a value with only a handful of companies behind it is a no-op filter. This filter matches LinkedIn's own industry tags, which are narrow and granular. For broader matching use `industriesV2` (Fiber's standardized categories, listed as `fiberIndustries` in the same response) or `crunchbaseCategories` / `crunchbaseCategoryGroups` for Crunchbase's taxonomy — the three are separate classifications and are not interchangeable.
                  */
                 linkedinIndustries?: {
                     anyOf?: Array<string> | null;
@@ -92298,6 +96147,9 @@ export type CreateSavedSearchData = {
                     } | {
                         identifier: 'linkedin-user-id';
                         user_id: string;
+                    } | {
+                        identifier: 'crunchbase-slug';
+                        crunchbase_slug: string;
                     }> | null;
                     noneOf?: Array<{
                         identifier: 'linkedin-slug';
@@ -92308,6 +96160,9 @@ export type CreateSavedSearchData = {
                     } | {
                         identifier: 'linkedin-user-id';
                         user_id: string;
+                    } | {
+                        identifier: 'crunchbase-slug';
+                        crunchbase_slug: string;
                     }> | null;
                 } | null;
                 startedInRole?: {
@@ -92555,8 +96410,8 @@ export type CreateSavedSearchData = {
                         } | {
                             method: 'level';
                             criteria: {
-                                anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                                noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                                anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                                noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                             };
                         } | null;
                         fieldOfStudy?: {
@@ -92681,8 +96536,8 @@ export type CreateSavedSearchData = {
                         } | {
                             method: 'level';
                             criteria: {
-                                anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                                noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                                anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                                noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                             };
                         } | null;
                         fieldOfStudy?: {
@@ -93124,8 +96979,8 @@ export type CreateSavedSearchData = {
                         } | {
                             method: 'level';
                             criteria: {
-                                anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                                noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                                anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                                noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                             };
                         } | null;
                         schoolNameKeywords?: {
@@ -93258,8 +97113,8 @@ export type CreateSavedSearchData = {
                         } | {
                             method: 'level';
                             criteria: {
-                                anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                                noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                                anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                                noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                             };
                         } | null;
                         schoolNameKeywords?: {
@@ -94017,6 +97872,31 @@ export type CreateSavedSearchData = {
                         year: number;
                     }> | null;
                 } | null;
+                vestingSchedule?: {
+                    scope?: 'main' | 'any' | null;
+                    shapes?: Array<'frontloaded' | 'backloaded' | 'even' | 'erratic'> | null;
+                    totalYears?: {
+                        lowerBound?: number | null;
+                        upperBound?: number | null;
+                    } | null;
+                    cadences?: Array<'annually' | 'semi-annually' | 'quarterly' | 'monthly' | 'other' | 'mixed'> | null;
+                    hasOneYearCliff?: boolean | null;
+                } | null;
+                salaries?: {
+                    jobFamilySlugs?: Array<string> | null;
+                    medianTotalCompensationUsd?: {
+                        lowerBound?: number | null;
+                        upperBound?: number | null;
+                    } | null;
+                    maxLevelTotalCompensationUsd?: {
+                        lowerBound?: number | null;
+                        upperBound?: number | null;
+                    } | null;
+                    minLevelTotalCompensationUsd?: {
+                        lowerBound?: number | null;
+                        upperBound?: number | null;
+                    } | null;
+                } | null;
                 jobPostingsV2?: {
                     anyOf?: Array<{
                         jobPostingStatus?: 'active' | 'closed' | 'either' | null;
@@ -94982,6 +98862,206 @@ export type CreateSavedSearchData = {
                     allOf?: Array<string> | null;
                     noneOf?: Array<string> | null;
                 } | null;
+                fundingRoundsV2?: {
+                    anyOf?: Array<{
+                        roundTypes?: {
+                            anyOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                            noneOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                        } | null;
+                        roundDate?: {
+                            strategy: 'absolute';
+                            range?: {
+                                lowerBound?: string | null;
+                                upperBound?: string | null;
+                            } | null;
+                        } | {
+                            strategy: 'relative';
+                            window?: {
+                                method: 'within';
+                                period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                                lowerBound?: number | null;
+                                upperBound?: number | null;
+                            } | {
+                                method: 'calendar';
+                                which: 'current' | 'previous';
+                                period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                            } | null;
+                        } | null;
+                        investors?: {
+                            anyOf?: Array<{
+                                type: 'domain';
+                                domain: string;
+                            } | {
+                                type: 'linkedin-url';
+                                linkedin_url: string;
+                            } | {
+                                type: 'linkedin-slug';
+                                linkedin_slug: string;
+                            } | {
+                                type: 'linkedin-org-id';
+                                org_id: string;
+                            }> | null;
+                            allOf?: Array<{
+                                type: 'domain';
+                                domain: string;
+                            } | {
+                                type: 'linkedin-url';
+                                linkedin_url: string;
+                            } | {
+                                type: 'linkedin-slug';
+                                linkedin_slug: string;
+                            } | {
+                                type: 'linkedin-org-id';
+                                org_id: string;
+                            }> | null;
+                            noneOf?: Array<{
+                                type: 'domain';
+                                domain: string;
+                            } | {
+                                type: 'linkedin-url';
+                                linkedin_url: string;
+                            } | {
+                                type: 'linkedin-slug';
+                                linkedin_slug: string;
+                            } | {
+                                type: 'linkedin-org-id';
+                                org_id: string;
+                            }> | null;
+                        } | null;
+                    }> | null;
+                    allOf?: Array<{
+                        roundTypes?: {
+                            anyOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                            noneOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                        } | null;
+                        roundDate?: {
+                            strategy: 'absolute';
+                            range?: {
+                                lowerBound?: string | null;
+                                upperBound?: string | null;
+                            } | null;
+                        } | {
+                            strategy: 'relative';
+                            window?: {
+                                method: 'within';
+                                period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                                lowerBound?: number | null;
+                                upperBound?: number | null;
+                            } | {
+                                method: 'calendar';
+                                which: 'current' | 'previous';
+                                period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                            } | null;
+                        } | null;
+                        investors?: {
+                            anyOf?: Array<{
+                                type: 'domain';
+                                domain: string;
+                            } | {
+                                type: 'linkedin-url';
+                                linkedin_url: string;
+                            } | {
+                                type: 'linkedin-slug';
+                                linkedin_slug: string;
+                            } | {
+                                type: 'linkedin-org-id';
+                                org_id: string;
+                            }> | null;
+                            allOf?: Array<{
+                                type: 'domain';
+                                domain: string;
+                            } | {
+                                type: 'linkedin-url';
+                                linkedin_url: string;
+                            } | {
+                                type: 'linkedin-slug';
+                                linkedin_slug: string;
+                            } | {
+                                type: 'linkedin-org-id';
+                                org_id: string;
+                            }> | null;
+                            noneOf?: Array<{
+                                type: 'domain';
+                                domain: string;
+                            } | {
+                                type: 'linkedin-url';
+                                linkedin_url: string;
+                            } | {
+                                type: 'linkedin-slug';
+                                linkedin_slug: string;
+                            } | {
+                                type: 'linkedin-org-id';
+                                org_id: string;
+                            }> | null;
+                        } | null;
+                    }> | null;
+                    noneOf?: Array<{
+                        roundTypes?: {
+                            anyOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                            noneOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                        } | null;
+                        roundDate?: {
+                            strategy: 'absolute';
+                            range?: {
+                                lowerBound?: string | null;
+                                upperBound?: string | null;
+                            } | null;
+                        } | {
+                            strategy: 'relative';
+                            window?: {
+                                method: 'within';
+                                period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                                lowerBound?: number | null;
+                                upperBound?: number | null;
+                            } | {
+                                method: 'calendar';
+                                which: 'current' | 'previous';
+                                period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                            } | null;
+                        } | null;
+                        investors?: {
+                            anyOf?: Array<{
+                                type: 'domain';
+                                domain: string;
+                            } | {
+                                type: 'linkedin-url';
+                                linkedin_url: string;
+                            } | {
+                                type: 'linkedin-slug';
+                                linkedin_slug: string;
+                            } | {
+                                type: 'linkedin-org-id';
+                                org_id: string;
+                            }> | null;
+                            allOf?: Array<{
+                                type: 'domain';
+                                domain: string;
+                            } | {
+                                type: 'linkedin-url';
+                                linkedin_url: string;
+                            } | {
+                                type: 'linkedin-slug';
+                                linkedin_slug: string;
+                            } | {
+                                type: 'linkedin-org-id';
+                                org_id: string;
+                            }> | null;
+                            noneOf?: Array<{
+                                type: 'domain';
+                                domain: string;
+                            } | {
+                                type: 'linkedin-url';
+                                linkedin_url: string;
+                            } | {
+                                type: 'linkedin-slug';
+                                linkedin_slug: string;
+                            } | {
+                                type: 'linkedin-org-id';
+                                org_id: string;
+                            }> | null;
+                        } | null;
+                    }> | null;
+                } | null;
                 revenueRangeUSD?: {
                     lowerBound?: number | null;
                     upperBound?: number | null;
@@ -95049,7 +99129,7 @@ export type CreateSavedSearchData = {
                     noneOf?: Array<'raised-from-top-vc' | 'is-government' | 'is-school' | 'venture-backed-startup'> | null;
                 } | null;
                 /**
-                 * Filter companies by the industries they are tagged with on LinkedIn. To get the list of valid values, each with its company count, use the `getIndustries` endpoint (`GET /v1/enums/industries`), and hide values with very small counts from your filter UI, since a value with only a handful of companies behind it is a no-op filter. Values must match the enum exactly — a misspelled or retired value returns zero results with no error or warning. This filter matches LinkedIn's own industry tags, which are narrow and granular. For broader matching use `industriesV2` (Fiber's standardized categories, listed as `fiberIndustries` in the same response) or `crunchbaseCategories` / `crunchbaseCategoryGroups` for Crunchbase's taxonomy — the three are separate classifications and are not interchangeable.
+                 * Filter companies by the industries they are tagged with on LinkedIn. To get the list of valid values, each with its company count, use the `getIndustries` endpoint (`GET /v1/enums/industries`), and hide values with very small counts from your filter UI, since a value with only a handful of companies behind it is a no-op filter. This filter matches LinkedIn's own industry tags, which are narrow and granular. For broader matching use `industriesV2` (Fiber's standardized categories, listed as `fiberIndustries` in the same response) or `crunchbaseCategories` / `crunchbaseCategoryGroups` for Crunchbase's taxonomy — the three are separate classifications and are not interchangeable.
                  */
                 linkedinIndustries?: {
                     anyOf?: Array<string> | null;
@@ -95214,6 +99294,9 @@ export type CreateSavedSearchData = {
                     } | {
                         identifier: 'linkedin-user-id';
                         user_id: string;
+                    } | {
+                        identifier: 'crunchbase-slug';
+                        crunchbase_slug: string;
                     }> | null;
                     noneOf?: Array<{
                         identifier: 'linkedin-slug';
@@ -95224,6 +99307,9 @@ export type CreateSavedSearchData = {
                     } | {
                         identifier: 'linkedin-user-id';
                         user_id: string;
+                    } | {
+                        identifier: 'crunchbase-slug';
+                        crunchbase_slug: string;
                     }> | null;
                 } | null;
                 startedInRole?: {
@@ -95471,8 +99557,8 @@ export type CreateSavedSearchData = {
                         } | {
                             method: 'level';
                             criteria: {
-                                anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                                noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                                anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                                noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                             };
                         } | null;
                         fieldOfStudy?: {
@@ -95597,8 +99683,8 @@ export type CreateSavedSearchData = {
                         } | {
                             method: 'level';
                             criteria: {
-                                anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                                noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                                anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                                noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                             };
                         } | null;
                         fieldOfStudy?: {
@@ -96040,8 +100126,8 @@ export type CreateSavedSearchData = {
                         } | {
                             method: 'level';
                             criteria: {
-                                anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                                noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                                anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                                noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                             };
                         } | null;
                         schoolNameKeywords?: {
@@ -96174,8 +100260,8 @@ export type CreateSavedSearchData = {
                         } | {
                             method: 'level';
                             criteria: {
-                                anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                                noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                                anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                                noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                             };
                         } | null;
                         schoolNameKeywords?: {
@@ -97379,6 +101465,31 @@ export type GetSavedSearchResponses = {
                         year: number;
                     }> | null;
                 } | null;
+                vestingSchedule?: {
+                    scope?: 'main' | 'any' | null;
+                    shapes?: Array<'frontloaded' | 'backloaded' | 'even' | 'erratic'> | null;
+                    totalYears?: {
+                        lowerBound?: number | null;
+                        upperBound?: number | null;
+                    } | null;
+                    cadences?: Array<'annually' | 'semi-annually' | 'quarterly' | 'monthly' | 'other' | 'mixed'> | null;
+                    hasOneYearCliff?: boolean | null;
+                } | null;
+                salaries?: {
+                    jobFamilySlugs?: Array<string> | null;
+                    medianTotalCompensationUsd?: {
+                        lowerBound?: number | null;
+                        upperBound?: number | null;
+                    } | null;
+                    maxLevelTotalCompensationUsd?: {
+                        lowerBound?: number | null;
+                        upperBound?: number | null;
+                    } | null;
+                    minLevelTotalCompensationUsd?: {
+                        lowerBound?: number | null;
+                        upperBound?: number | null;
+                    } | null;
+                } | null;
                 jobPostingsV2?: {
                     anyOf?: Array<{
                         jobPostingStatus?: 'active' | 'closed' | 'either' | null;
@@ -98344,6 +102455,206 @@ export type GetSavedSearchResponses = {
                     allOf?: Array<string> | null;
                     noneOf?: Array<string> | null;
                 } | null;
+                fundingRoundsV2?: {
+                    anyOf?: Array<{
+                        roundTypes?: {
+                            anyOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                            noneOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                        } | null;
+                        roundDate?: {
+                            strategy: 'absolute';
+                            range?: {
+                                lowerBound?: string | null;
+                                upperBound?: string | null;
+                            } | null;
+                        } | {
+                            strategy: 'relative';
+                            window?: {
+                                method: 'within';
+                                period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                                lowerBound?: number | null;
+                                upperBound?: number | null;
+                            } | {
+                                method: 'calendar';
+                                which: 'current' | 'previous';
+                                period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                            } | null;
+                        } | null;
+                        investors?: {
+                            anyOf?: Array<{
+                                type: 'domain';
+                                domain: string;
+                            } | {
+                                type: 'linkedin-url';
+                                linkedin_url: string;
+                            } | {
+                                type: 'linkedin-slug';
+                                linkedin_slug: string;
+                            } | {
+                                type: 'linkedin-org-id';
+                                org_id: string;
+                            }> | null;
+                            allOf?: Array<{
+                                type: 'domain';
+                                domain: string;
+                            } | {
+                                type: 'linkedin-url';
+                                linkedin_url: string;
+                            } | {
+                                type: 'linkedin-slug';
+                                linkedin_slug: string;
+                            } | {
+                                type: 'linkedin-org-id';
+                                org_id: string;
+                            }> | null;
+                            noneOf?: Array<{
+                                type: 'domain';
+                                domain: string;
+                            } | {
+                                type: 'linkedin-url';
+                                linkedin_url: string;
+                            } | {
+                                type: 'linkedin-slug';
+                                linkedin_slug: string;
+                            } | {
+                                type: 'linkedin-org-id';
+                                org_id: string;
+                            }> | null;
+                        } | null;
+                    }> | null;
+                    allOf?: Array<{
+                        roundTypes?: {
+                            anyOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                            noneOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                        } | null;
+                        roundDate?: {
+                            strategy: 'absolute';
+                            range?: {
+                                lowerBound?: string | null;
+                                upperBound?: string | null;
+                            } | null;
+                        } | {
+                            strategy: 'relative';
+                            window?: {
+                                method: 'within';
+                                period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                                lowerBound?: number | null;
+                                upperBound?: number | null;
+                            } | {
+                                method: 'calendar';
+                                which: 'current' | 'previous';
+                                period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                            } | null;
+                        } | null;
+                        investors?: {
+                            anyOf?: Array<{
+                                type: 'domain';
+                                domain: string;
+                            } | {
+                                type: 'linkedin-url';
+                                linkedin_url: string;
+                            } | {
+                                type: 'linkedin-slug';
+                                linkedin_slug: string;
+                            } | {
+                                type: 'linkedin-org-id';
+                                org_id: string;
+                            }> | null;
+                            allOf?: Array<{
+                                type: 'domain';
+                                domain: string;
+                            } | {
+                                type: 'linkedin-url';
+                                linkedin_url: string;
+                            } | {
+                                type: 'linkedin-slug';
+                                linkedin_slug: string;
+                            } | {
+                                type: 'linkedin-org-id';
+                                org_id: string;
+                            }> | null;
+                            noneOf?: Array<{
+                                type: 'domain';
+                                domain: string;
+                            } | {
+                                type: 'linkedin-url';
+                                linkedin_url: string;
+                            } | {
+                                type: 'linkedin-slug';
+                                linkedin_slug: string;
+                            } | {
+                                type: 'linkedin-org-id';
+                                org_id: string;
+                            }> | null;
+                        } | null;
+                    }> | null;
+                    noneOf?: Array<{
+                        roundTypes?: {
+                            anyOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                            noneOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                        } | null;
+                        roundDate?: {
+                            strategy: 'absolute';
+                            range?: {
+                                lowerBound?: string | null;
+                                upperBound?: string | null;
+                            } | null;
+                        } | {
+                            strategy: 'relative';
+                            window?: {
+                                method: 'within';
+                                period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                                lowerBound?: number | null;
+                                upperBound?: number | null;
+                            } | {
+                                method: 'calendar';
+                                which: 'current' | 'previous';
+                                period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                            } | null;
+                        } | null;
+                        investors?: {
+                            anyOf?: Array<{
+                                type: 'domain';
+                                domain: string;
+                            } | {
+                                type: 'linkedin-url';
+                                linkedin_url: string;
+                            } | {
+                                type: 'linkedin-slug';
+                                linkedin_slug: string;
+                            } | {
+                                type: 'linkedin-org-id';
+                                org_id: string;
+                            }> | null;
+                            allOf?: Array<{
+                                type: 'domain';
+                                domain: string;
+                            } | {
+                                type: 'linkedin-url';
+                                linkedin_url: string;
+                            } | {
+                                type: 'linkedin-slug';
+                                linkedin_slug: string;
+                            } | {
+                                type: 'linkedin-org-id';
+                                org_id: string;
+                            }> | null;
+                            noneOf?: Array<{
+                                type: 'domain';
+                                domain: string;
+                            } | {
+                                type: 'linkedin-url';
+                                linkedin_url: string;
+                            } | {
+                                type: 'linkedin-slug';
+                                linkedin_slug: string;
+                            } | {
+                                type: 'linkedin-org-id';
+                                org_id: string;
+                            }> | null;
+                        } | null;
+                    }> | null;
+                } | null;
                 revenueRangeUSD?: {
                     lowerBound?: number | null;
                     upperBound?: number | null;
@@ -98411,7 +102722,7 @@ export type GetSavedSearchResponses = {
                     noneOf?: Array<'raised-from-top-vc' | 'is-government' | 'is-school' | 'venture-backed-startup'> | null;
                 } | null;
                 /**
-                 * Filter companies by the industries they are tagged with on LinkedIn. To get the list of valid values, each with its company count, use the `getIndustries` endpoint (`GET /v1/enums/industries`), and hide values with very small counts from your filter UI, since a value with only a handful of companies behind it is a no-op filter. Values must match the enum exactly — a misspelled or retired value returns zero results with no error or warning. This filter matches LinkedIn's own industry tags, which are narrow and granular. For broader matching use `industriesV2` (Fiber's standardized categories, listed as `fiberIndustries` in the same response) or `crunchbaseCategories` / `crunchbaseCategoryGroups` for Crunchbase's taxonomy — the three are separate classifications and are not interchangeable.
+                 * Filter companies by the industries they are tagged with on LinkedIn. To get the list of valid values, each with its company count, use the `getIndustries` endpoint (`GET /v1/enums/industries`), and hide values with very small counts from your filter UI, since a value with only a handful of companies behind it is a no-op filter. This filter matches LinkedIn's own industry tags, which are narrow and granular. For broader matching use `industriesV2` (Fiber's standardized categories, listed as `fiberIndustries` in the same response) or `crunchbaseCategories` / `crunchbaseCategoryGroups` for Crunchbase's taxonomy — the three are separate classifications and are not interchangeable.
                  */
                 linkedinIndustries?: {
                     anyOf?: Array<string> | null;
@@ -98571,6 +102882,9 @@ export type GetSavedSearchResponses = {
                     } | {
                         identifier: 'linkedin-user-id';
                         user_id: string;
+                    } | {
+                        identifier: 'crunchbase-slug';
+                        crunchbase_slug: string;
                     }> | null;
                     noneOf?: Array<{
                         identifier: 'linkedin-slug';
@@ -98581,6 +102895,9 @@ export type GetSavedSearchResponses = {
                     } | {
                         identifier: 'linkedin-user-id';
                         user_id: string;
+                    } | {
+                        identifier: 'crunchbase-slug';
+                        crunchbase_slug: string;
                     }> | null;
                 } | null;
                 startedInRole?: {
@@ -98828,8 +103145,8 @@ export type GetSavedSearchResponses = {
                         } | {
                             method: 'level';
                             criteria: {
-                                anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                                noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                                anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                                noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                             };
                         } | null;
                         fieldOfStudy?: {
@@ -98954,8 +103271,8 @@ export type GetSavedSearchResponses = {
                         } | {
                             method: 'level';
                             criteria: {
-                                anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                                noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                                anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                                noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                             };
                         } | null;
                         fieldOfStudy?: {
@@ -99397,8 +103714,8 @@ export type GetSavedSearchResponses = {
                         } | {
                             method: 'level';
                             criteria: {
-                                anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                                noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                                anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                                noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                             };
                         } | null;
                         schoolNameKeywords?: {
@@ -99531,8 +103848,8 @@ export type GetSavedSearchResponses = {
                         } | {
                             method: 'level';
                             criteria: {
-                                anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                                noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                                anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                                noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                             };
                         } | null;
                         schoolNameKeywords?: {
@@ -100632,6 +104949,31 @@ export type GetSavedSearchRunResponses = {
                             year: number;
                         }> | null;
                     } | null;
+                    vestingSchedule?: {
+                        scope?: 'main' | 'any' | null;
+                        shapes?: Array<'frontloaded' | 'backloaded' | 'even' | 'erratic'> | null;
+                        totalYears?: {
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        } | null;
+                        cadences?: Array<'annually' | 'semi-annually' | 'quarterly' | 'monthly' | 'other' | 'mixed'> | null;
+                        hasOneYearCliff?: boolean | null;
+                    } | null;
+                    salaries?: {
+                        jobFamilySlugs?: Array<string> | null;
+                        medianTotalCompensationUsd?: {
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        } | null;
+                        maxLevelTotalCompensationUsd?: {
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        } | null;
+                        minLevelTotalCompensationUsd?: {
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        } | null;
+                    } | null;
                     jobPostingsV2?: {
                         anyOf?: Array<{
                             jobPostingStatus?: 'active' | 'closed' | 'either' | null;
@@ -101597,6 +105939,206 @@ export type GetSavedSearchRunResponses = {
                         allOf?: Array<string> | null;
                         noneOf?: Array<string> | null;
                     } | null;
+                    fundingRoundsV2?: {
+                        anyOf?: Array<{
+                            roundTypes?: {
+                                anyOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                                noneOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                            } | null;
+                            roundDate?: {
+                                strategy: 'absolute';
+                                range?: {
+                                    lowerBound?: string | null;
+                                    upperBound?: string | null;
+                                } | null;
+                            } | {
+                                strategy: 'relative';
+                                window?: {
+                                    method: 'within';
+                                    period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                                    lowerBound?: number | null;
+                                    upperBound?: number | null;
+                                } | {
+                                    method: 'calendar';
+                                    which: 'current' | 'previous';
+                                    period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                                } | null;
+                            } | null;
+                            investors?: {
+                                anyOf?: Array<{
+                                    type: 'domain';
+                                    domain: string;
+                                } | {
+                                    type: 'linkedin-url';
+                                    linkedin_url: string;
+                                } | {
+                                    type: 'linkedin-slug';
+                                    linkedin_slug: string;
+                                } | {
+                                    type: 'linkedin-org-id';
+                                    org_id: string;
+                                }> | null;
+                                allOf?: Array<{
+                                    type: 'domain';
+                                    domain: string;
+                                } | {
+                                    type: 'linkedin-url';
+                                    linkedin_url: string;
+                                } | {
+                                    type: 'linkedin-slug';
+                                    linkedin_slug: string;
+                                } | {
+                                    type: 'linkedin-org-id';
+                                    org_id: string;
+                                }> | null;
+                                noneOf?: Array<{
+                                    type: 'domain';
+                                    domain: string;
+                                } | {
+                                    type: 'linkedin-url';
+                                    linkedin_url: string;
+                                } | {
+                                    type: 'linkedin-slug';
+                                    linkedin_slug: string;
+                                } | {
+                                    type: 'linkedin-org-id';
+                                    org_id: string;
+                                }> | null;
+                            } | null;
+                        }> | null;
+                        allOf?: Array<{
+                            roundTypes?: {
+                                anyOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                                noneOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                            } | null;
+                            roundDate?: {
+                                strategy: 'absolute';
+                                range?: {
+                                    lowerBound?: string | null;
+                                    upperBound?: string | null;
+                                } | null;
+                            } | {
+                                strategy: 'relative';
+                                window?: {
+                                    method: 'within';
+                                    period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                                    lowerBound?: number | null;
+                                    upperBound?: number | null;
+                                } | {
+                                    method: 'calendar';
+                                    which: 'current' | 'previous';
+                                    period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                                } | null;
+                            } | null;
+                            investors?: {
+                                anyOf?: Array<{
+                                    type: 'domain';
+                                    domain: string;
+                                } | {
+                                    type: 'linkedin-url';
+                                    linkedin_url: string;
+                                } | {
+                                    type: 'linkedin-slug';
+                                    linkedin_slug: string;
+                                } | {
+                                    type: 'linkedin-org-id';
+                                    org_id: string;
+                                }> | null;
+                                allOf?: Array<{
+                                    type: 'domain';
+                                    domain: string;
+                                } | {
+                                    type: 'linkedin-url';
+                                    linkedin_url: string;
+                                } | {
+                                    type: 'linkedin-slug';
+                                    linkedin_slug: string;
+                                } | {
+                                    type: 'linkedin-org-id';
+                                    org_id: string;
+                                }> | null;
+                                noneOf?: Array<{
+                                    type: 'domain';
+                                    domain: string;
+                                } | {
+                                    type: 'linkedin-url';
+                                    linkedin_url: string;
+                                } | {
+                                    type: 'linkedin-slug';
+                                    linkedin_slug: string;
+                                } | {
+                                    type: 'linkedin-org-id';
+                                    org_id: string;
+                                }> | null;
+                            } | null;
+                        }> | null;
+                        noneOf?: Array<{
+                            roundTypes?: {
+                                anyOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                                noneOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                            } | null;
+                            roundDate?: {
+                                strategy: 'absolute';
+                                range?: {
+                                    lowerBound?: string | null;
+                                    upperBound?: string | null;
+                                } | null;
+                            } | {
+                                strategy: 'relative';
+                                window?: {
+                                    method: 'within';
+                                    period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                                    lowerBound?: number | null;
+                                    upperBound?: number | null;
+                                } | {
+                                    method: 'calendar';
+                                    which: 'current' | 'previous';
+                                    period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                                } | null;
+                            } | null;
+                            investors?: {
+                                anyOf?: Array<{
+                                    type: 'domain';
+                                    domain: string;
+                                } | {
+                                    type: 'linkedin-url';
+                                    linkedin_url: string;
+                                } | {
+                                    type: 'linkedin-slug';
+                                    linkedin_slug: string;
+                                } | {
+                                    type: 'linkedin-org-id';
+                                    org_id: string;
+                                }> | null;
+                                allOf?: Array<{
+                                    type: 'domain';
+                                    domain: string;
+                                } | {
+                                    type: 'linkedin-url';
+                                    linkedin_url: string;
+                                } | {
+                                    type: 'linkedin-slug';
+                                    linkedin_slug: string;
+                                } | {
+                                    type: 'linkedin-org-id';
+                                    org_id: string;
+                                }> | null;
+                                noneOf?: Array<{
+                                    type: 'domain';
+                                    domain: string;
+                                } | {
+                                    type: 'linkedin-url';
+                                    linkedin_url: string;
+                                } | {
+                                    type: 'linkedin-slug';
+                                    linkedin_slug: string;
+                                } | {
+                                    type: 'linkedin-org-id';
+                                    org_id: string;
+                                }> | null;
+                            } | null;
+                        }> | null;
+                    } | null;
                     revenueRangeUSD?: {
                         lowerBound?: number | null;
                         upperBound?: number | null;
@@ -101664,7 +106206,7 @@ export type GetSavedSearchRunResponses = {
                         noneOf?: Array<'raised-from-top-vc' | 'is-government' | 'is-school' | 'venture-backed-startup'> | null;
                     } | null;
                     /**
-                     * Filter companies by the industries they are tagged with on LinkedIn. To get the list of valid values, each with its company count, use the `getIndustries` endpoint (`GET /v1/enums/industries`), and hide values with very small counts from your filter UI, since a value with only a handful of companies behind it is a no-op filter. Values must match the enum exactly — a misspelled or retired value returns zero results with no error or warning. This filter matches LinkedIn's own industry tags, which are narrow and granular. For broader matching use `industriesV2` (Fiber's standardized categories, listed as `fiberIndustries` in the same response) or `crunchbaseCategories` / `crunchbaseCategoryGroups` for Crunchbase's taxonomy — the three are separate classifications and are not interchangeable.
+                     * Filter companies by the industries they are tagged with on LinkedIn. To get the list of valid values, each with its company count, use the `getIndustries` endpoint (`GET /v1/enums/industries`), and hide values with very small counts from your filter UI, since a value with only a handful of companies behind it is a no-op filter. This filter matches LinkedIn's own industry tags, which are narrow and granular. For broader matching use `industriesV2` (Fiber's standardized categories, listed as `fiberIndustries` in the same response) or `crunchbaseCategories` / `crunchbaseCategoryGroups` for Crunchbase's taxonomy — the three are separate classifications and are not interchangeable.
                      */
                     linkedinIndustries?: {
                         anyOf?: Array<string> | null;
@@ -101820,6 +106362,9 @@ export type GetSavedSearchRunResponses = {
                         } | {
                             identifier: 'linkedin-user-id';
                             user_id: string;
+                        } | {
+                            identifier: 'crunchbase-slug';
+                            crunchbase_slug: string;
                         }> | null;
                         noneOf?: Array<{
                             identifier: 'linkedin-slug';
@@ -101830,6 +106375,9 @@ export type GetSavedSearchRunResponses = {
                         } | {
                             identifier: 'linkedin-user-id';
                             user_id: string;
+                        } | {
+                            identifier: 'crunchbase-slug';
+                            crunchbase_slug: string;
                         }> | null;
                     } | null;
                     startedInRole?: {
@@ -102077,8 +106625,8 @@ export type GetSavedSearchRunResponses = {
                             } | {
                                 method: 'level';
                                 criteria: {
-                                    anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                                    noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                                    anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                                    noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                                 };
                             } | null;
                             fieldOfStudy?: {
@@ -102203,8 +106751,8 @@ export type GetSavedSearchRunResponses = {
                             } | {
                                 method: 'level';
                                 criteria: {
-                                    anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                                    noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                                    anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                                    noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                                 };
                             } | null;
                             fieldOfStudy?: {
@@ -102646,8 +107194,8 @@ export type GetSavedSearchRunResponses = {
                             } | {
                                 method: 'level';
                                 criteria: {
-                                    anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                                    noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                                    anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                                    noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                                 };
                             } | null;
                             schoolNameKeywords?: {
@@ -102780,8 +107328,8 @@ export type GetSavedSearchRunResponses = {
                             } | {
                                 method: 'level';
                                 criteria: {
-                                    anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                                    noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                                    anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                                    noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                                 };
                             } | null;
                             schoolNameKeywords?: {
@@ -104518,6 +109066,31 @@ export type UpdateSavedSearchData = {
                     year: number;
                 }> | null;
             } | null;
+            vestingSchedule?: {
+                scope?: 'main' | 'any' | null;
+                shapes?: Array<'frontloaded' | 'backloaded' | 'even' | 'erratic'> | null;
+                totalYears?: {
+                    lowerBound?: number | null;
+                    upperBound?: number | null;
+                } | null;
+                cadences?: Array<'annually' | 'semi-annually' | 'quarterly' | 'monthly' | 'other' | 'mixed'> | null;
+                hasOneYearCliff?: boolean | null;
+            } | null;
+            salaries?: {
+                jobFamilySlugs?: Array<string> | null;
+                medianTotalCompensationUsd?: {
+                    lowerBound?: number | null;
+                    upperBound?: number | null;
+                } | null;
+                maxLevelTotalCompensationUsd?: {
+                    lowerBound?: number | null;
+                    upperBound?: number | null;
+                } | null;
+                minLevelTotalCompensationUsd?: {
+                    lowerBound?: number | null;
+                    upperBound?: number | null;
+                } | null;
+            } | null;
             jobPostingsV2?: {
                 anyOf?: Array<{
                     jobPostingStatus?: 'active' | 'closed' | 'either' | null;
@@ -105483,6 +110056,206 @@ export type UpdateSavedSearchData = {
                 allOf?: Array<string> | null;
                 noneOf?: Array<string> | null;
             } | null;
+            fundingRoundsV2?: {
+                anyOf?: Array<{
+                    roundTypes?: {
+                        anyOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                        noneOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                    } | null;
+                    roundDate?: {
+                        strategy: 'absolute';
+                        range?: {
+                            lowerBound?: string | null;
+                            upperBound?: string | null;
+                        } | null;
+                    } | {
+                        strategy: 'relative';
+                        window?: {
+                            method: 'within';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        } | {
+                            method: 'calendar';
+                            which: 'current' | 'previous';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                        } | null;
+                    } | null;
+                    investors?: {
+                        anyOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                        allOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                        noneOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                    } | null;
+                }> | null;
+                allOf?: Array<{
+                    roundTypes?: {
+                        anyOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                        noneOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                    } | null;
+                    roundDate?: {
+                        strategy: 'absolute';
+                        range?: {
+                            lowerBound?: string | null;
+                            upperBound?: string | null;
+                        } | null;
+                    } | {
+                        strategy: 'relative';
+                        window?: {
+                            method: 'within';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        } | {
+                            method: 'calendar';
+                            which: 'current' | 'previous';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                        } | null;
+                    } | null;
+                    investors?: {
+                        anyOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                        allOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                        noneOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                    } | null;
+                }> | null;
+                noneOf?: Array<{
+                    roundTypes?: {
+                        anyOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                        noneOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                    } | null;
+                    roundDate?: {
+                        strategy: 'absolute';
+                        range?: {
+                            lowerBound?: string | null;
+                            upperBound?: string | null;
+                        } | null;
+                    } | {
+                        strategy: 'relative';
+                        window?: {
+                            method: 'within';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        } | {
+                            method: 'calendar';
+                            which: 'current' | 'previous';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                        } | null;
+                    } | null;
+                    investors?: {
+                        anyOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                        allOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                        noneOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                    } | null;
+                }> | null;
+            } | null;
             revenueRangeUSD?: {
                 lowerBound?: number | null;
                 upperBound?: number | null;
@@ -105550,7 +110323,7 @@ export type UpdateSavedSearchData = {
                 noneOf?: Array<'raised-from-top-vc' | 'is-government' | 'is-school' | 'venture-backed-startup'> | null;
             } | null;
             /**
-             * Filter companies by the industries they are tagged with on LinkedIn. To get the list of valid values, each with its company count, use the `getIndustries` endpoint (`GET /v1/enums/industries`), and hide values with very small counts from your filter UI, since a value with only a handful of companies behind it is a no-op filter. Values must match the enum exactly — a misspelled or retired value returns zero results with no error or warning. This filter matches LinkedIn's own industry tags, which are narrow and granular. For broader matching use `industriesV2` (Fiber's standardized categories, listed as `fiberIndustries` in the same response) or `crunchbaseCategories` / `crunchbaseCategoryGroups` for Crunchbase's taxonomy — the three are separate classifications and are not interchangeable.
+             * Filter companies by the industries they are tagged with on LinkedIn. To get the list of valid values, each with its company count, use the `getIndustries` endpoint (`GET /v1/enums/industries`), and hide values with very small counts from your filter UI, since a value with only a handful of companies behind it is a no-op filter. This filter matches LinkedIn's own industry tags, which are narrow and granular. For broader matching use `industriesV2` (Fiber's standardized categories, listed as `fiberIndustries` in the same response) or `crunchbaseCategories` / `crunchbaseCategoryGroups` for Crunchbase's taxonomy — the three are separate classifications and are not interchangeable.
              */
             linkedinIndustries?: {
                 anyOf?: Array<string> | null;
@@ -105706,6 +110479,9 @@ export type UpdateSavedSearchData = {
                 } | {
                     identifier: 'linkedin-user-id';
                     user_id: string;
+                } | {
+                    identifier: 'crunchbase-slug';
+                    crunchbase_slug: string;
                 }> | null;
                 noneOf?: Array<{
                     identifier: 'linkedin-slug';
@@ -105716,6 +110492,9 @@ export type UpdateSavedSearchData = {
                 } | {
                     identifier: 'linkedin-user-id';
                     user_id: string;
+                } | {
+                    identifier: 'crunchbase-slug';
+                    crunchbase_slug: string;
                 }> | null;
             } | null;
             startedInRole?: {
@@ -105963,8 +110742,8 @@ export type UpdateSavedSearchData = {
                     } | {
                         method: 'level';
                         criteria: {
-                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                         };
                     } | null;
                     fieldOfStudy?: {
@@ -106089,8 +110868,8 @@ export type UpdateSavedSearchData = {
                     } | {
                         method: 'level';
                         criteria: {
-                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                         };
                     } | null;
                     fieldOfStudy?: {
@@ -106532,8 +111311,8 @@ export type UpdateSavedSearchData = {
                     } | {
                         method: 'level';
                         criteria: {
-                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                         };
                     } | null;
                     schoolNameKeywords?: {
@@ -106666,8 +111445,8 @@ export type UpdateSavedSearchData = {
                     } | {
                         method: 'level';
                         criteria: {
-                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                         };
                     } | null;
                     schoolNameKeywords?: {
@@ -108436,6 +113215,13 @@ export type GetCurrentProfilesInSavedSearchResponses = {
                     title?: string | null;
                     date_published?: string | null;
                 }> | null;
+                awards?: Array<{
+                    title?: string | null;
+                    summary?: string | null;
+                    linkedin_company_id?: string | null;
+                    company_name?: string | null;
+                    date?: string | null;
+                }> | null;
                 certifications?: Array<{
                     title?: string | null;
                     credential_id?: string | null;
@@ -108458,6 +113244,7 @@ export type GetCurrentProfilesInSavedSearchResponses = {
                     field_of_study_id?: string | null;
                     field_of_study_name?: string | null;
                     degree?: string | null;
+                    degree_level?: 'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate' | null;
                     grade?: string | null;
                     start_date?: string | null;
                     end_date?: string | null;
@@ -108548,6 +113335,12 @@ export type GetCurrentProfilesInSavedSearchResponses = {
                 primary_slug: string;
                 slugs?: Array<string> | null;
                 summary?: string | null;
+                test_scores?: Array<{
+                    test_date?: string | null;
+                    test_description?: string | null;
+                    test_name?: string | null;
+                    test_score?: string | null;
+                }> | null;
                 url?: string | null;
                 user_id?: string | null;
                 volunteering?: Array<{
@@ -108597,6 +113390,7 @@ export type GetCurrentProfilesInSavedSearchResponses = {
                     }> | null;
                 } | null;
                 is_top_voice?: boolean | null;
+                pronouns?: string | null;
                 current_job?: {
                     linkedin_company_id?: string | null;
                     is_current?: boolean | null;
@@ -108650,6 +113444,7 @@ export type GetCurrentProfilesInSavedSearchResponses = {
                     field_of_study_id?: string | null;
                     field_of_study_name?: string | null;
                     degree?: string | null;
+                    degree_level?: 'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate' | null;
                     grade?: string | null;
                     start_date?: string | null;
                     end_date?: string | null;
@@ -109043,6 +113838,45 @@ export type GetCurrentCompaniesInSavedSearchResponses = {
                     list: 'fortune-500-usa' | 'forbes-global-2000';
                     year: number;
                     rank: number;
+                }> | null;
+                vesting_schedules?: Array<{
+                    variant: string;
+                    stock_type?: string | null;
+                    total_years: number;
+                    has_one_year_cliff?: boolean | null;
+                    notes?: string | null;
+                    years: Array<{
+                        year: number;
+                        percent_of_grant: number;
+                        cadence: 'annually' | 'semi-annually' | 'quarterly' | 'monthly' | 'other';
+                        vesting_events_per_year: number;
+                        percent_per_vesting_event: number;
+                    }>;
+                    shape: 'frontloaded' | 'backloaded' | 'even' | 'erratic';
+                    cadence: 'annually' | 'semi-annually' | 'quarterly' | 'monthly' | 'other' | 'mixed';
+                    max_percent_per_year: number;
+                    min_percent_per_year: number;
+                }> | null;
+                salary_levels?: Array<{
+                    name: string;
+                    slug: string;
+                    median_total_compensation_usd?: number | null;
+                    submissions_last_24_months?: number | null;
+                    titles: Array<{
+                        name: string;
+                        slug?: string | null;
+                        total_compensation_usd?: number | null;
+                        submission_count?: number | null;
+                    }>;
+                    levels: Array<{
+                        name: string;
+                        slug: string;
+                        order: number;
+                        total_compensation_usd: number;
+                        submission_count?: number | null;
+                    }>;
+                    min_level_total_compensation_usd?: number | null;
+                    max_level_total_compensation_usd?: number | null;
                 }> | null;
                 founded_on_consensus?: string | null;
                 github_usernames?: Array<string> | null;
@@ -111397,6 +116231,13 @@ export type GetSavedSearchRunProfilesResponses = {
                         title?: string | null;
                         date_published?: string | null;
                     }> | null;
+                    awards?: Array<{
+                        title?: string | null;
+                        summary?: string | null;
+                        linkedin_company_id?: string | null;
+                        company_name?: string | null;
+                        date?: string | null;
+                    }> | null;
                     certifications?: Array<{
                         title?: string | null;
                         credential_id?: string | null;
@@ -111419,6 +116260,7 @@ export type GetSavedSearchRunProfilesResponses = {
                         field_of_study_id?: string | null;
                         field_of_study_name?: string | null;
                         degree?: string | null;
+                        degree_level?: 'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate' | null;
                         grade?: string | null;
                         start_date?: string | null;
                         end_date?: string | null;
@@ -111509,6 +116351,12 @@ export type GetSavedSearchRunProfilesResponses = {
                     primary_slug: string;
                     slugs?: Array<string> | null;
                     summary?: string | null;
+                    test_scores?: Array<{
+                        test_date?: string | null;
+                        test_description?: string | null;
+                        test_name?: string | null;
+                        test_score?: string | null;
+                    }> | null;
                     url?: string | null;
                     user_id?: string | null;
                     volunteering?: Array<{
@@ -111558,6 +116406,7 @@ export type GetSavedSearchRunProfilesResponses = {
                         }> | null;
                     } | null;
                     is_top_voice?: boolean | null;
+                    pronouns?: string | null;
                     current_job?: {
                         linkedin_company_id?: string | null;
                         is_current?: boolean | null;
@@ -111611,6 +116460,7 @@ export type GetSavedSearchRunProfilesResponses = {
                         field_of_study_id?: string | null;
                         field_of_study_name?: string | null;
                         degree?: string | null;
+                        degree_level?: 'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate' | null;
                         grade?: string | null;
                         start_date?: string | null;
                         end_date?: string | null;
@@ -112003,6 +116853,45 @@ export type GetSavedSearchRunCompaniesResponses = {
                         list: 'fortune-500-usa' | 'forbes-global-2000';
                         year: number;
                         rank: number;
+                    }> | null;
+                    vesting_schedules?: Array<{
+                        variant: string;
+                        stock_type?: string | null;
+                        total_years: number;
+                        has_one_year_cliff?: boolean | null;
+                        notes?: string | null;
+                        years: Array<{
+                            year: number;
+                            percent_of_grant: number;
+                            cadence: 'annually' | 'semi-annually' | 'quarterly' | 'monthly' | 'other';
+                            vesting_events_per_year: number;
+                            percent_per_vesting_event: number;
+                        }>;
+                        shape: 'frontloaded' | 'backloaded' | 'even' | 'erratic';
+                        cadence: 'annually' | 'semi-annually' | 'quarterly' | 'monthly' | 'other' | 'mixed';
+                        max_percent_per_year: number;
+                        min_percent_per_year: number;
+                    }> | null;
+                    salary_levels?: Array<{
+                        name: string;
+                        slug: string;
+                        median_total_compensation_usd?: number | null;
+                        submissions_last_24_months?: number | null;
+                        titles: Array<{
+                            name: string;
+                            slug?: string | null;
+                            total_compensation_usd?: number | null;
+                            submission_count?: number | null;
+                        }>;
+                        levels: Array<{
+                            name: string;
+                            slug: string;
+                            order: number;
+                            total_compensation_usd: number;
+                            submission_count?: number | null;
+                        }>;
+                        min_level_total_compensation_usd?: number | null;
+                        max_level_total_compensation_usd?: number | null;
                     }> | null;
                     founded_on_consensus?: string | null;
                     github_usernames?: Array<string> | null;
@@ -114778,6 +119667,31 @@ export type GetLatestSavedSearchRunResponses = {
                             year: number;
                         }> | null;
                     } | null;
+                    vestingSchedule?: {
+                        scope?: 'main' | 'any' | null;
+                        shapes?: Array<'frontloaded' | 'backloaded' | 'even' | 'erratic'> | null;
+                        totalYears?: {
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        } | null;
+                        cadences?: Array<'annually' | 'semi-annually' | 'quarterly' | 'monthly' | 'other' | 'mixed'> | null;
+                        hasOneYearCliff?: boolean | null;
+                    } | null;
+                    salaries?: {
+                        jobFamilySlugs?: Array<string> | null;
+                        medianTotalCompensationUsd?: {
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        } | null;
+                        maxLevelTotalCompensationUsd?: {
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        } | null;
+                        minLevelTotalCompensationUsd?: {
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        } | null;
+                    } | null;
                     jobPostingsV2?: {
                         anyOf?: Array<{
                             jobPostingStatus?: 'active' | 'closed' | 'either' | null;
@@ -115743,6 +120657,206 @@ export type GetLatestSavedSearchRunResponses = {
                         allOf?: Array<string> | null;
                         noneOf?: Array<string> | null;
                     } | null;
+                    fundingRoundsV2?: {
+                        anyOf?: Array<{
+                            roundTypes?: {
+                                anyOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                                noneOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                            } | null;
+                            roundDate?: {
+                                strategy: 'absolute';
+                                range?: {
+                                    lowerBound?: string | null;
+                                    upperBound?: string | null;
+                                } | null;
+                            } | {
+                                strategy: 'relative';
+                                window?: {
+                                    method: 'within';
+                                    period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                                    lowerBound?: number | null;
+                                    upperBound?: number | null;
+                                } | {
+                                    method: 'calendar';
+                                    which: 'current' | 'previous';
+                                    period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                                } | null;
+                            } | null;
+                            investors?: {
+                                anyOf?: Array<{
+                                    type: 'domain';
+                                    domain: string;
+                                } | {
+                                    type: 'linkedin-url';
+                                    linkedin_url: string;
+                                } | {
+                                    type: 'linkedin-slug';
+                                    linkedin_slug: string;
+                                } | {
+                                    type: 'linkedin-org-id';
+                                    org_id: string;
+                                }> | null;
+                                allOf?: Array<{
+                                    type: 'domain';
+                                    domain: string;
+                                } | {
+                                    type: 'linkedin-url';
+                                    linkedin_url: string;
+                                } | {
+                                    type: 'linkedin-slug';
+                                    linkedin_slug: string;
+                                } | {
+                                    type: 'linkedin-org-id';
+                                    org_id: string;
+                                }> | null;
+                                noneOf?: Array<{
+                                    type: 'domain';
+                                    domain: string;
+                                } | {
+                                    type: 'linkedin-url';
+                                    linkedin_url: string;
+                                } | {
+                                    type: 'linkedin-slug';
+                                    linkedin_slug: string;
+                                } | {
+                                    type: 'linkedin-org-id';
+                                    org_id: string;
+                                }> | null;
+                            } | null;
+                        }> | null;
+                        allOf?: Array<{
+                            roundTypes?: {
+                                anyOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                                noneOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                            } | null;
+                            roundDate?: {
+                                strategy: 'absolute';
+                                range?: {
+                                    lowerBound?: string | null;
+                                    upperBound?: string | null;
+                                } | null;
+                            } | {
+                                strategy: 'relative';
+                                window?: {
+                                    method: 'within';
+                                    period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                                    lowerBound?: number | null;
+                                    upperBound?: number | null;
+                                } | {
+                                    method: 'calendar';
+                                    which: 'current' | 'previous';
+                                    period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                                } | null;
+                            } | null;
+                            investors?: {
+                                anyOf?: Array<{
+                                    type: 'domain';
+                                    domain: string;
+                                } | {
+                                    type: 'linkedin-url';
+                                    linkedin_url: string;
+                                } | {
+                                    type: 'linkedin-slug';
+                                    linkedin_slug: string;
+                                } | {
+                                    type: 'linkedin-org-id';
+                                    org_id: string;
+                                }> | null;
+                                allOf?: Array<{
+                                    type: 'domain';
+                                    domain: string;
+                                } | {
+                                    type: 'linkedin-url';
+                                    linkedin_url: string;
+                                } | {
+                                    type: 'linkedin-slug';
+                                    linkedin_slug: string;
+                                } | {
+                                    type: 'linkedin-org-id';
+                                    org_id: string;
+                                }> | null;
+                                noneOf?: Array<{
+                                    type: 'domain';
+                                    domain: string;
+                                } | {
+                                    type: 'linkedin-url';
+                                    linkedin_url: string;
+                                } | {
+                                    type: 'linkedin-slug';
+                                    linkedin_slug: string;
+                                } | {
+                                    type: 'linkedin-org-id';
+                                    org_id: string;
+                                }> | null;
+                            } | null;
+                        }> | null;
+                        noneOf?: Array<{
+                            roundTypes?: {
+                                anyOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                                noneOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                            } | null;
+                            roundDate?: {
+                                strategy: 'absolute';
+                                range?: {
+                                    lowerBound?: string | null;
+                                    upperBound?: string | null;
+                                } | null;
+                            } | {
+                                strategy: 'relative';
+                                window?: {
+                                    method: 'within';
+                                    period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                                    lowerBound?: number | null;
+                                    upperBound?: number | null;
+                                } | {
+                                    method: 'calendar';
+                                    which: 'current' | 'previous';
+                                    period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                                } | null;
+                            } | null;
+                            investors?: {
+                                anyOf?: Array<{
+                                    type: 'domain';
+                                    domain: string;
+                                } | {
+                                    type: 'linkedin-url';
+                                    linkedin_url: string;
+                                } | {
+                                    type: 'linkedin-slug';
+                                    linkedin_slug: string;
+                                } | {
+                                    type: 'linkedin-org-id';
+                                    org_id: string;
+                                }> | null;
+                                allOf?: Array<{
+                                    type: 'domain';
+                                    domain: string;
+                                } | {
+                                    type: 'linkedin-url';
+                                    linkedin_url: string;
+                                } | {
+                                    type: 'linkedin-slug';
+                                    linkedin_slug: string;
+                                } | {
+                                    type: 'linkedin-org-id';
+                                    org_id: string;
+                                }> | null;
+                                noneOf?: Array<{
+                                    type: 'domain';
+                                    domain: string;
+                                } | {
+                                    type: 'linkedin-url';
+                                    linkedin_url: string;
+                                } | {
+                                    type: 'linkedin-slug';
+                                    linkedin_slug: string;
+                                } | {
+                                    type: 'linkedin-org-id';
+                                    org_id: string;
+                                }> | null;
+                            } | null;
+                        }> | null;
+                    } | null;
                     revenueRangeUSD?: {
                         lowerBound?: number | null;
                         upperBound?: number | null;
@@ -115810,7 +120924,7 @@ export type GetLatestSavedSearchRunResponses = {
                         noneOf?: Array<'raised-from-top-vc' | 'is-government' | 'is-school' | 'venture-backed-startup'> | null;
                     } | null;
                     /**
-                     * Filter companies by the industries they are tagged with on LinkedIn. To get the list of valid values, each with its company count, use the `getIndustries` endpoint (`GET /v1/enums/industries`), and hide values with very small counts from your filter UI, since a value with only a handful of companies behind it is a no-op filter. Values must match the enum exactly — a misspelled or retired value returns zero results with no error or warning. This filter matches LinkedIn's own industry tags, which are narrow and granular. For broader matching use `industriesV2` (Fiber's standardized categories, listed as `fiberIndustries` in the same response) or `crunchbaseCategories` / `crunchbaseCategoryGroups` for Crunchbase's taxonomy — the three are separate classifications and are not interchangeable.
+                     * Filter companies by the industries they are tagged with on LinkedIn. To get the list of valid values, each with its company count, use the `getIndustries` endpoint (`GET /v1/enums/industries`), and hide values with very small counts from your filter UI, since a value with only a handful of companies behind it is a no-op filter. This filter matches LinkedIn's own industry tags, which are narrow and granular. For broader matching use `industriesV2` (Fiber's standardized categories, listed as `fiberIndustries` in the same response) or `crunchbaseCategories` / `crunchbaseCategoryGroups` for Crunchbase's taxonomy — the three are separate classifications and are not interchangeable.
                      */
                     linkedinIndustries?: {
                         anyOf?: Array<string> | null;
@@ -115966,6 +121080,9 @@ export type GetLatestSavedSearchRunResponses = {
                         } | {
                             identifier: 'linkedin-user-id';
                             user_id: string;
+                        } | {
+                            identifier: 'crunchbase-slug';
+                            crunchbase_slug: string;
                         }> | null;
                         noneOf?: Array<{
                             identifier: 'linkedin-slug';
@@ -115976,6 +121093,9 @@ export type GetLatestSavedSearchRunResponses = {
                         } | {
                             identifier: 'linkedin-user-id';
                             user_id: string;
+                        } | {
+                            identifier: 'crunchbase-slug';
+                            crunchbase_slug: string;
                         }> | null;
                     } | null;
                     startedInRole?: {
@@ -116223,8 +121343,8 @@ export type GetLatestSavedSearchRunResponses = {
                             } | {
                                 method: 'level';
                                 criteria: {
-                                    anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                                    noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                                    anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                                    noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                                 };
                             } | null;
                             fieldOfStudy?: {
@@ -116349,8 +121469,8 @@ export type GetLatestSavedSearchRunResponses = {
                             } | {
                                 method: 'level';
                                 criteria: {
-                                    anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                                    noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                                    anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                                    noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                                 };
                             } | null;
                             fieldOfStudy?: {
@@ -116792,8 +121912,8 @@ export type GetLatestSavedSearchRunResponses = {
                             } | {
                                 method: 'level';
                                 criteria: {
-                                    anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                                    noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                                    anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                                    noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                                 };
                             } | null;
                             schoolNameKeywords?: {
@@ -116926,8 +122046,8 @@ export type GetLatestSavedSearchRunResponses = {
                             } | {
                                 method: 'level';
                                 criteria: {
-                                    anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                                    noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                                    anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                                    noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                                 };
                             } | null;
                             schoolNameKeywords?: {
@@ -119528,7 +124648,7 @@ export type GithubLookupTriggerResponses = {
 
 export type GithubLookupTriggerResponse = GithubLookupTriggerResponses[keyof GithubLookupTriggerResponses];
 
-export type LookalikesTriggerData = {
+export type LookalikesBulkStartData = {
     body: {
         /**
          * Your Fiber API key
@@ -119556,7 +124676,7 @@ export type LookalikesTriggerData = {
          */
         companyExclusionListIDs?: Array<string> | null;
         /**
-         * Only return lookalikes that match these company search filters — the same object company search takes, so you can reuse your company search filters as-is. Filters that pick specific companies and employee-based filters are not accepted; use exclusion lists to leave companies out. A filter you set replaces that part of each grouping's own search (lists you exclude are added to it). Omit to return lookalikes of any kind.
+         * Only return lookalikes that match these company search filters — the same object company search takes, so you can reuse your company search filters as-is. Filters that pick specific companies and employee-based filters are not accepted; use exclusion lists to leave companies out. A filter you set replaces our own criteria for that field (lists you exclude are added to them). Omit to return lookalikes of any kind.
          */
         filters?: {
             headquartersCountryCode?: {
@@ -119791,6 +124911,31 @@ export type LookalikesTriggerData = {
                     };
                     year: number;
                 }> | null;
+            } | null;
+            vestingSchedule?: {
+                scope?: 'main' | 'any' | null;
+                shapes?: Array<'frontloaded' | 'backloaded' | 'even' | 'erratic'> | null;
+                totalYears?: {
+                    lowerBound?: number | null;
+                    upperBound?: number | null;
+                } | null;
+                cadences?: Array<'annually' | 'semi-annually' | 'quarterly' | 'monthly' | 'other' | 'mixed'> | null;
+                hasOneYearCliff?: boolean | null;
+            } | null;
+            salaries?: {
+                jobFamilySlugs?: Array<string> | null;
+                medianTotalCompensationUsd?: {
+                    lowerBound?: number | null;
+                    upperBound?: number | null;
+                } | null;
+                maxLevelTotalCompensationUsd?: {
+                    lowerBound?: number | null;
+                    upperBound?: number | null;
+                } | null;
+                minLevelTotalCompensationUsd?: {
+                    lowerBound?: number | null;
+                    upperBound?: number | null;
+                } | null;
             } | null;
             jobPostingsV2?: {
                 anyOf?: Array<{
@@ -120756,6 +125901,206 @@ export type LookalikesTriggerData = {
                 allOf?: Array<string> | null;
                 noneOf?: Array<string> | null;
             } | null;
+            fundingRoundsV2?: {
+                anyOf?: Array<{
+                    roundTypes?: {
+                        anyOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                        noneOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                    } | null;
+                    roundDate?: {
+                        strategy: 'absolute';
+                        range?: {
+                            lowerBound?: string | null;
+                            upperBound?: string | null;
+                        } | null;
+                    } | {
+                        strategy: 'relative';
+                        window?: {
+                            method: 'within';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        } | {
+                            method: 'calendar';
+                            which: 'current' | 'previous';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                        } | null;
+                    } | null;
+                    investors?: {
+                        anyOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                        allOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                        noneOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                    } | null;
+                }> | null;
+                allOf?: Array<{
+                    roundTypes?: {
+                        anyOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                        noneOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                    } | null;
+                    roundDate?: {
+                        strategy: 'absolute';
+                        range?: {
+                            lowerBound?: string | null;
+                            upperBound?: string | null;
+                        } | null;
+                    } | {
+                        strategy: 'relative';
+                        window?: {
+                            method: 'within';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        } | {
+                            method: 'calendar';
+                            which: 'current' | 'previous';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                        } | null;
+                    } | null;
+                    investors?: {
+                        anyOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                        allOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                        noneOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                    } | null;
+                }> | null;
+                noneOf?: Array<{
+                    roundTypes?: {
+                        anyOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                        noneOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                    } | null;
+                    roundDate?: {
+                        strategy: 'absolute';
+                        range?: {
+                            lowerBound?: string | null;
+                            upperBound?: string | null;
+                        } | null;
+                    } | {
+                        strategy: 'relative';
+                        window?: {
+                            method: 'within';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        } | {
+                            method: 'calendar';
+                            which: 'current' | 'previous';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                        } | null;
+                    } | null;
+                    investors?: {
+                        anyOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                        allOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                        noneOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                    } | null;
+                }> | null;
+            } | null;
             revenueRangeUSD?: {
                 lowerBound?: number | null;
                 upperBound?: number | null;
@@ -120823,7 +126168,7 @@ export type LookalikesTriggerData = {
                 noneOf?: Array<'raised-from-top-vc' | 'is-government' | 'is-school' | 'venture-backed-startup'> | null;
             } | null;
             /**
-             * Filter companies by the industries they are tagged with on LinkedIn. To get the list of valid values, each with its company count, use the `getIndustries` endpoint (`GET /v1/enums/industries`), and hide values with very small counts from your filter UI, since a value with only a handful of companies behind it is a no-op filter. Values must match the enum exactly — a misspelled or retired value returns zero results with no error or warning. This filter matches LinkedIn's own industry tags, which are narrow and granular. For broader matching use `industriesV2` (Fiber's standardized categories, listed as `fiberIndustries` in the same response) or `crunchbaseCategories` / `crunchbaseCategoryGroups` for Crunchbase's taxonomy — the three are separate classifications and are not interchangeable.
+             * Filter companies by the industries they are tagged with on LinkedIn. To get the list of valid values, each with its company count, use the `getIndustries` endpoint (`GET /v1/enums/industries`), and hide values with very small counts from your filter UI, since a value with only a handful of companies behind it is a no-op filter. This filter matches LinkedIn's own industry tags, which are narrow and granular. For broader matching use `industriesV2` (Fiber's standardized categories, listed as `fiberIndustries` in the same response) or `crunchbaseCategories` / `crunchbaseCategoryGroups` for Crunchbase's taxonomy — the three are separate classifications and are not interchangeable.
              */
             linkedinIndustries?: {
                 anyOf?: Array<string> | null;
@@ -120833,10 +126178,10 @@ export type LookalikesTriggerData = {
     };
     path?: never;
     query?: never;
-    url: '/v1/lookalikes/trigger';
+    url: '/v1/lookalikes/bulk/start';
 };
 
-export type LookalikesTriggerErrors = {
+export type LookalikesBulkStartErrors = {
     /**
      * Default Response
      */
@@ -120959,9 +126304,9 @@ export type LookalikesTriggerErrors = {
     };
 };
 
-export type LookalikesTriggerError = LookalikesTriggerErrors[keyof LookalikesTriggerErrors];
+export type LookalikesBulkStartError = LookalikesBulkStartErrors[keyof LookalikesBulkStartErrors];
 
-export type LookalikesTriggerResponses = {
+export type LookalikesBulkStartResponses = {
     /**
      * Default Response
      */
@@ -121099,7 +126444,1834 @@ export type LookalikesTriggerResponses = {
     };
 };
 
-export type LookalikesTriggerResponse = LookalikesTriggerResponses[keyof LookalikesTriggerResponses];
+export type LookalikesBulkStartResponse = LookalikesBulkStartResponses[keyof LookalikesBulkStartResponses];
+
+export type LookalikesSingleData = {
+    body: {
+        /**
+         * Your Fiber API key
+         */
+        apiKey: string;
+        /**
+         * The company to find lookalikes for, identified by its domain, like 'example.com'.
+         */
+        domain: string;
+        /**
+         * How many lookalike companies to return. The best matches come first, with scores and a reason; the companies after them are ranked by similarity and have no scores. You are charged only for the companies returned.
+         */
+        limit?: number;
+        /**
+         * Only return lookalikes that match these company search filters — the same object company search takes, so you can reuse your company search filters as-is. Filters that pick specific companies and employee-based filters are not accepted; use exclusion lists to leave companies out. A filter you set replaces our own criteria for that field (lists you exclude are added to them). Omit to return lookalikes of any kind.
+         */
+        filters?: {
+            headquartersCountryCode?: {
+                anyOf?: Array<'USA' | 'GBR' | 'FRA' | 'IND' | 'BRA' | 'DEU' | 'ESP' | 'CAN' | 'AUS' | 'NLD' | 'ITA' | 'ZAF' | 'BEL' | 'CHN' | 'TUR' | 'MEX' | 'CHE' | 'NOR' | 'ARE' | 'SWE' | 'POL' | 'IDN' | 'ARG' | 'PRT' | 'COL' | 'CHL' | 'PAK' | 'DNK' | 'JPN' | 'NGA' | 'SGP' | 'PER' | 'NZL' | 'AUT' | 'IRL' | 'MYS' | 'BGD' | 'EGY' | 'ISR' | 'SAU' | 'PHL' | 'FIN' | 'IRN' | 'ROU' | 'CZE' | 'GRC' | 'HKG' | 'HUN' | 'KEN' | 'MAR' | 'VNM' | 'RUS' | 'UKR' | 'ECU' | 'THA' | 'LKA' | 'KOR' | 'BGR' | 'GHA' | 'SRB' | 'TWN' | 'HRV' | 'LTU' | 'PRI' | 'SVK' | 'TUN' | 'EST' | 'VEN' | 'CRI' | 'PAN' | 'URY' | 'LBN' | 'LUX' | 'CYP' | 'NPL' | 'JOR' | 'SVN' | 'MTQ' | 'QAT' | 'GLP' | 'UGA' | 'DZA' | 'GTM' | 'CMR' | 'LVA' | 'DOM' | 'AZE' | 'GEO' | 'SEN' | 'TZA' | 'ZWE' | 'KWT' | 'MLT' | 'OMN' | 'BOL' | 'SLV' | 'ARM' | 'PRY' | 'IRQ' | 'KHM' | 'BIH' | 'AGO' | 'BHR' | 'ALB' | 'KAZ' | 'CIV' | 'ETH' | 'MUS' | 'ZMB' | 'MKD' | 'COD' | 'BLR' | 'MOZ' | 'REU' | 'TTO' | 'GUF' | 'ISL' | 'MMR' | 'HND' | 'RWA' | 'MDG' | 'BEN' | 'UZB' | 'NAM' | 'BWA' | 'MDA' | 'JEY' | 'NIC' | 'SDN' | 'JAM' | 'IMN' | 'BFA' | 'MNG' | 'MNE' | 'MCO' | 'TGO' | 'AFG' | 'LBY' | 'XKX' | 'CYM' | 'MWI' | 'SOM' | 'PNG' | 'MDV' | 'MLI' | 'GIN' | 'PSE' | 'GAB' | 'LIE' | 'HTI' | 'SYR' | 'BRB' | 'YEM' | 'GGY' | 'NCL' | 'AND' | 'SUR' | 'MYT' | 'KGZ' | 'BHS' | 'GIB' | 'COG' | 'FJI' | 'BLM' | 'CUW' | 'CUB' | 'SLE' | 'BLZ' | 'NER' | 'LBR' | 'VIR' | 'PYF' | 'GUM' | 'MRT' | 'ABW' | 'SYC' | 'GUY' | 'LSO' | 'SWZ' | 'SSD' | 'LCA' | 'MAC' | 'SMR' | 'LAO' | 'BRN' | 'TCD' | 'BMU' | 'VGB' | 'PRK' | 'BTN' | 'BDI' | 'FRO' | 'TJK' | 'GMB' | 'STP' | 'ANT' | 'VCT' | 'DJI' | 'CPV' | 'TKM' | 'ATG' | 'TCA' | 'KNA' | 'GRD' | 'ASM' | 'VUT' | 'GNQ' | 'GRL' | 'SXM' | 'MNP' | 'COM' | 'TLS' | 'SJM' | 'CAF' | 'DMA' | 'MAF' | 'WSM' | 'BES' | 'MHL' | 'AIA' | 'TON' | 'COK' | 'SLB' | 'SPM' | 'GNB' | 'ATA' | 'TUV' | 'ALA' | 'IOT' | 'ERI' | 'PLW' | 'FSM' | 'NRU' | 'PCN' | 'FLK' | 'MSR' | 'VAT' | 'KIR' | 'SHN' | 'NIU' | 'WLF' | 'HMD' | 'CXR' | 'NFK' | 'ATF' | 'CCK' | 'SGS' | 'BVT' | 'UMI' | 'ESH' | 'TKL' | 'X-SOUTH_ASIA' | 'X-SOUTH_EAST_EUROPE' | 'X-NORTHERN_AFRICA' | 'X-PACIFIC' | 'X-SOUTH_WEST_EUROPE' | 'X-SOUTHERN_AFRICA' | 'X-WEST_INDIES' | 'X-SOUTH_AMERICA' | 'X-SOUTH_WEST_ASIA' | 'X-CENTRAL_EUROPE' | 'X-EASTERN_EUROPE' | 'X-WESTERN_EUROPE' | 'X-CENTRAL_AMERICA' | 'X-WESTERN_AFRICA' | 'X-SOUTH_ATLANTIC_OCEAN' | 'X-SOUTH_EAST_ASIA' | 'X-CENTRAL_AFRICA' | 'X-NORTH_AMERICA' | 'X-EAST_ASIA' | 'X-NORTHERN_EUROPE' | 'X-EASTERN_AFRICA' | 'X-SOUTHERN_INDIAN_OCEAN' | 'X-SOUTHERN_EUROPE' | 'X-CENTRAL_ASIA' | 'X-NORTHERN_ASIA' | 'X-ASIA' | 'X-EUROPE' | 'X-AFRICA' | 'X-OCEANIA' | 'X-AMERICAS' | 'X-ANTARCTICA' | 'X-ATLANTIC_OCEAN' | 'X-INDIAN_OCEAN' | 'X-MIDDLE_EAST' | 'X-MENA' | 'X-EMEA' | 'X-EUROPEAN_UNION' | 'X-EFTA' | 'X-APAC' | 'X-LATAM' | 'X-ANGLOSPHERE' | 'X-DACH' | 'X-NORDICS' | 'X-BENELUX' | 'X-GCC' | 'X-BRICS' | 'X-G20' | 'X-OECD' | 'X-SANCTIONED'> | null;
+                noneOf?: Array<'USA' | 'GBR' | 'FRA' | 'IND' | 'BRA' | 'DEU' | 'ESP' | 'CAN' | 'AUS' | 'NLD' | 'ITA' | 'ZAF' | 'BEL' | 'CHN' | 'TUR' | 'MEX' | 'CHE' | 'NOR' | 'ARE' | 'SWE' | 'POL' | 'IDN' | 'ARG' | 'PRT' | 'COL' | 'CHL' | 'PAK' | 'DNK' | 'JPN' | 'NGA' | 'SGP' | 'PER' | 'NZL' | 'AUT' | 'IRL' | 'MYS' | 'BGD' | 'EGY' | 'ISR' | 'SAU' | 'PHL' | 'FIN' | 'IRN' | 'ROU' | 'CZE' | 'GRC' | 'HKG' | 'HUN' | 'KEN' | 'MAR' | 'VNM' | 'RUS' | 'UKR' | 'ECU' | 'THA' | 'LKA' | 'KOR' | 'BGR' | 'GHA' | 'SRB' | 'TWN' | 'HRV' | 'LTU' | 'PRI' | 'SVK' | 'TUN' | 'EST' | 'VEN' | 'CRI' | 'PAN' | 'URY' | 'LBN' | 'LUX' | 'CYP' | 'NPL' | 'JOR' | 'SVN' | 'MTQ' | 'QAT' | 'GLP' | 'UGA' | 'DZA' | 'GTM' | 'CMR' | 'LVA' | 'DOM' | 'AZE' | 'GEO' | 'SEN' | 'TZA' | 'ZWE' | 'KWT' | 'MLT' | 'OMN' | 'BOL' | 'SLV' | 'ARM' | 'PRY' | 'IRQ' | 'KHM' | 'BIH' | 'AGO' | 'BHR' | 'ALB' | 'KAZ' | 'CIV' | 'ETH' | 'MUS' | 'ZMB' | 'MKD' | 'COD' | 'BLR' | 'MOZ' | 'REU' | 'TTO' | 'GUF' | 'ISL' | 'MMR' | 'HND' | 'RWA' | 'MDG' | 'BEN' | 'UZB' | 'NAM' | 'BWA' | 'MDA' | 'JEY' | 'NIC' | 'SDN' | 'JAM' | 'IMN' | 'BFA' | 'MNG' | 'MNE' | 'MCO' | 'TGO' | 'AFG' | 'LBY' | 'XKX' | 'CYM' | 'MWI' | 'SOM' | 'PNG' | 'MDV' | 'MLI' | 'GIN' | 'PSE' | 'GAB' | 'LIE' | 'HTI' | 'SYR' | 'BRB' | 'YEM' | 'GGY' | 'NCL' | 'AND' | 'SUR' | 'MYT' | 'KGZ' | 'BHS' | 'GIB' | 'COG' | 'FJI' | 'BLM' | 'CUW' | 'CUB' | 'SLE' | 'BLZ' | 'NER' | 'LBR' | 'VIR' | 'PYF' | 'GUM' | 'MRT' | 'ABW' | 'SYC' | 'GUY' | 'LSO' | 'SWZ' | 'SSD' | 'LCA' | 'MAC' | 'SMR' | 'LAO' | 'BRN' | 'TCD' | 'BMU' | 'VGB' | 'PRK' | 'BTN' | 'BDI' | 'FRO' | 'TJK' | 'GMB' | 'STP' | 'ANT' | 'VCT' | 'DJI' | 'CPV' | 'TKM' | 'ATG' | 'TCA' | 'KNA' | 'GRD' | 'ASM' | 'VUT' | 'GNQ' | 'GRL' | 'SXM' | 'MNP' | 'COM' | 'TLS' | 'SJM' | 'CAF' | 'DMA' | 'MAF' | 'WSM' | 'BES' | 'MHL' | 'AIA' | 'TON' | 'COK' | 'SLB' | 'SPM' | 'GNB' | 'ATA' | 'TUV' | 'ALA' | 'IOT' | 'ERI' | 'PLW' | 'FSM' | 'NRU' | 'PCN' | 'FLK' | 'MSR' | 'VAT' | 'KIR' | 'SHN' | 'NIU' | 'WLF' | 'HMD' | 'CXR' | 'NFK' | 'ATF' | 'CCK' | 'SGS' | 'BVT' | 'UMI' | 'ESH' | 'TKL' | 'X-SOUTH_ASIA' | 'X-SOUTH_EAST_EUROPE' | 'X-NORTHERN_AFRICA' | 'X-PACIFIC' | 'X-SOUTH_WEST_EUROPE' | 'X-SOUTHERN_AFRICA' | 'X-WEST_INDIES' | 'X-SOUTH_AMERICA' | 'X-SOUTH_WEST_ASIA' | 'X-CENTRAL_EUROPE' | 'X-EASTERN_EUROPE' | 'X-WESTERN_EUROPE' | 'X-CENTRAL_AMERICA' | 'X-WESTERN_AFRICA' | 'X-SOUTH_ATLANTIC_OCEAN' | 'X-SOUTH_EAST_ASIA' | 'X-CENTRAL_AFRICA' | 'X-NORTH_AMERICA' | 'X-EAST_ASIA' | 'X-NORTHERN_EUROPE' | 'X-EASTERN_AFRICA' | 'X-SOUTHERN_INDIAN_OCEAN' | 'X-SOUTHERN_EUROPE' | 'X-CENTRAL_ASIA' | 'X-NORTHERN_ASIA' | 'X-ASIA' | 'X-EUROPE' | 'X-AFRICA' | 'X-OCEANIA' | 'X-AMERICAS' | 'X-ANTARCTICA' | 'X-ATLANTIC_OCEAN' | 'X-INDIAN_OCEAN' | 'X-MIDDLE_EAST' | 'X-MENA' | 'X-EMEA' | 'X-EUROPEAN_UNION' | 'X-EFTA' | 'X-APAC' | 'X-LATAM' | 'X-ANGLOSPHERE' | 'X-DACH' | 'X-NORDICS' | 'X-BENELUX' | 'X-GCC' | 'X-BRICS' | 'X-G20' | 'X-OECD' | 'X-SANCTIONED'> | null;
+            } | null;
+            headquartersStateName?: {
+                anyOf?: Array<string> | null;
+                noneOf?: Array<string> | null;
+            } | null;
+            employeeCountV2?: {
+                lowerBoundExclusive?: number | null;
+                upperBoundInclusive?: number | null;
+            } | null;
+            employeeCountRanges?: {
+                anyOf?: Array<{
+                    lowerBoundExclusive?: number | null;
+                    upperBoundInclusive?: number | null;
+                }> | null;
+                noneOf?: Array<{
+                    lowerBoundExclusive?: number | null;
+                    upperBoundInclusive?: number | null;
+                }> | null;
+            } | null;
+            keywords?: {
+                containsAll?: Array<string> | null;
+                containsAny?: Array<string> | null;
+                containsNone?: Array<string> | null;
+            } | null;
+            industriesV2?: {
+                anyOf?: Array<'Administrative Services' | 'Aerospace & Military' | 'Artificial Intelligence' | 'Arts & Music' | 'Automotive' | 'Business Services' | 'Cloud' | 'Construction' | 'Consulting' | 'Consumer Goods' | 'Consumer Services' | 'Design' | 'Education' | 'Energy' | 'Entertainment' | 'Environmental' | 'Events' | 'Farming & Agriculture' | 'Finance' | 'Food & Beverage' | 'Gaming' | 'Government' | 'Hardware' | 'Healthcare' | 'Hospitality' | 'Industrials' | 'Information Technology' | 'Insurance' | 'Legal' | 'Life Sciences' | 'Logistics' | 'Manufacturing' | 'Marketing & Advertising' | 'Media' | 'Mining' | 'Nonprofit' | 'Publishing' | 'Real Estate' | 'Retail' | 'Science & Engineering' | 'Security' | 'Software' | 'Sports' | 'Telecom' | 'Trade' | 'Transportation' | 'Travel & Tourism' | 'Utilities' | 'Venture Capital'> | null;
+                noneOf?: Array<'Administrative Services' | 'Aerospace & Military' | 'Artificial Intelligence' | 'Arts & Music' | 'Automotive' | 'Business Services' | 'Cloud' | 'Construction' | 'Consulting' | 'Consumer Goods' | 'Consumer Services' | 'Design' | 'Education' | 'Energy' | 'Entertainment' | 'Environmental' | 'Events' | 'Farming & Agriculture' | 'Finance' | 'Food & Beverage' | 'Gaming' | 'Government' | 'Hardware' | 'Healthcare' | 'Hospitality' | 'Industrials' | 'Information Technology' | 'Insurance' | 'Legal' | 'Life Sciences' | 'Logistics' | 'Manufacturing' | 'Marketing & Advertising' | 'Media' | 'Mining' | 'Nonprofit' | 'Publishing' | 'Real Estate' | 'Retail' | 'Science & Engineering' | 'Security' | 'Software' | 'Sports' | 'Telecom' | 'Trade' | 'Transportation' | 'Travel & Tourism' | 'Utilities' | 'Venture Capital'> | null;
+                allOf?: Array<'Administrative Services' | 'Aerospace & Military' | 'Artificial Intelligence' | 'Arts & Music' | 'Automotive' | 'Business Services' | 'Cloud' | 'Construction' | 'Consulting' | 'Consumer Goods' | 'Consumer Services' | 'Design' | 'Education' | 'Energy' | 'Entertainment' | 'Environmental' | 'Events' | 'Farming & Agriculture' | 'Finance' | 'Food & Beverage' | 'Gaming' | 'Government' | 'Hardware' | 'Healthcare' | 'Hospitality' | 'Industrials' | 'Information Technology' | 'Insurance' | 'Legal' | 'Life Sciences' | 'Logistics' | 'Manufacturing' | 'Marketing & Advertising' | 'Media' | 'Mining' | 'Nonprofit' | 'Publishing' | 'Real Estate' | 'Retail' | 'Science & Engineering' | 'Security' | 'Software' | 'Sports' | 'Telecom' | 'Trade' | 'Transportation' | 'Travel & Tourism' | 'Utilities' | 'Venture Capital'> | null;
+            } | null;
+            stage?: {
+                anyOf?: Array<'acquired' | 'public' | 'closed' | 'pre_seed' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j' | 'venture_other' | 'private_equity' | 'unknown' | 'no_funding_yet'> | null;
+                noneOf?: Array<'acquired' | 'public' | 'closed' | 'pre_seed' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j' | 'venture_other' | 'private_equity' | 'unknown' | 'no_funding_yet'> | null;
+            } | null;
+            totalFundingUSD?: {
+                lowerBound?: number | null;
+                upperBound?: number | null;
+            } | null;
+            lastFundingUSD?: {
+                lowerBound?: number | null;
+                upperBound?: number | null;
+            } | null;
+            lastFundedOn?: {
+                strategy: 'absolute';
+                range?: {
+                    lowerBound?: string | null;
+                    upperBound?: string | null;
+                } | null;
+            } | {
+                strategy: 'relative';
+                window?: {
+                    method: 'lastN';
+                    period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                    quantity: number;
+                } | {
+                    method: 'within';
+                    period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                    lowerBound?: number | null;
+                    upperBound?: number | null;
+                } | {
+                    method: 'calendar';
+                    which: 'current' | 'previous';
+                    period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                } | null;
+            } | null;
+            foundedOn?: {
+                strategy: 'absolute';
+                range?: {
+                    lowerBound?: string | null;
+                    upperBound?: string | null;
+                } | null;
+            } | {
+                strategy: 'relative';
+                window?: {
+                    method: 'lastN';
+                    period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                    quantity: number;
+                } | {
+                    method: 'within';
+                    period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                    lowerBound?: number | null;
+                    upperBound?: number | null;
+                } | {
+                    method: 'calendar';
+                    which: 'current' | 'previous';
+                    period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                } | null;
+            } | null;
+            nameLike?: {
+                anyOf?: Array<string> | null;
+                noneOf?: Array<string> | null;
+            } | null;
+            acceleratorsV2?: {
+                anyOf?: Array<{
+                    acceleratorName: 'a16z_speedrun' | 'accel_atoms' | 'ai2_incubator' | 'alchemist_accelerator' | 'alliance' | 'antler' | 'berkeley_skydeck' | 'founders_inc' | 'google_startups' | 'launch_accelerator' | 'neo' | 'pear_x' | 'plug_and_play' | 'sosv' | 'south_park_commons' | 'startx' | 'techstars' | 'the_mint' | 'ycombinator';
+                    batchSelection?: {
+                        strategy: 'all-batches';
+                    } | {
+                        strategy: 'only-these-batches';
+                        batches: Array<string>;
+                    } | null;
+                    years?: {
+                        lowerBound?: number | null;
+                        upperBound?: number | null;
+                    } | null;
+                }> | null;
+                noneOf?: Array<{
+                    acceleratorName: 'a16z_speedrun' | 'accel_atoms' | 'ai2_incubator' | 'alchemist_accelerator' | 'alliance' | 'antler' | 'berkeley_skydeck' | 'founders_inc' | 'google_startups' | 'launch_accelerator' | 'neo' | 'pear_x' | 'plug_and_play' | 'sosv' | 'south_park_commons' | 'startx' | 'techstars' | 'the_mint' | 'ycombinator';
+                    batchSelection?: {
+                        strategy: 'all-batches';
+                    } | {
+                        strategy: 'only-these-batches';
+                        batches: Array<string>;
+                    } | null;
+                    years?: {
+                        lowerBound?: number | null;
+                        upperBound?: number | null;
+                    } | null;
+                }> | null;
+            } | null;
+            headquartersLocation?: {
+                unionAll?: Array<{
+                    strategy: 'radial-distance';
+                    center: {
+                        name?: string | null;
+                        address?: string | null;
+                        latitude: number;
+                        longitude: number;
+                    };
+                    radius: {
+                        unit: 'miles';
+                        quantity: number;
+                    } | {
+                        unit: 'kilometers';
+                        quantity: number;
+                    };
+                } | {
+                    strategy: 'free-form-city';
+                    city: string;
+                    countryCode?: string | null;
+                    radius: {
+                        unit: 'miles';
+                        quantity: number;
+                    } | {
+                        unit: 'kilometers';
+                        quantity: number;
+                    };
+                } | {
+                    strategy: 'polygon';
+                    vertices: Array<{
+                        latitude: number;
+                        longitude: number;
+                    }>;
+                } | {
+                    strategy: 'preset-region';
+                    region: 'sf-bay-area' | 'sf-north-bay' | 'sf-east-bay' | 'sf-south-bay' | 'sf-peninsula' | 'greater-new-york' | 'chicagoland' | 'washington-dmv' | 'greater-los-angeles' | 'inland-empire' | 'greater-philadelphia' | 'boston-route-128' | 'greater-austin' | 'toronto-golden-horseshoe' | 'greater-london' | 'greater-tokyo' | 'research-triangle' | 'seattle-puget-sound' | 'dallas-fort-worth' | 'miami-south-florida' | 'slc-silicon-slopes' | 'denver-front-range';
+                }> | null;
+                subtractAll?: Array<{
+                    strategy: 'radial-distance';
+                    center: {
+                        name?: string | null;
+                        address?: string | null;
+                        latitude: number;
+                        longitude: number;
+                    };
+                    radius: {
+                        unit: 'miles';
+                        quantity: number;
+                    } | {
+                        unit: 'kilometers';
+                        quantity: number;
+                    };
+                } | {
+                    strategy: 'free-form-city';
+                    city: string;
+                    countryCode?: string | null;
+                    radius: {
+                        unit: 'miles';
+                        quantity: number;
+                    } | {
+                        unit: 'kilometers';
+                        quantity: number;
+                    };
+                } | {
+                    strategy: 'polygon';
+                    vertices: Array<{
+                        latitude: number;
+                        longitude: number;
+                    }>;
+                } | {
+                    strategy: 'preset-region';
+                    region: 'sf-bay-area' | 'sf-north-bay' | 'sf-east-bay' | 'sf-south-bay' | 'sf-peninsula' | 'greater-new-york' | 'chicagoland' | 'washington-dmv' | 'greater-los-angeles' | 'inland-empire' | 'greater-philadelphia' | 'boston-route-128' | 'greater-austin' | 'toronto-golden-horseshoe' | 'greater-london' | 'greater-tokyo' | 'research-triangle' | 'seattle-puget-sound' | 'dallas-fort-worth' | 'miami-south-florida' | 'slc-silicon-slopes' | 'denver-front-range';
+                }> | null;
+            } | null;
+            specialFlags?: {
+                excludeYcCompanies?: boolean | null;
+            } | null;
+            naicsCodes?: {
+                anyOf?: Array<{
+                    code: string;
+                    title: string;
+                }> | null;
+                allOf?: Array<{
+                    code: string;
+                    title: string;
+                }> | null;
+                noneOf?: Array<{
+                    code: string;
+                    title: string;
+                }> | null;
+            } | null;
+            fortuneRankings?: {
+                anyOf?: Array<{
+                    list: 'fortune-500-usa' | 'forbes-global-2000';
+                    range: {
+                        low: number;
+                        high: number;
+                        name?: string | null;
+                    };
+                    year: number;
+                }> | null;
+                noneOf?: Array<{
+                    list: 'fortune-500-usa' | 'forbes-global-2000';
+                    range: {
+                        low: number;
+                        high: number;
+                        name?: string | null;
+                    };
+                    year: number;
+                }> | null;
+            } | null;
+            vestingSchedule?: {
+                scope?: 'main' | 'any' | null;
+                shapes?: Array<'frontloaded' | 'backloaded' | 'even' | 'erratic'> | null;
+                totalYears?: {
+                    lowerBound?: number | null;
+                    upperBound?: number | null;
+                } | null;
+                cadences?: Array<'annually' | 'semi-annually' | 'quarterly' | 'monthly' | 'other' | 'mixed'> | null;
+                hasOneYearCliff?: boolean | null;
+            } | null;
+            salaries?: {
+                jobFamilySlugs?: Array<string> | null;
+                medianTotalCompensationUsd?: {
+                    lowerBound?: number | null;
+                    upperBound?: number | null;
+                } | null;
+                maxLevelTotalCompensationUsd?: {
+                    lowerBound?: number | null;
+                    upperBound?: number | null;
+                } | null;
+                minLevelTotalCompensationUsd?: {
+                    lowerBound?: number | null;
+                    upperBound?: number | null;
+                } | null;
+            } | null;
+            jobPostingsV2?: {
+                anyOf?: Array<{
+                    jobPostingStatus?: 'active' | 'closed' | 'either' | null;
+                    jobTitle?: Array<string> | null;
+                    keywords?: Array<string> | null;
+                    postedAt?: {
+                        strategy: 'absolute';
+                        range?: {
+                            lowerBound?: string | null;
+                            upperBound?: string | null;
+                        } | null;
+                    } | {
+                        strategy: 'relative';
+                        window?: {
+                            method: 'lastN';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                            quantity: number;
+                        } | {
+                            method: 'within';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        } | {
+                            method: 'calendar';
+                            which: 'current' | 'previous';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                        } | null;
+                    } | null;
+                    numApplicants?: {
+                        lowerBound?: number | null;
+                        upperBound?: number | null;
+                    } | null;
+                    annualPayUSD?: {
+                        lowerBound?: number | null;
+                        upperBound?: number | null;
+                    } | null;
+                    yearsOfExperience?: {
+                        lowerBound?: number | null;
+                        upperBound?: number | null;
+                    } | null;
+                    geoLocation?: {
+                        strategy: 'radial-distance';
+                        center: {
+                            name?: string | null;
+                            address?: string | null;
+                            latitude: number;
+                            longitude: number;
+                        };
+                        radius: {
+                            unit: 'miles';
+                            quantity: number;
+                        } | {
+                            unit: 'kilometers';
+                            quantity: number;
+                        };
+                    } | {
+                        strategy: 'free-form-city';
+                        city: string;
+                        countryCode?: string | null;
+                        radius: {
+                            unit: 'miles';
+                            quantity: number;
+                        } | {
+                            unit: 'kilometers';
+                            quantity: number;
+                        };
+                    } | {
+                        strategy: 'polygon';
+                        vertices: Array<{
+                            latitude: number;
+                            longitude: number;
+                        }>;
+                    } | {
+                        strategy: 'preset-region';
+                        region: 'sf-bay-area' | 'sf-north-bay' | 'sf-east-bay' | 'sf-south-bay' | 'sf-peninsula' | 'greater-new-york' | 'chicagoland' | 'washington-dmv' | 'greater-los-angeles' | 'inland-empire' | 'greater-philadelphia' | 'boston-route-128' | 'greater-austin' | 'toronto-golden-horseshoe' | 'greater-london' | 'greater-tokyo' | 'research-triangle' | 'seattle-puget-sound' | 'dallas-fort-worth' | 'miami-south-florida' | 'slc-silicon-slopes' | 'denver-front-range';
+                    } | null;
+                    countryOrRegionCode?: Array<'USA' | 'GBR' | 'FRA' | 'IND' | 'BRA' | 'DEU' | 'ESP' | 'CAN' | 'AUS' | 'NLD' | 'ITA' | 'ZAF' | 'BEL' | 'CHN' | 'TUR' | 'MEX' | 'CHE' | 'NOR' | 'ARE' | 'SWE' | 'POL' | 'IDN' | 'ARG' | 'PRT' | 'COL' | 'CHL' | 'PAK' | 'DNK' | 'JPN' | 'NGA' | 'SGP' | 'PER' | 'NZL' | 'AUT' | 'IRL' | 'MYS' | 'BGD' | 'EGY' | 'ISR' | 'SAU' | 'PHL' | 'FIN' | 'IRN' | 'ROU' | 'CZE' | 'GRC' | 'HKG' | 'HUN' | 'KEN' | 'MAR' | 'VNM' | 'RUS' | 'UKR' | 'ECU' | 'THA' | 'LKA' | 'KOR' | 'BGR' | 'GHA' | 'SRB' | 'TWN' | 'HRV' | 'LTU' | 'PRI' | 'SVK' | 'TUN' | 'EST' | 'VEN' | 'CRI' | 'PAN' | 'URY' | 'LBN' | 'LUX' | 'CYP' | 'NPL' | 'JOR' | 'SVN' | 'MTQ' | 'QAT' | 'GLP' | 'UGA' | 'DZA' | 'GTM' | 'CMR' | 'LVA' | 'DOM' | 'AZE' | 'GEO' | 'SEN' | 'TZA' | 'ZWE' | 'KWT' | 'MLT' | 'OMN' | 'BOL' | 'SLV' | 'ARM' | 'PRY' | 'IRQ' | 'KHM' | 'BIH' | 'AGO' | 'BHR' | 'ALB' | 'KAZ' | 'CIV' | 'ETH' | 'MUS' | 'ZMB' | 'MKD' | 'COD' | 'BLR' | 'MOZ' | 'REU' | 'TTO' | 'GUF' | 'ISL' | 'MMR' | 'HND' | 'RWA' | 'MDG' | 'BEN' | 'UZB' | 'NAM' | 'BWA' | 'MDA' | 'JEY' | 'NIC' | 'SDN' | 'JAM' | 'IMN' | 'BFA' | 'MNG' | 'MNE' | 'MCO' | 'TGO' | 'AFG' | 'LBY' | 'XKX' | 'CYM' | 'MWI' | 'SOM' | 'PNG' | 'MDV' | 'MLI' | 'GIN' | 'PSE' | 'GAB' | 'LIE' | 'HTI' | 'SYR' | 'BRB' | 'YEM' | 'GGY' | 'NCL' | 'AND' | 'SUR' | 'MYT' | 'KGZ' | 'BHS' | 'GIB' | 'COG' | 'FJI' | 'BLM' | 'CUW' | 'CUB' | 'SLE' | 'BLZ' | 'NER' | 'LBR' | 'VIR' | 'PYF' | 'GUM' | 'MRT' | 'ABW' | 'SYC' | 'GUY' | 'LSO' | 'SWZ' | 'SSD' | 'LCA' | 'MAC' | 'SMR' | 'LAO' | 'BRN' | 'TCD' | 'BMU' | 'VGB' | 'PRK' | 'BTN' | 'BDI' | 'FRO' | 'TJK' | 'GMB' | 'STP' | 'ANT' | 'VCT' | 'DJI' | 'CPV' | 'TKM' | 'ATG' | 'TCA' | 'KNA' | 'GRD' | 'ASM' | 'VUT' | 'GNQ' | 'GRL' | 'SXM' | 'MNP' | 'COM' | 'TLS' | 'SJM' | 'CAF' | 'DMA' | 'MAF' | 'WSM' | 'BES' | 'MHL' | 'AIA' | 'TON' | 'COK' | 'SLB' | 'SPM' | 'GNB' | 'ATA' | 'TUV' | 'ALA' | 'IOT' | 'ERI' | 'PLW' | 'FSM' | 'NRU' | 'PCN' | 'FLK' | 'MSR' | 'VAT' | 'KIR' | 'SHN' | 'NIU' | 'WLF' | 'HMD' | 'CXR' | 'NFK' | 'ATF' | 'CCK' | 'SGS' | 'BVT' | 'UMI' | 'ESH' | 'TKL' | 'X-SOUTH_ASIA' | 'X-SOUTH_EAST_EUROPE' | 'X-NORTHERN_AFRICA' | 'X-PACIFIC' | 'X-SOUTH_WEST_EUROPE' | 'X-SOUTHERN_AFRICA' | 'X-WEST_INDIES' | 'X-SOUTH_AMERICA' | 'X-SOUTH_WEST_ASIA' | 'X-CENTRAL_EUROPE' | 'X-EASTERN_EUROPE' | 'X-WESTERN_EUROPE' | 'X-CENTRAL_AMERICA' | 'X-WESTERN_AFRICA' | 'X-SOUTH_ATLANTIC_OCEAN' | 'X-SOUTH_EAST_ASIA' | 'X-CENTRAL_AFRICA' | 'X-NORTH_AMERICA' | 'X-EAST_ASIA' | 'X-NORTHERN_EUROPE' | 'X-EASTERN_AFRICA' | 'X-SOUTHERN_INDIAN_OCEAN' | 'X-SOUTHERN_EUROPE' | 'X-CENTRAL_ASIA' | 'X-NORTHERN_ASIA' | 'X-ASIA' | 'X-EUROPE' | 'X-AFRICA' | 'X-OCEANIA' | 'X-AMERICAS' | 'X-ANTARCTICA' | 'X-ATLANTIC_OCEAN' | 'X-INDIAN_OCEAN' | 'X-MIDDLE_EAST' | 'X-MENA' | 'X-EMEA' | 'X-EUROPEAN_UNION' | 'X-EFTA' | 'X-APAC' | 'X-LATAM' | 'X-ANGLOSPHERE' | 'X-DACH' | 'X-NORDICS' | 'X-BENELUX' | 'X-GCC' | 'X-BRICS' | 'X-G20' | 'X-OECD' | 'X-SANCTIONED'> | null;
+                    seniority?: Array<'Entry level' | 'Director' | 'Associate' | 'Mid-Senior level' | 'Internship' | 'Executive' | 'Not Applicable'> | null;
+                    employmentType?: Array<'Full-time' | 'Temporary' | 'Internship' | 'Contract' | 'Part-time' | 'Volunteer' | 'Other'> | null;
+                    jobFunction?: Array<'Arts and Design' | 'Business Development' | 'Community & Social Services' | 'Consulting' | 'Education' | 'Engineering' | 'Entrepreneurship' | 'Healthcare Services' | 'Human Resources' | 'Information Technology' | 'Legal' | 'Military & Protective Services' | 'Operations' | 'Program & Product Management' | 'Real Estate' | 'Sales' | 'Support' | 'Administrative' | 'Finance' | 'Marketing' | 'Purchasing' | 'Product Management' | 'Advertising' | 'Analyst' | 'Customer Service' | 'Distribution' | 'Design' | 'General Business' | 'Management' | 'Manufacturing' | 'Other' | 'Public Relations' | 'Project Management' | 'Production' | 'Quality Assurance' | 'Research' | 'Science' | 'Supply Chain' | 'Training' | 'Health Care Provider' | 'Accounting' | 'Art / Creative' | 'Strategy / Planning' | 'Writing / Editing'> | null;
+                    industry?: Array<'Administrative Services' | 'Aerospace & Military' | 'Artificial Intelligence' | 'Arts & Music' | 'Automotive' | 'Business Services' | 'Cloud' | 'Construction' | 'Consulting' | 'Consumer Goods' | 'Consumer Services' | 'Design' | 'Education' | 'Energy' | 'Entertainment' | 'Environmental' | 'Events' | 'Farming & Agriculture' | 'Finance' | 'Food & Beverage' | 'Gaming' | 'Government' | 'Hardware' | 'Healthcare' | 'Hospitality' | 'Industrials' | 'Information Technology' | 'Insurance' | 'Legal' | 'Life Sciences' | 'Logistics' | 'Manufacturing' | 'Marketing & Advertising' | 'Media' | 'Mining' | 'Nonprofit' | 'Publishing' | 'Real Estate' | 'Retail' | 'Science & Engineering' | 'Security' | 'Software' | 'Sports' | 'Telecom' | 'Trade' | 'Transportation' | 'Travel & Tourism' | 'Utilities' | 'Venture Capital'> | null;
+                    jobLocationType?: Array<'On-site' | 'Remote' | 'Hybrid'> | null;
+                    jobModality?: Array<'On-site' | 'Remote' | 'Hybrid'> | null;
+                }> | null;
+                allOf?: Array<{
+                    jobPostingStatus?: 'active' | 'closed' | 'either' | null;
+                    jobTitle?: Array<string> | null;
+                    keywords?: Array<string> | null;
+                    postedAt?: {
+                        strategy: 'absolute';
+                        range?: {
+                            lowerBound?: string | null;
+                            upperBound?: string | null;
+                        } | null;
+                    } | {
+                        strategy: 'relative';
+                        window?: {
+                            method: 'lastN';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                            quantity: number;
+                        } | {
+                            method: 'within';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        } | {
+                            method: 'calendar';
+                            which: 'current' | 'previous';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                        } | null;
+                    } | null;
+                    numApplicants?: {
+                        lowerBound?: number | null;
+                        upperBound?: number | null;
+                    } | null;
+                    annualPayUSD?: {
+                        lowerBound?: number | null;
+                        upperBound?: number | null;
+                    } | null;
+                    yearsOfExperience?: {
+                        lowerBound?: number | null;
+                        upperBound?: number | null;
+                    } | null;
+                    geoLocation?: {
+                        strategy: 'radial-distance';
+                        center: {
+                            name?: string | null;
+                            address?: string | null;
+                            latitude: number;
+                            longitude: number;
+                        };
+                        radius: {
+                            unit: 'miles';
+                            quantity: number;
+                        } | {
+                            unit: 'kilometers';
+                            quantity: number;
+                        };
+                    } | {
+                        strategy: 'free-form-city';
+                        city: string;
+                        countryCode?: string | null;
+                        radius: {
+                            unit: 'miles';
+                            quantity: number;
+                        } | {
+                            unit: 'kilometers';
+                            quantity: number;
+                        };
+                    } | {
+                        strategy: 'polygon';
+                        vertices: Array<{
+                            latitude: number;
+                            longitude: number;
+                        }>;
+                    } | {
+                        strategy: 'preset-region';
+                        region: 'sf-bay-area' | 'sf-north-bay' | 'sf-east-bay' | 'sf-south-bay' | 'sf-peninsula' | 'greater-new-york' | 'chicagoland' | 'washington-dmv' | 'greater-los-angeles' | 'inland-empire' | 'greater-philadelphia' | 'boston-route-128' | 'greater-austin' | 'toronto-golden-horseshoe' | 'greater-london' | 'greater-tokyo' | 'research-triangle' | 'seattle-puget-sound' | 'dallas-fort-worth' | 'miami-south-florida' | 'slc-silicon-slopes' | 'denver-front-range';
+                    } | null;
+                    countryOrRegionCode?: Array<'USA' | 'GBR' | 'FRA' | 'IND' | 'BRA' | 'DEU' | 'ESP' | 'CAN' | 'AUS' | 'NLD' | 'ITA' | 'ZAF' | 'BEL' | 'CHN' | 'TUR' | 'MEX' | 'CHE' | 'NOR' | 'ARE' | 'SWE' | 'POL' | 'IDN' | 'ARG' | 'PRT' | 'COL' | 'CHL' | 'PAK' | 'DNK' | 'JPN' | 'NGA' | 'SGP' | 'PER' | 'NZL' | 'AUT' | 'IRL' | 'MYS' | 'BGD' | 'EGY' | 'ISR' | 'SAU' | 'PHL' | 'FIN' | 'IRN' | 'ROU' | 'CZE' | 'GRC' | 'HKG' | 'HUN' | 'KEN' | 'MAR' | 'VNM' | 'RUS' | 'UKR' | 'ECU' | 'THA' | 'LKA' | 'KOR' | 'BGR' | 'GHA' | 'SRB' | 'TWN' | 'HRV' | 'LTU' | 'PRI' | 'SVK' | 'TUN' | 'EST' | 'VEN' | 'CRI' | 'PAN' | 'URY' | 'LBN' | 'LUX' | 'CYP' | 'NPL' | 'JOR' | 'SVN' | 'MTQ' | 'QAT' | 'GLP' | 'UGA' | 'DZA' | 'GTM' | 'CMR' | 'LVA' | 'DOM' | 'AZE' | 'GEO' | 'SEN' | 'TZA' | 'ZWE' | 'KWT' | 'MLT' | 'OMN' | 'BOL' | 'SLV' | 'ARM' | 'PRY' | 'IRQ' | 'KHM' | 'BIH' | 'AGO' | 'BHR' | 'ALB' | 'KAZ' | 'CIV' | 'ETH' | 'MUS' | 'ZMB' | 'MKD' | 'COD' | 'BLR' | 'MOZ' | 'REU' | 'TTO' | 'GUF' | 'ISL' | 'MMR' | 'HND' | 'RWA' | 'MDG' | 'BEN' | 'UZB' | 'NAM' | 'BWA' | 'MDA' | 'JEY' | 'NIC' | 'SDN' | 'JAM' | 'IMN' | 'BFA' | 'MNG' | 'MNE' | 'MCO' | 'TGO' | 'AFG' | 'LBY' | 'XKX' | 'CYM' | 'MWI' | 'SOM' | 'PNG' | 'MDV' | 'MLI' | 'GIN' | 'PSE' | 'GAB' | 'LIE' | 'HTI' | 'SYR' | 'BRB' | 'YEM' | 'GGY' | 'NCL' | 'AND' | 'SUR' | 'MYT' | 'KGZ' | 'BHS' | 'GIB' | 'COG' | 'FJI' | 'BLM' | 'CUW' | 'CUB' | 'SLE' | 'BLZ' | 'NER' | 'LBR' | 'VIR' | 'PYF' | 'GUM' | 'MRT' | 'ABW' | 'SYC' | 'GUY' | 'LSO' | 'SWZ' | 'SSD' | 'LCA' | 'MAC' | 'SMR' | 'LAO' | 'BRN' | 'TCD' | 'BMU' | 'VGB' | 'PRK' | 'BTN' | 'BDI' | 'FRO' | 'TJK' | 'GMB' | 'STP' | 'ANT' | 'VCT' | 'DJI' | 'CPV' | 'TKM' | 'ATG' | 'TCA' | 'KNA' | 'GRD' | 'ASM' | 'VUT' | 'GNQ' | 'GRL' | 'SXM' | 'MNP' | 'COM' | 'TLS' | 'SJM' | 'CAF' | 'DMA' | 'MAF' | 'WSM' | 'BES' | 'MHL' | 'AIA' | 'TON' | 'COK' | 'SLB' | 'SPM' | 'GNB' | 'ATA' | 'TUV' | 'ALA' | 'IOT' | 'ERI' | 'PLW' | 'FSM' | 'NRU' | 'PCN' | 'FLK' | 'MSR' | 'VAT' | 'KIR' | 'SHN' | 'NIU' | 'WLF' | 'HMD' | 'CXR' | 'NFK' | 'ATF' | 'CCK' | 'SGS' | 'BVT' | 'UMI' | 'ESH' | 'TKL' | 'X-SOUTH_ASIA' | 'X-SOUTH_EAST_EUROPE' | 'X-NORTHERN_AFRICA' | 'X-PACIFIC' | 'X-SOUTH_WEST_EUROPE' | 'X-SOUTHERN_AFRICA' | 'X-WEST_INDIES' | 'X-SOUTH_AMERICA' | 'X-SOUTH_WEST_ASIA' | 'X-CENTRAL_EUROPE' | 'X-EASTERN_EUROPE' | 'X-WESTERN_EUROPE' | 'X-CENTRAL_AMERICA' | 'X-WESTERN_AFRICA' | 'X-SOUTH_ATLANTIC_OCEAN' | 'X-SOUTH_EAST_ASIA' | 'X-CENTRAL_AFRICA' | 'X-NORTH_AMERICA' | 'X-EAST_ASIA' | 'X-NORTHERN_EUROPE' | 'X-EASTERN_AFRICA' | 'X-SOUTHERN_INDIAN_OCEAN' | 'X-SOUTHERN_EUROPE' | 'X-CENTRAL_ASIA' | 'X-NORTHERN_ASIA' | 'X-ASIA' | 'X-EUROPE' | 'X-AFRICA' | 'X-OCEANIA' | 'X-AMERICAS' | 'X-ANTARCTICA' | 'X-ATLANTIC_OCEAN' | 'X-INDIAN_OCEAN' | 'X-MIDDLE_EAST' | 'X-MENA' | 'X-EMEA' | 'X-EUROPEAN_UNION' | 'X-EFTA' | 'X-APAC' | 'X-LATAM' | 'X-ANGLOSPHERE' | 'X-DACH' | 'X-NORDICS' | 'X-BENELUX' | 'X-GCC' | 'X-BRICS' | 'X-G20' | 'X-OECD' | 'X-SANCTIONED'> | null;
+                    seniority?: Array<'Entry level' | 'Director' | 'Associate' | 'Mid-Senior level' | 'Internship' | 'Executive' | 'Not Applicable'> | null;
+                    employmentType?: Array<'Full-time' | 'Temporary' | 'Internship' | 'Contract' | 'Part-time' | 'Volunteer' | 'Other'> | null;
+                    jobFunction?: Array<'Arts and Design' | 'Business Development' | 'Community & Social Services' | 'Consulting' | 'Education' | 'Engineering' | 'Entrepreneurship' | 'Healthcare Services' | 'Human Resources' | 'Information Technology' | 'Legal' | 'Military & Protective Services' | 'Operations' | 'Program & Product Management' | 'Real Estate' | 'Sales' | 'Support' | 'Administrative' | 'Finance' | 'Marketing' | 'Purchasing' | 'Product Management' | 'Advertising' | 'Analyst' | 'Customer Service' | 'Distribution' | 'Design' | 'General Business' | 'Management' | 'Manufacturing' | 'Other' | 'Public Relations' | 'Project Management' | 'Production' | 'Quality Assurance' | 'Research' | 'Science' | 'Supply Chain' | 'Training' | 'Health Care Provider' | 'Accounting' | 'Art / Creative' | 'Strategy / Planning' | 'Writing / Editing'> | null;
+                    industry?: Array<'Administrative Services' | 'Aerospace & Military' | 'Artificial Intelligence' | 'Arts & Music' | 'Automotive' | 'Business Services' | 'Cloud' | 'Construction' | 'Consulting' | 'Consumer Goods' | 'Consumer Services' | 'Design' | 'Education' | 'Energy' | 'Entertainment' | 'Environmental' | 'Events' | 'Farming & Agriculture' | 'Finance' | 'Food & Beverage' | 'Gaming' | 'Government' | 'Hardware' | 'Healthcare' | 'Hospitality' | 'Industrials' | 'Information Technology' | 'Insurance' | 'Legal' | 'Life Sciences' | 'Logistics' | 'Manufacturing' | 'Marketing & Advertising' | 'Media' | 'Mining' | 'Nonprofit' | 'Publishing' | 'Real Estate' | 'Retail' | 'Science & Engineering' | 'Security' | 'Software' | 'Sports' | 'Telecom' | 'Trade' | 'Transportation' | 'Travel & Tourism' | 'Utilities' | 'Venture Capital'> | null;
+                    jobLocationType?: Array<'On-site' | 'Remote' | 'Hybrid'> | null;
+                    jobModality?: Array<'On-site' | 'Remote' | 'Hybrid'> | null;
+                }> | null;
+                noneOf?: Array<{
+                    jobPostingStatus?: 'active' | 'closed' | 'either' | null;
+                    jobTitle?: Array<string> | null;
+                    keywords?: Array<string> | null;
+                    postedAt?: {
+                        strategy: 'absolute';
+                        range?: {
+                            lowerBound?: string | null;
+                            upperBound?: string | null;
+                        } | null;
+                    } | {
+                        strategy: 'relative';
+                        window?: {
+                            method: 'lastN';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                            quantity: number;
+                        } | {
+                            method: 'within';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        } | {
+                            method: 'calendar';
+                            which: 'current' | 'previous';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                        } | null;
+                    } | null;
+                    numApplicants?: {
+                        lowerBound?: number | null;
+                        upperBound?: number | null;
+                    } | null;
+                    annualPayUSD?: {
+                        lowerBound?: number | null;
+                        upperBound?: number | null;
+                    } | null;
+                    yearsOfExperience?: {
+                        lowerBound?: number | null;
+                        upperBound?: number | null;
+                    } | null;
+                    geoLocation?: {
+                        strategy: 'radial-distance';
+                        center: {
+                            name?: string | null;
+                            address?: string | null;
+                            latitude: number;
+                            longitude: number;
+                        };
+                        radius: {
+                            unit: 'miles';
+                            quantity: number;
+                        } | {
+                            unit: 'kilometers';
+                            quantity: number;
+                        };
+                    } | {
+                        strategy: 'free-form-city';
+                        city: string;
+                        countryCode?: string | null;
+                        radius: {
+                            unit: 'miles';
+                            quantity: number;
+                        } | {
+                            unit: 'kilometers';
+                            quantity: number;
+                        };
+                    } | {
+                        strategy: 'polygon';
+                        vertices: Array<{
+                            latitude: number;
+                            longitude: number;
+                        }>;
+                    } | {
+                        strategy: 'preset-region';
+                        region: 'sf-bay-area' | 'sf-north-bay' | 'sf-east-bay' | 'sf-south-bay' | 'sf-peninsula' | 'greater-new-york' | 'chicagoland' | 'washington-dmv' | 'greater-los-angeles' | 'inland-empire' | 'greater-philadelphia' | 'boston-route-128' | 'greater-austin' | 'toronto-golden-horseshoe' | 'greater-london' | 'greater-tokyo' | 'research-triangle' | 'seattle-puget-sound' | 'dallas-fort-worth' | 'miami-south-florida' | 'slc-silicon-slopes' | 'denver-front-range';
+                    } | null;
+                    countryOrRegionCode?: Array<'USA' | 'GBR' | 'FRA' | 'IND' | 'BRA' | 'DEU' | 'ESP' | 'CAN' | 'AUS' | 'NLD' | 'ITA' | 'ZAF' | 'BEL' | 'CHN' | 'TUR' | 'MEX' | 'CHE' | 'NOR' | 'ARE' | 'SWE' | 'POL' | 'IDN' | 'ARG' | 'PRT' | 'COL' | 'CHL' | 'PAK' | 'DNK' | 'JPN' | 'NGA' | 'SGP' | 'PER' | 'NZL' | 'AUT' | 'IRL' | 'MYS' | 'BGD' | 'EGY' | 'ISR' | 'SAU' | 'PHL' | 'FIN' | 'IRN' | 'ROU' | 'CZE' | 'GRC' | 'HKG' | 'HUN' | 'KEN' | 'MAR' | 'VNM' | 'RUS' | 'UKR' | 'ECU' | 'THA' | 'LKA' | 'KOR' | 'BGR' | 'GHA' | 'SRB' | 'TWN' | 'HRV' | 'LTU' | 'PRI' | 'SVK' | 'TUN' | 'EST' | 'VEN' | 'CRI' | 'PAN' | 'URY' | 'LBN' | 'LUX' | 'CYP' | 'NPL' | 'JOR' | 'SVN' | 'MTQ' | 'QAT' | 'GLP' | 'UGA' | 'DZA' | 'GTM' | 'CMR' | 'LVA' | 'DOM' | 'AZE' | 'GEO' | 'SEN' | 'TZA' | 'ZWE' | 'KWT' | 'MLT' | 'OMN' | 'BOL' | 'SLV' | 'ARM' | 'PRY' | 'IRQ' | 'KHM' | 'BIH' | 'AGO' | 'BHR' | 'ALB' | 'KAZ' | 'CIV' | 'ETH' | 'MUS' | 'ZMB' | 'MKD' | 'COD' | 'BLR' | 'MOZ' | 'REU' | 'TTO' | 'GUF' | 'ISL' | 'MMR' | 'HND' | 'RWA' | 'MDG' | 'BEN' | 'UZB' | 'NAM' | 'BWA' | 'MDA' | 'JEY' | 'NIC' | 'SDN' | 'JAM' | 'IMN' | 'BFA' | 'MNG' | 'MNE' | 'MCO' | 'TGO' | 'AFG' | 'LBY' | 'XKX' | 'CYM' | 'MWI' | 'SOM' | 'PNG' | 'MDV' | 'MLI' | 'GIN' | 'PSE' | 'GAB' | 'LIE' | 'HTI' | 'SYR' | 'BRB' | 'YEM' | 'GGY' | 'NCL' | 'AND' | 'SUR' | 'MYT' | 'KGZ' | 'BHS' | 'GIB' | 'COG' | 'FJI' | 'BLM' | 'CUW' | 'CUB' | 'SLE' | 'BLZ' | 'NER' | 'LBR' | 'VIR' | 'PYF' | 'GUM' | 'MRT' | 'ABW' | 'SYC' | 'GUY' | 'LSO' | 'SWZ' | 'SSD' | 'LCA' | 'MAC' | 'SMR' | 'LAO' | 'BRN' | 'TCD' | 'BMU' | 'VGB' | 'PRK' | 'BTN' | 'BDI' | 'FRO' | 'TJK' | 'GMB' | 'STP' | 'ANT' | 'VCT' | 'DJI' | 'CPV' | 'TKM' | 'ATG' | 'TCA' | 'KNA' | 'GRD' | 'ASM' | 'VUT' | 'GNQ' | 'GRL' | 'SXM' | 'MNP' | 'COM' | 'TLS' | 'SJM' | 'CAF' | 'DMA' | 'MAF' | 'WSM' | 'BES' | 'MHL' | 'AIA' | 'TON' | 'COK' | 'SLB' | 'SPM' | 'GNB' | 'ATA' | 'TUV' | 'ALA' | 'IOT' | 'ERI' | 'PLW' | 'FSM' | 'NRU' | 'PCN' | 'FLK' | 'MSR' | 'VAT' | 'KIR' | 'SHN' | 'NIU' | 'WLF' | 'HMD' | 'CXR' | 'NFK' | 'ATF' | 'CCK' | 'SGS' | 'BVT' | 'UMI' | 'ESH' | 'TKL' | 'X-SOUTH_ASIA' | 'X-SOUTH_EAST_EUROPE' | 'X-NORTHERN_AFRICA' | 'X-PACIFIC' | 'X-SOUTH_WEST_EUROPE' | 'X-SOUTHERN_AFRICA' | 'X-WEST_INDIES' | 'X-SOUTH_AMERICA' | 'X-SOUTH_WEST_ASIA' | 'X-CENTRAL_EUROPE' | 'X-EASTERN_EUROPE' | 'X-WESTERN_EUROPE' | 'X-CENTRAL_AMERICA' | 'X-WESTERN_AFRICA' | 'X-SOUTH_ATLANTIC_OCEAN' | 'X-SOUTH_EAST_ASIA' | 'X-CENTRAL_AFRICA' | 'X-NORTH_AMERICA' | 'X-EAST_ASIA' | 'X-NORTHERN_EUROPE' | 'X-EASTERN_AFRICA' | 'X-SOUTHERN_INDIAN_OCEAN' | 'X-SOUTHERN_EUROPE' | 'X-CENTRAL_ASIA' | 'X-NORTHERN_ASIA' | 'X-ASIA' | 'X-EUROPE' | 'X-AFRICA' | 'X-OCEANIA' | 'X-AMERICAS' | 'X-ANTARCTICA' | 'X-ATLANTIC_OCEAN' | 'X-INDIAN_OCEAN' | 'X-MIDDLE_EAST' | 'X-MENA' | 'X-EMEA' | 'X-EUROPEAN_UNION' | 'X-EFTA' | 'X-APAC' | 'X-LATAM' | 'X-ANGLOSPHERE' | 'X-DACH' | 'X-NORDICS' | 'X-BENELUX' | 'X-GCC' | 'X-BRICS' | 'X-G20' | 'X-OECD' | 'X-SANCTIONED'> | null;
+                    seniority?: Array<'Entry level' | 'Director' | 'Associate' | 'Mid-Senior level' | 'Internship' | 'Executive' | 'Not Applicable'> | null;
+                    employmentType?: Array<'Full-time' | 'Temporary' | 'Internship' | 'Contract' | 'Part-time' | 'Volunteer' | 'Other'> | null;
+                    jobFunction?: Array<'Arts and Design' | 'Business Development' | 'Community & Social Services' | 'Consulting' | 'Education' | 'Engineering' | 'Entrepreneurship' | 'Healthcare Services' | 'Human Resources' | 'Information Technology' | 'Legal' | 'Military & Protective Services' | 'Operations' | 'Program & Product Management' | 'Real Estate' | 'Sales' | 'Support' | 'Administrative' | 'Finance' | 'Marketing' | 'Purchasing' | 'Product Management' | 'Advertising' | 'Analyst' | 'Customer Service' | 'Distribution' | 'Design' | 'General Business' | 'Management' | 'Manufacturing' | 'Other' | 'Public Relations' | 'Project Management' | 'Production' | 'Quality Assurance' | 'Research' | 'Science' | 'Supply Chain' | 'Training' | 'Health Care Provider' | 'Accounting' | 'Art / Creative' | 'Strategy / Planning' | 'Writing / Editing'> | null;
+                    industry?: Array<'Administrative Services' | 'Aerospace & Military' | 'Artificial Intelligence' | 'Arts & Music' | 'Automotive' | 'Business Services' | 'Cloud' | 'Construction' | 'Consulting' | 'Consumer Goods' | 'Consumer Services' | 'Design' | 'Education' | 'Energy' | 'Entertainment' | 'Environmental' | 'Events' | 'Farming & Agriculture' | 'Finance' | 'Food & Beverage' | 'Gaming' | 'Government' | 'Hardware' | 'Healthcare' | 'Hospitality' | 'Industrials' | 'Information Technology' | 'Insurance' | 'Legal' | 'Life Sciences' | 'Logistics' | 'Manufacturing' | 'Marketing & Advertising' | 'Media' | 'Mining' | 'Nonprofit' | 'Publishing' | 'Real Estate' | 'Retail' | 'Science & Engineering' | 'Security' | 'Software' | 'Sports' | 'Telecom' | 'Trade' | 'Transportation' | 'Travel & Tourism' | 'Utilities' | 'Venture Capital'> | null;
+                    jobLocationType?: Array<'On-site' | 'Remote' | 'Hybrid'> | null;
+                    jobModality?: Array<'On-site' | 'Remote' | 'Hybrid'> | null;
+                }> | null;
+            } | null;
+            jobPostingStats?: {
+                anyOf?: Array<{
+                    rule: 'total';
+                    count: {
+                        lowerBound?: number | null;
+                        upperBound?: number | null;
+                    };
+                } | {
+                    rule: 'country';
+                    countryCode: 'USA' | 'GBR' | 'FRA' | 'IND' | 'BRA' | 'DEU' | 'ESP' | 'CAN' | 'AUS' | 'NLD' | 'ITA' | 'ZAF' | 'BEL' | 'CHN' | 'TUR' | 'MEX' | 'CHE' | 'NOR' | 'ARE' | 'SWE' | 'POL' | 'IDN' | 'ARG' | 'PRT' | 'COL' | 'CHL' | 'PAK' | 'DNK' | 'JPN' | 'NGA' | 'SGP' | 'PER' | 'NZL' | 'AUT' | 'IRL' | 'MYS' | 'BGD' | 'EGY' | 'ISR' | 'SAU' | 'PHL' | 'FIN' | 'IRN' | 'ROU' | 'CZE' | 'GRC' | 'HKG' | 'HUN' | 'KEN' | 'MAR' | 'VNM' | 'RUS' | 'UKR' | 'ECU' | 'THA' | 'LKA' | 'KOR' | 'BGR' | 'GHA' | 'SRB' | 'TWN' | 'HRV' | 'LTU' | 'PRI' | 'SVK' | 'TUN' | 'EST' | 'VEN' | 'CRI' | 'PAN' | 'URY' | 'LBN' | 'LUX' | 'CYP' | 'NPL' | 'JOR' | 'SVN' | 'MTQ' | 'QAT' | 'GLP' | 'UGA' | 'DZA' | 'GTM' | 'CMR' | 'LVA' | 'DOM' | 'AZE' | 'GEO' | 'SEN' | 'TZA' | 'ZWE' | 'KWT' | 'MLT' | 'OMN' | 'BOL' | 'SLV' | 'ARM' | 'PRY' | 'IRQ' | 'KHM' | 'BIH' | 'AGO' | 'BHR' | 'ALB' | 'KAZ' | 'CIV' | 'ETH' | 'MUS' | 'ZMB' | 'MKD' | 'COD' | 'BLR' | 'MOZ' | 'REU' | 'TTO' | 'GUF' | 'ISL' | 'MMR' | 'HND' | 'RWA' | 'MDG' | 'BEN' | 'UZB' | 'NAM' | 'BWA' | 'MDA' | 'JEY' | 'NIC' | 'SDN' | 'JAM' | 'IMN' | 'BFA' | 'MNG' | 'MNE' | 'MCO' | 'TGO' | 'AFG' | 'LBY' | 'XKX' | 'CYM' | 'MWI' | 'SOM' | 'PNG' | 'MDV' | 'MLI' | 'GIN' | 'PSE' | 'GAB' | 'LIE' | 'HTI' | 'SYR' | 'BRB' | 'YEM' | 'GGY' | 'NCL' | 'AND' | 'SUR' | 'MYT' | 'KGZ' | 'BHS' | 'GIB' | 'COG' | 'FJI' | 'BLM' | 'CUW' | 'CUB' | 'SLE' | 'BLZ' | 'NER' | 'LBR' | 'VIR' | 'PYF' | 'GUM' | 'MRT' | 'ABW' | 'SYC' | 'GUY' | 'LSO' | 'SWZ' | 'SSD' | 'LCA' | 'MAC' | 'SMR' | 'LAO' | 'BRN' | 'TCD' | 'BMU' | 'VGB' | 'PRK' | 'BTN' | 'BDI' | 'FRO' | 'TJK' | 'GMB' | 'STP' | 'ANT' | 'VCT' | 'DJI' | 'CPV' | 'TKM' | 'ATG' | 'TCA' | 'KNA' | 'GRD' | 'ASM' | 'VUT' | 'GNQ' | 'GRL' | 'SXM' | 'MNP' | 'COM' | 'TLS' | 'SJM' | 'CAF' | 'DMA' | 'MAF' | 'WSM' | 'BES' | 'MHL' | 'AIA' | 'TON' | 'COK' | 'SLB' | 'SPM' | 'GNB' | 'ATA' | 'TUV' | 'ALA' | 'IOT' | 'ERI' | 'PLW' | 'FSM' | 'NRU' | 'PCN' | 'FLK' | 'MSR' | 'VAT' | 'KIR' | 'SHN' | 'NIU' | 'WLF' | 'HMD' | 'CXR' | 'NFK' | 'ATF' | 'CCK' | 'SGS' | 'BVT' | 'UMI' | 'ESH' | 'TKL';
+                    range: {
+                        type: 'count-range';
+                        range: {
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        };
+                    } | {
+                        type: 'percent-range';
+                        rangeInHundredths: {
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        };
+                    };
+                } | {
+                    rule: 'seniority';
+                    seniority: 'Entry level' | 'Director' | 'Associate' | 'Mid-Senior level' | 'Internship' | 'Executive' | 'Not Applicable';
+                    range: {
+                        type: 'count-range';
+                        range: {
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        };
+                    } | {
+                        type: 'percent-range';
+                        rangeInHundredths: {
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        };
+                    };
+                } | {
+                    rule: 'employment-type';
+                    employmentType: 'Full-time' | 'Temporary' | 'Internship' | 'Contract' | 'Part-time' | 'Volunteer' | 'Other';
+                    range: {
+                        type: 'count-range';
+                        range: {
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        };
+                    } | {
+                        type: 'percent-range';
+                        rangeInHundredths: {
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        };
+                    };
+                } | {
+                    rule: 'job-function';
+                    jobFunction: 'Arts and Design' | 'Business Development' | 'Community & Social Services' | 'Consulting' | 'Education' | 'Engineering' | 'Entrepreneurship' | 'Healthcare Services' | 'Human Resources' | 'Information Technology' | 'Legal' | 'Military & Protective Services' | 'Operations' | 'Program & Product Management' | 'Real Estate' | 'Sales' | 'Support' | 'Administrative' | 'Finance' | 'Marketing' | 'Purchasing' | 'Product Management' | 'Advertising' | 'Analyst' | 'Customer Service' | 'Distribution' | 'Design' | 'General Business' | 'Management' | 'Manufacturing' | 'Other' | 'Public Relations' | 'Project Management' | 'Production' | 'Quality Assurance' | 'Research' | 'Science' | 'Supply Chain' | 'Training' | 'Health Care Provider' | 'Accounting' | 'Art / Creative' | 'Strategy / Planning' | 'Writing / Editing';
+                    range: {
+                        type: 'count-range';
+                        range: {
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        };
+                    } | {
+                        type: 'percent-range';
+                        rangeInHundredths: {
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        };
+                    };
+                } | {
+                    rule: 'location-type';
+                    locationType: 'On-site' | 'Remote' | 'Hybrid';
+                    range: {
+                        type: 'count-range';
+                        range: {
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        };
+                    } | {
+                        type: 'percent-range';
+                        rangeInHundredths: {
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        };
+                    };
+                } | {
+                    rule: 'modality';
+                    modality: 'On-site' | 'Remote' | 'Hybrid';
+                    range: {
+                        type: 'count-range';
+                        range: {
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        };
+                    } | {
+                        type: 'percent-range';
+                        rangeInHundredths: {
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        };
+                    };
+                } | {
+                    rule: 'industry';
+                    industry: 'Administrative Services' | 'Aerospace & Military' | 'Artificial Intelligence' | 'Arts & Music' | 'Automotive' | 'Business Services' | 'Cloud' | 'Construction' | 'Consulting' | 'Consumer Goods' | 'Consumer Services' | 'Design' | 'Education' | 'Energy' | 'Entertainment' | 'Environmental' | 'Events' | 'Farming & Agriculture' | 'Finance' | 'Food & Beverage' | 'Gaming' | 'Government' | 'Hardware' | 'Healthcare' | 'Hospitality' | 'Industrials' | 'Information Technology' | 'Insurance' | 'Legal' | 'Life Sciences' | 'Logistics' | 'Manufacturing' | 'Marketing & Advertising' | 'Media' | 'Mining' | 'Nonprofit' | 'Publishing' | 'Real Estate' | 'Retail' | 'Science & Engineering' | 'Security' | 'Software' | 'Sports' | 'Telecom' | 'Trade' | 'Transportation' | 'Travel & Tourism' | 'Utilities' | 'Venture Capital';
+                    range: {
+                        type: 'count-range';
+                        range: {
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        };
+                    } | {
+                        type: 'percent-range';
+                        rangeInHundredths: {
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        };
+                    };
+                }> | null;
+                allOf?: Array<{
+                    rule: 'total';
+                    count: {
+                        lowerBound?: number | null;
+                        upperBound?: number | null;
+                    };
+                } | {
+                    rule: 'country';
+                    countryCode: 'USA' | 'GBR' | 'FRA' | 'IND' | 'BRA' | 'DEU' | 'ESP' | 'CAN' | 'AUS' | 'NLD' | 'ITA' | 'ZAF' | 'BEL' | 'CHN' | 'TUR' | 'MEX' | 'CHE' | 'NOR' | 'ARE' | 'SWE' | 'POL' | 'IDN' | 'ARG' | 'PRT' | 'COL' | 'CHL' | 'PAK' | 'DNK' | 'JPN' | 'NGA' | 'SGP' | 'PER' | 'NZL' | 'AUT' | 'IRL' | 'MYS' | 'BGD' | 'EGY' | 'ISR' | 'SAU' | 'PHL' | 'FIN' | 'IRN' | 'ROU' | 'CZE' | 'GRC' | 'HKG' | 'HUN' | 'KEN' | 'MAR' | 'VNM' | 'RUS' | 'UKR' | 'ECU' | 'THA' | 'LKA' | 'KOR' | 'BGR' | 'GHA' | 'SRB' | 'TWN' | 'HRV' | 'LTU' | 'PRI' | 'SVK' | 'TUN' | 'EST' | 'VEN' | 'CRI' | 'PAN' | 'URY' | 'LBN' | 'LUX' | 'CYP' | 'NPL' | 'JOR' | 'SVN' | 'MTQ' | 'QAT' | 'GLP' | 'UGA' | 'DZA' | 'GTM' | 'CMR' | 'LVA' | 'DOM' | 'AZE' | 'GEO' | 'SEN' | 'TZA' | 'ZWE' | 'KWT' | 'MLT' | 'OMN' | 'BOL' | 'SLV' | 'ARM' | 'PRY' | 'IRQ' | 'KHM' | 'BIH' | 'AGO' | 'BHR' | 'ALB' | 'KAZ' | 'CIV' | 'ETH' | 'MUS' | 'ZMB' | 'MKD' | 'COD' | 'BLR' | 'MOZ' | 'REU' | 'TTO' | 'GUF' | 'ISL' | 'MMR' | 'HND' | 'RWA' | 'MDG' | 'BEN' | 'UZB' | 'NAM' | 'BWA' | 'MDA' | 'JEY' | 'NIC' | 'SDN' | 'JAM' | 'IMN' | 'BFA' | 'MNG' | 'MNE' | 'MCO' | 'TGO' | 'AFG' | 'LBY' | 'XKX' | 'CYM' | 'MWI' | 'SOM' | 'PNG' | 'MDV' | 'MLI' | 'GIN' | 'PSE' | 'GAB' | 'LIE' | 'HTI' | 'SYR' | 'BRB' | 'YEM' | 'GGY' | 'NCL' | 'AND' | 'SUR' | 'MYT' | 'KGZ' | 'BHS' | 'GIB' | 'COG' | 'FJI' | 'BLM' | 'CUW' | 'CUB' | 'SLE' | 'BLZ' | 'NER' | 'LBR' | 'VIR' | 'PYF' | 'GUM' | 'MRT' | 'ABW' | 'SYC' | 'GUY' | 'LSO' | 'SWZ' | 'SSD' | 'LCA' | 'MAC' | 'SMR' | 'LAO' | 'BRN' | 'TCD' | 'BMU' | 'VGB' | 'PRK' | 'BTN' | 'BDI' | 'FRO' | 'TJK' | 'GMB' | 'STP' | 'ANT' | 'VCT' | 'DJI' | 'CPV' | 'TKM' | 'ATG' | 'TCA' | 'KNA' | 'GRD' | 'ASM' | 'VUT' | 'GNQ' | 'GRL' | 'SXM' | 'MNP' | 'COM' | 'TLS' | 'SJM' | 'CAF' | 'DMA' | 'MAF' | 'WSM' | 'BES' | 'MHL' | 'AIA' | 'TON' | 'COK' | 'SLB' | 'SPM' | 'GNB' | 'ATA' | 'TUV' | 'ALA' | 'IOT' | 'ERI' | 'PLW' | 'FSM' | 'NRU' | 'PCN' | 'FLK' | 'MSR' | 'VAT' | 'KIR' | 'SHN' | 'NIU' | 'WLF' | 'HMD' | 'CXR' | 'NFK' | 'ATF' | 'CCK' | 'SGS' | 'BVT' | 'UMI' | 'ESH' | 'TKL';
+                    range: {
+                        type: 'count-range';
+                        range: {
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        };
+                    } | {
+                        type: 'percent-range';
+                        rangeInHundredths: {
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        };
+                    };
+                } | {
+                    rule: 'seniority';
+                    seniority: 'Entry level' | 'Director' | 'Associate' | 'Mid-Senior level' | 'Internship' | 'Executive' | 'Not Applicable';
+                    range: {
+                        type: 'count-range';
+                        range: {
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        };
+                    } | {
+                        type: 'percent-range';
+                        rangeInHundredths: {
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        };
+                    };
+                } | {
+                    rule: 'employment-type';
+                    employmentType: 'Full-time' | 'Temporary' | 'Internship' | 'Contract' | 'Part-time' | 'Volunteer' | 'Other';
+                    range: {
+                        type: 'count-range';
+                        range: {
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        };
+                    } | {
+                        type: 'percent-range';
+                        rangeInHundredths: {
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        };
+                    };
+                } | {
+                    rule: 'job-function';
+                    jobFunction: 'Arts and Design' | 'Business Development' | 'Community & Social Services' | 'Consulting' | 'Education' | 'Engineering' | 'Entrepreneurship' | 'Healthcare Services' | 'Human Resources' | 'Information Technology' | 'Legal' | 'Military & Protective Services' | 'Operations' | 'Program & Product Management' | 'Real Estate' | 'Sales' | 'Support' | 'Administrative' | 'Finance' | 'Marketing' | 'Purchasing' | 'Product Management' | 'Advertising' | 'Analyst' | 'Customer Service' | 'Distribution' | 'Design' | 'General Business' | 'Management' | 'Manufacturing' | 'Other' | 'Public Relations' | 'Project Management' | 'Production' | 'Quality Assurance' | 'Research' | 'Science' | 'Supply Chain' | 'Training' | 'Health Care Provider' | 'Accounting' | 'Art / Creative' | 'Strategy / Planning' | 'Writing / Editing';
+                    range: {
+                        type: 'count-range';
+                        range: {
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        };
+                    } | {
+                        type: 'percent-range';
+                        rangeInHundredths: {
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        };
+                    };
+                } | {
+                    rule: 'location-type';
+                    locationType: 'On-site' | 'Remote' | 'Hybrid';
+                    range: {
+                        type: 'count-range';
+                        range: {
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        };
+                    } | {
+                        type: 'percent-range';
+                        rangeInHundredths: {
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        };
+                    };
+                } | {
+                    rule: 'modality';
+                    modality: 'On-site' | 'Remote' | 'Hybrid';
+                    range: {
+                        type: 'count-range';
+                        range: {
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        };
+                    } | {
+                        type: 'percent-range';
+                        rangeInHundredths: {
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        };
+                    };
+                } | {
+                    rule: 'industry';
+                    industry: 'Administrative Services' | 'Aerospace & Military' | 'Artificial Intelligence' | 'Arts & Music' | 'Automotive' | 'Business Services' | 'Cloud' | 'Construction' | 'Consulting' | 'Consumer Goods' | 'Consumer Services' | 'Design' | 'Education' | 'Energy' | 'Entertainment' | 'Environmental' | 'Events' | 'Farming & Agriculture' | 'Finance' | 'Food & Beverage' | 'Gaming' | 'Government' | 'Hardware' | 'Healthcare' | 'Hospitality' | 'Industrials' | 'Information Technology' | 'Insurance' | 'Legal' | 'Life Sciences' | 'Logistics' | 'Manufacturing' | 'Marketing & Advertising' | 'Media' | 'Mining' | 'Nonprofit' | 'Publishing' | 'Real Estate' | 'Retail' | 'Science & Engineering' | 'Security' | 'Software' | 'Sports' | 'Telecom' | 'Trade' | 'Transportation' | 'Travel & Tourism' | 'Utilities' | 'Venture Capital';
+                    range: {
+                        type: 'count-range';
+                        range: {
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        };
+                    } | {
+                        type: 'percent-range';
+                        rangeInHundredths: {
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        };
+                    };
+                }> | null;
+                noneOf?: Array<{
+                    rule: 'total';
+                    count: {
+                        lowerBound?: number | null;
+                        upperBound?: number | null;
+                    };
+                } | {
+                    rule: 'country';
+                    countryCode: 'USA' | 'GBR' | 'FRA' | 'IND' | 'BRA' | 'DEU' | 'ESP' | 'CAN' | 'AUS' | 'NLD' | 'ITA' | 'ZAF' | 'BEL' | 'CHN' | 'TUR' | 'MEX' | 'CHE' | 'NOR' | 'ARE' | 'SWE' | 'POL' | 'IDN' | 'ARG' | 'PRT' | 'COL' | 'CHL' | 'PAK' | 'DNK' | 'JPN' | 'NGA' | 'SGP' | 'PER' | 'NZL' | 'AUT' | 'IRL' | 'MYS' | 'BGD' | 'EGY' | 'ISR' | 'SAU' | 'PHL' | 'FIN' | 'IRN' | 'ROU' | 'CZE' | 'GRC' | 'HKG' | 'HUN' | 'KEN' | 'MAR' | 'VNM' | 'RUS' | 'UKR' | 'ECU' | 'THA' | 'LKA' | 'KOR' | 'BGR' | 'GHA' | 'SRB' | 'TWN' | 'HRV' | 'LTU' | 'PRI' | 'SVK' | 'TUN' | 'EST' | 'VEN' | 'CRI' | 'PAN' | 'URY' | 'LBN' | 'LUX' | 'CYP' | 'NPL' | 'JOR' | 'SVN' | 'MTQ' | 'QAT' | 'GLP' | 'UGA' | 'DZA' | 'GTM' | 'CMR' | 'LVA' | 'DOM' | 'AZE' | 'GEO' | 'SEN' | 'TZA' | 'ZWE' | 'KWT' | 'MLT' | 'OMN' | 'BOL' | 'SLV' | 'ARM' | 'PRY' | 'IRQ' | 'KHM' | 'BIH' | 'AGO' | 'BHR' | 'ALB' | 'KAZ' | 'CIV' | 'ETH' | 'MUS' | 'ZMB' | 'MKD' | 'COD' | 'BLR' | 'MOZ' | 'REU' | 'TTO' | 'GUF' | 'ISL' | 'MMR' | 'HND' | 'RWA' | 'MDG' | 'BEN' | 'UZB' | 'NAM' | 'BWA' | 'MDA' | 'JEY' | 'NIC' | 'SDN' | 'JAM' | 'IMN' | 'BFA' | 'MNG' | 'MNE' | 'MCO' | 'TGO' | 'AFG' | 'LBY' | 'XKX' | 'CYM' | 'MWI' | 'SOM' | 'PNG' | 'MDV' | 'MLI' | 'GIN' | 'PSE' | 'GAB' | 'LIE' | 'HTI' | 'SYR' | 'BRB' | 'YEM' | 'GGY' | 'NCL' | 'AND' | 'SUR' | 'MYT' | 'KGZ' | 'BHS' | 'GIB' | 'COG' | 'FJI' | 'BLM' | 'CUW' | 'CUB' | 'SLE' | 'BLZ' | 'NER' | 'LBR' | 'VIR' | 'PYF' | 'GUM' | 'MRT' | 'ABW' | 'SYC' | 'GUY' | 'LSO' | 'SWZ' | 'SSD' | 'LCA' | 'MAC' | 'SMR' | 'LAO' | 'BRN' | 'TCD' | 'BMU' | 'VGB' | 'PRK' | 'BTN' | 'BDI' | 'FRO' | 'TJK' | 'GMB' | 'STP' | 'ANT' | 'VCT' | 'DJI' | 'CPV' | 'TKM' | 'ATG' | 'TCA' | 'KNA' | 'GRD' | 'ASM' | 'VUT' | 'GNQ' | 'GRL' | 'SXM' | 'MNP' | 'COM' | 'TLS' | 'SJM' | 'CAF' | 'DMA' | 'MAF' | 'WSM' | 'BES' | 'MHL' | 'AIA' | 'TON' | 'COK' | 'SLB' | 'SPM' | 'GNB' | 'ATA' | 'TUV' | 'ALA' | 'IOT' | 'ERI' | 'PLW' | 'FSM' | 'NRU' | 'PCN' | 'FLK' | 'MSR' | 'VAT' | 'KIR' | 'SHN' | 'NIU' | 'WLF' | 'HMD' | 'CXR' | 'NFK' | 'ATF' | 'CCK' | 'SGS' | 'BVT' | 'UMI' | 'ESH' | 'TKL';
+                    range: {
+                        type: 'count-range';
+                        range: {
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        };
+                    } | {
+                        type: 'percent-range';
+                        rangeInHundredths: {
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        };
+                    };
+                } | {
+                    rule: 'seniority';
+                    seniority: 'Entry level' | 'Director' | 'Associate' | 'Mid-Senior level' | 'Internship' | 'Executive' | 'Not Applicable';
+                    range: {
+                        type: 'count-range';
+                        range: {
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        };
+                    } | {
+                        type: 'percent-range';
+                        rangeInHundredths: {
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        };
+                    };
+                } | {
+                    rule: 'employment-type';
+                    employmentType: 'Full-time' | 'Temporary' | 'Internship' | 'Contract' | 'Part-time' | 'Volunteer' | 'Other';
+                    range: {
+                        type: 'count-range';
+                        range: {
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        };
+                    } | {
+                        type: 'percent-range';
+                        rangeInHundredths: {
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        };
+                    };
+                } | {
+                    rule: 'job-function';
+                    jobFunction: 'Arts and Design' | 'Business Development' | 'Community & Social Services' | 'Consulting' | 'Education' | 'Engineering' | 'Entrepreneurship' | 'Healthcare Services' | 'Human Resources' | 'Information Technology' | 'Legal' | 'Military & Protective Services' | 'Operations' | 'Program & Product Management' | 'Real Estate' | 'Sales' | 'Support' | 'Administrative' | 'Finance' | 'Marketing' | 'Purchasing' | 'Product Management' | 'Advertising' | 'Analyst' | 'Customer Service' | 'Distribution' | 'Design' | 'General Business' | 'Management' | 'Manufacturing' | 'Other' | 'Public Relations' | 'Project Management' | 'Production' | 'Quality Assurance' | 'Research' | 'Science' | 'Supply Chain' | 'Training' | 'Health Care Provider' | 'Accounting' | 'Art / Creative' | 'Strategy / Planning' | 'Writing / Editing';
+                    range: {
+                        type: 'count-range';
+                        range: {
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        };
+                    } | {
+                        type: 'percent-range';
+                        rangeInHundredths: {
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        };
+                    };
+                } | {
+                    rule: 'location-type';
+                    locationType: 'On-site' | 'Remote' | 'Hybrid';
+                    range: {
+                        type: 'count-range';
+                        range: {
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        };
+                    } | {
+                        type: 'percent-range';
+                        rangeInHundredths: {
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        };
+                    };
+                } | {
+                    rule: 'modality';
+                    modality: 'On-site' | 'Remote' | 'Hybrid';
+                    range: {
+                        type: 'count-range';
+                        range: {
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        };
+                    } | {
+                        type: 'percent-range';
+                        rangeInHundredths: {
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        };
+                    };
+                } | {
+                    rule: 'industry';
+                    industry: 'Administrative Services' | 'Aerospace & Military' | 'Artificial Intelligence' | 'Arts & Music' | 'Automotive' | 'Business Services' | 'Cloud' | 'Construction' | 'Consulting' | 'Consumer Goods' | 'Consumer Services' | 'Design' | 'Education' | 'Energy' | 'Entertainment' | 'Environmental' | 'Events' | 'Farming & Agriculture' | 'Finance' | 'Food & Beverage' | 'Gaming' | 'Government' | 'Hardware' | 'Healthcare' | 'Hospitality' | 'Industrials' | 'Information Technology' | 'Insurance' | 'Legal' | 'Life Sciences' | 'Logistics' | 'Manufacturing' | 'Marketing & Advertising' | 'Media' | 'Mining' | 'Nonprofit' | 'Publishing' | 'Real Estate' | 'Retail' | 'Science & Engineering' | 'Security' | 'Software' | 'Sports' | 'Telecom' | 'Trade' | 'Transportation' | 'Travel & Tourism' | 'Utilities' | 'Venture Capital';
+                    range: {
+                        type: 'count-range';
+                        range: {
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        };
+                    } | {
+                        type: 'percent-range';
+                        rangeInHundredths: {
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        };
+                    };
+                }> | null;
+            } | null;
+            officeLocationsV2?: {
+                anyOf?: Array<{
+                    type: 'worldwide';
+                    range: {
+                        lowerBound?: number | null;
+                        upperBound?: number | null;
+                    };
+                } | {
+                    type: 'country-or-region';
+                    range: {
+                        lowerBound?: number | null;
+                        upperBound?: number | null;
+                    };
+                    countryOrRegionCode: 'USA' | 'GBR' | 'FRA' | 'IND' | 'BRA' | 'DEU' | 'ESP' | 'CAN' | 'AUS' | 'NLD' | 'ITA' | 'ZAF' | 'BEL' | 'CHN' | 'TUR' | 'MEX' | 'CHE' | 'NOR' | 'ARE' | 'SWE' | 'POL' | 'IDN' | 'ARG' | 'PRT' | 'COL' | 'CHL' | 'PAK' | 'DNK' | 'JPN' | 'NGA' | 'SGP' | 'PER' | 'NZL' | 'AUT' | 'IRL' | 'MYS' | 'BGD' | 'EGY' | 'ISR' | 'SAU' | 'PHL' | 'FIN' | 'IRN' | 'ROU' | 'CZE' | 'GRC' | 'HKG' | 'HUN' | 'KEN' | 'MAR' | 'VNM' | 'RUS' | 'UKR' | 'ECU' | 'THA' | 'LKA' | 'KOR' | 'BGR' | 'GHA' | 'SRB' | 'TWN' | 'HRV' | 'LTU' | 'PRI' | 'SVK' | 'TUN' | 'EST' | 'VEN' | 'CRI' | 'PAN' | 'URY' | 'LBN' | 'LUX' | 'CYP' | 'NPL' | 'JOR' | 'SVN' | 'MTQ' | 'QAT' | 'GLP' | 'UGA' | 'DZA' | 'GTM' | 'CMR' | 'LVA' | 'DOM' | 'AZE' | 'GEO' | 'SEN' | 'TZA' | 'ZWE' | 'KWT' | 'MLT' | 'OMN' | 'BOL' | 'SLV' | 'ARM' | 'PRY' | 'IRQ' | 'KHM' | 'BIH' | 'AGO' | 'BHR' | 'ALB' | 'KAZ' | 'CIV' | 'ETH' | 'MUS' | 'ZMB' | 'MKD' | 'COD' | 'BLR' | 'MOZ' | 'REU' | 'TTO' | 'GUF' | 'ISL' | 'MMR' | 'HND' | 'RWA' | 'MDG' | 'BEN' | 'UZB' | 'NAM' | 'BWA' | 'MDA' | 'JEY' | 'NIC' | 'SDN' | 'JAM' | 'IMN' | 'BFA' | 'MNG' | 'MNE' | 'MCO' | 'TGO' | 'AFG' | 'LBY' | 'XKX' | 'CYM' | 'MWI' | 'SOM' | 'PNG' | 'MDV' | 'MLI' | 'GIN' | 'PSE' | 'GAB' | 'LIE' | 'HTI' | 'SYR' | 'BRB' | 'YEM' | 'GGY' | 'NCL' | 'AND' | 'SUR' | 'MYT' | 'KGZ' | 'BHS' | 'GIB' | 'COG' | 'FJI' | 'BLM' | 'CUW' | 'CUB' | 'SLE' | 'BLZ' | 'NER' | 'LBR' | 'VIR' | 'PYF' | 'GUM' | 'MRT' | 'ABW' | 'SYC' | 'GUY' | 'LSO' | 'SWZ' | 'SSD' | 'LCA' | 'MAC' | 'SMR' | 'LAO' | 'BRN' | 'TCD' | 'BMU' | 'VGB' | 'PRK' | 'BTN' | 'BDI' | 'FRO' | 'TJK' | 'GMB' | 'STP' | 'ANT' | 'VCT' | 'DJI' | 'CPV' | 'TKM' | 'ATG' | 'TCA' | 'KNA' | 'GRD' | 'ASM' | 'VUT' | 'GNQ' | 'GRL' | 'SXM' | 'MNP' | 'COM' | 'TLS' | 'SJM' | 'CAF' | 'DMA' | 'MAF' | 'WSM' | 'BES' | 'MHL' | 'AIA' | 'TON' | 'COK' | 'SLB' | 'SPM' | 'GNB' | 'ATA' | 'TUV' | 'ALA' | 'IOT' | 'ERI' | 'PLW' | 'FSM' | 'NRU' | 'PCN' | 'FLK' | 'MSR' | 'VAT' | 'KIR' | 'SHN' | 'NIU' | 'WLF' | 'HMD' | 'CXR' | 'NFK' | 'ATF' | 'CCK' | 'SGS' | 'BVT' | 'UMI' | 'ESH' | 'TKL' | 'X-SOUTH_ASIA' | 'X-SOUTH_EAST_EUROPE' | 'X-NORTHERN_AFRICA' | 'X-PACIFIC' | 'X-SOUTH_WEST_EUROPE' | 'X-SOUTHERN_AFRICA' | 'X-WEST_INDIES' | 'X-SOUTH_AMERICA' | 'X-SOUTH_WEST_ASIA' | 'X-CENTRAL_EUROPE' | 'X-EASTERN_EUROPE' | 'X-WESTERN_EUROPE' | 'X-CENTRAL_AMERICA' | 'X-WESTERN_AFRICA' | 'X-SOUTH_ATLANTIC_OCEAN' | 'X-SOUTH_EAST_ASIA' | 'X-CENTRAL_AFRICA' | 'X-NORTH_AMERICA' | 'X-EAST_ASIA' | 'X-NORTHERN_EUROPE' | 'X-EASTERN_AFRICA' | 'X-SOUTHERN_INDIAN_OCEAN' | 'X-SOUTHERN_EUROPE' | 'X-CENTRAL_ASIA' | 'X-NORTHERN_ASIA' | 'X-ASIA' | 'X-EUROPE' | 'X-AFRICA' | 'X-OCEANIA' | 'X-AMERICAS' | 'X-ANTARCTICA' | 'X-ATLANTIC_OCEAN' | 'X-INDIAN_OCEAN' | 'X-MIDDLE_EAST' | 'X-MENA' | 'X-EMEA' | 'X-EUROPEAN_UNION' | 'X-EFTA' | 'X-APAC' | 'X-LATAM' | 'X-ANGLOSPHERE' | 'X-DACH' | 'X-NORDICS' | 'X-BENELUX' | 'X-GCC' | 'X-BRICS' | 'X-G20' | 'X-OECD' | 'X-SANCTIONED';
+                } | {
+                    type: 'geography';
+                    location: {
+                        strategy: 'radial-distance';
+                        center: {
+                            name?: string | null;
+                            address?: string | null;
+                            latitude: number;
+                            longitude: number;
+                        };
+                        radius: {
+                            unit: 'miles';
+                            quantity: number;
+                        } | {
+                            unit: 'kilometers';
+                            quantity: number;
+                        };
+                    } | {
+                        strategy: 'free-form-city';
+                        city: string;
+                        countryCode?: string | null;
+                        radius: {
+                            unit: 'miles';
+                            quantity: number;
+                        } | {
+                            unit: 'kilometers';
+                            quantity: number;
+                        };
+                    } | {
+                        strategy: 'polygon';
+                        vertices: Array<{
+                            latitude: number;
+                            longitude: number;
+                        }>;
+                    } | {
+                        strategy: 'preset-region';
+                        region: 'sf-bay-area' | 'sf-north-bay' | 'sf-east-bay' | 'sf-south-bay' | 'sf-peninsula' | 'greater-new-york' | 'chicagoland' | 'washington-dmv' | 'greater-los-angeles' | 'inland-empire' | 'greater-philadelphia' | 'boston-route-128' | 'greater-austin' | 'toronto-golden-horseshoe' | 'greater-london' | 'greater-tokyo' | 'research-triangle' | 'seattle-puget-sound' | 'dallas-fort-worth' | 'miami-south-florida' | 'slc-silicon-slopes' | 'denver-front-range';
+                    };
+                }> | null;
+                allOf?: Array<{
+                    type: 'worldwide';
+                    range: {
+                        lowerBound?: number | null;
+                        upperBound?: number | null;
+                    };
+                } | {
+                    type: 'country-or-region';
+                    range: {
+                        lowerBound?: number | null;
+                        upperBound?: number | null;
+                    };
+                    countryOrRegionCode: 'USA' | 'GBR' | 'FRA' | 'IND' | 'BRA' | 'DEU' | 'ESP' | 'CAN' | 'AUS' | 'NLD' | 'ITA' | 'ZAF' | 'BEL' | 'CHN' | 'TUR' | 'MEX' | 'CHE' | 'NOR' | 'ARE' | 'SWE' | 'POL' | 'IDN' | 'ARG' | 'PRT' | 'COL' | 'CHL' | 'PAK' | 'DNK' | 'JPN' | 'NGA' | 'SGP' | 'PER' | 'NZL' | 'AUT' | 'IRL' | 'MYS' | 'BGD' | 'EGY' | 'ISR' | 'SAU' | 'PHL' | 'FIN' | 'IRN' | 'ROU' | 'CZE' | 'GRC' | 'HKG' | 'HUN' | 'KEN' | 'MAR' | 'VNM' | 'RUS' | 'UKR' | 'ECU' | 'THA' | 'LKA' | 'KOR' | 'BGR' | 'GHA' | 'SRB' | 'TWN' | 'HRV' | 'LTU' | 'PRI' | 'SVK' | 'TUN' | 'EST' | 'VEN' | 'CRI' | 'PAN' | 'URY' | 'LBN' | 'LUX' | 'CYP' | 'NPL' | 'JOR' | 'SVN' | 'MTQ' | 'QAT' | 'GLP' | 'UGA' | 'DZA' | 'GTM' | 'CMR' | 'LVA' | 'DOM' | 'AZE' | 'GEO' | 'SEN' | 'TZA' | 'ZWE' | 'KWT' | 'MLT' | 'OMN' | 'BOL' | 'SLV' | 'ARM' | 'PRY' | 'IRQ' | 'KHM' | 'BIH' | 'AGO' | 'BHR' | 'ALB' | 'KAZ' | 'CIV' | 'ETH' | 'MUS' | 'ZMB' | 'MKD' | 'COD' | 'BLR' | 'MOZ' | 'REU' | 'TTO' | 'GUF' | 'ISL' | 'MMR' | 'HND' | 'RWA' | 'MDG' | 'BEN' | 'UZB' | 'NAM' | 'BWA' | 'MDA' | 'JEY' | 'NIC' | 'SDN' | 'JAM' | 'IMN' | 'BFA' | 'MNG' | 'MNE' | 'MCO' | 'TGO' | 'AFG' | 'LBY' | 'XKX' | 'CYM' | 'MWI' | 'SOM' | 'PNG' | 'MDV' | 'MLI' | 'GIN' | 'PSE' | 'GAB' | 'LIE' | 'HTI' | 'SYR' | 'BRB' | 'YEM' | 'GGY' | 'NCL' | 'AND' | 'SUR' | 'MYT' | 'KGZ' | 'BHS' | 'GIB' | 'COG' | 'FJI' | 'BLM' | 'CUW' | 'CUB' | 'SLE' | 'BLZ' | 'NER' | 'LBR' | 'VIR' | 'PYF' | 'GUM' | 'MRT' | 'ABW' | 'SYC' | 'GUY' | 'LSO' | 'SWZ' | 'SSD' | 'LCA' | 'MAC' | 'SMR' | 'LAO' | 'BRN' | 'TCD' | 'BMU' | 'VGB' | 'PRK' | 'BTN' | 'BDI' | 'FRO' | 'TJK' | 'GMB' | 'STP' | 'ANT' | 'VCT' | 'DJI' | 'CPV' | 'TKM' | 'ATG' | 'TCA' | 'KNA' | 'GRD' | 'ASM' | 'VUT' | 'GNQ' | 'GRL' | 'SXM' | 'MNP' | 'COM' | 'TLS' | 'SJM' | 'CAF' | 'DMA' | 'MAF' | 'WSM' | 'BES' | 'MHL' | 'AIA' | 'TON' | 'COK' | 'SLB' | 'SPM' | 'GNB' | 'ATA' | 'TUV' | 'ALA' | 'IOT' | 'ERI' | 'PLW' | 'FSM' | 'NRU' | 'PCN' | 'FLK' | 'MSR' | 'VAT' | 'KIR' | 'SHN' | 'NIU' | 'WLF' | 'HMD' | 'CXR' | 'NFK' | 'ATF' | 'CCK' | 'SGS' | 'BVT' | 'UMI' | 'ESH' | 'TKL' | 'X-SOUTH_ASIA' | 'X-SOUTH_EAST_EUROPE' | 'X-NORTHERN_AFRICA' | 'X-PACIFIC' | 'X-SOUTH_WEST_EUROPE' | 'X-SOUTHERN_AFRICA' | 'X-WEST_INDIES' | 'X-SOUTH_AMERICA' | 'X-SOUTH_WEST_ASIA' | 'X-CENTRAL_EUROPE' | 'X-EASTERN_EUROPE' | 'X-WESTERN_EUROPE' | 'X-CENTRAL_AMERICA' | 'X-WESTERN_AFRICA' | 'X-SOUTH_ATLANTIC_OCEAN' | 'X-SOUTH_EAST_ASIA' | 'X-CENTRAL_AFRICA' | 'X-NORTH_AMERICA' | 'X-EAST_ASIA' | 'X-NORTHERN_EUROPE' | 'X-EASTERN_AFRICA' | 'X-SOUTHERN_INDIAN_OCEAN' | 'X-SOUTHERN_EUROPE' | 'X-CENTRAL_ASIA' | 'X-NORTHERN_ASIA' | 'X-ASIA' | 'X-EUROPE' | 'X-AFRICA' | 'X-OCEANIA' | 'X-AMERICAS' | 'X-ANTARCTICA' | 'X-ATLANTIC_OCEAN' | 'X-INDIAN_OCEAN' | 'X-MIDDLE_EAST' | 'X-MENA' | 'X-EMEA' | 'X-EUROPEAN_UNION' | 'X-EFTA' | 'X-APAC' | 'X-LATAM' | 'X-ANGLOSPHERE' | 'X-DACH' | 'X-NORDICS' | 'X-BENELUX' | 'X-GCC' | 'X-BRICS' | 'X-G20' | 'X-OECD' | 'X-SANCTIONED';
+                } | {
+                    type: 'geography';
+                    location: {
+                        strategy: 'radial-distance';
+                        center: {
+                            name?: string | null;
+                            address?: string | null;
+                            latitude: number;
+                            longitude: number;
+                        };
+                        radius: {
+                            unit: 'miles';
+                            quantity: number;
+                        } | {
+                            unit: 'kilometers';
+                            quantity: number;
+                        };
+                    } | {
+                        strategy: 'free-form-city';
+                        city: string;
+                        countryCode?: string | null;
+                        radius: {
+                            unit: 'miles';
+                            quantity: number;
+                        } | {
+                            unit: 'kilometers';
+                            quantity: number;
+                        };
+                    } | {
+                        strategy: 'polygon';
+                        vertices: Array<{
+                            latitude: number;
+                            longitude: number;
+                        }>;
+                    } | {
+                        strategy: 'preset-region';
+                        region: 'sf-bay-area' | 'sf-north-bay' | 'sf-east-bay' | 'sf-south-bay' | 'sf-peninsula' | 'greater-new-york' | 'chicagoland' | 'washington-dmv' | 'greater-los-angeles' | 'inland-empire' | 'greater-philadelphia' | 'boston-route-128' | 'greater-austin' | 'toronto-golden-horseshoe' | 'greater-london' | 'greater-tokyo' | 'research-triangle' | 'seattle-puget-sound' | 'dallas-fort-worth' | 'miami-south-florida' | 'slc-silicon-slopes' | 'denver-front-range';
+                    };
+                }> | null;
+                noneOf?: Array<{
+                    type: 'worldwide';
+                    range: {
+                        lowerBound?: number | null;
+                        upperBound?: number | null;
+                    };
+                } | {
+                    type: 'country-or-region';
+                    range: {
+                        lowerBound?: number | null;
+                        upperBound?: number | null;
+                    };
+                    countryOrRegionCode: 'USA' | 'GBR' | 'FRA' | 'IND' | 'BRA' | 'DEU' | 'ESP' | 'CAN' | 'AUS' | 'NLD' | 'ITA' | 'ZAF' | 'BEL' | 'CHN' | 'TUR' | 'MEX' | 'CHE' | 'NOR' | 'ARE' | 'SWE' | 'POL' | 'IDN' | 'ARG' | 'PRT' | 'COL' | 'CHL' | 'PAK' | 'DNK' | 'JPN' | 'NGA' | 'SGP' | 'PER' | 'NZL' | 'AUT' | 'IRL' | 'MYS' | 'BGD' | 'EGY' | 'ISR' | 'SAU' | 'PHL' | 'FIN' | 'IRN' | 'ROU' | 'CZE' | 'GRC' | 'HKG' | 'HUN' | 'KEN' | 'MAR' | 'VNM' | 'RUS' | 'UKR' | 'ECU' | 'THA' | 'LKA' | 'KOR' | 'BGR' | 'GHA' | 'SRB' | 'TWN' | 'HRV' | 'LTU' | 'PRI' | 'SVK' | 'TUN' | 'EST' | 'VEN' | 'CRI' | 'PAN' | 'URY' | 'LBN' | 'LUX' | 'CYP' | 'NPL' | 'JOR' | 'SVN' | 'MTQ' | 'QAT' | 'GLP' | 'UGA' | 'DZA' | 'GTM' | 'CMR' | 'LVA' | 'DOM' | 'AZE' | 'GEO' | 'SEN' | 'TZA' | 'ZWE' | 'KWT' | 'MLT' | 'OMN' | 'BOL' | 'SLV' | 'ARM' | 'PRY' | 'IRQ' | 'KHM' | 'BIH' | 'AGO' | 'BHR' | 'ALB' | 'KAZ' | 'CIV' | 'ETH' | 'MUS' | 'ZMB' | 'MKD' | 'COD' | 'BLR' | 'MOZ' | 'REU' | 'TTO' | 'GUF' | 'ISL' | 'MMR' | 'HND' | 'RWA' | 'MDG' | 'BEN' | 'UZB' | 'NAM' | 'BWA' | 'MDA' | 'JEY' | 'NIC' | 'SDN' | 'JAM' | 'IMN' | 'BFA' | 'MNG' | 'MNE' | 'MCO' | 'TGO' | 'AFG' | 'LBY' | 'XKX' | 'CYM' | 'MWI' | 'SOM' | 'PNG' | 'MDV' | 'MLI' | 'GIN' | 'PSE' | 'GAB' | 'LIE' | 'HTI' | 'SYR' | 'BRB' | 'YEM' | 'GGY' | 'NCL' | 'AND' | 'SUR' | 'MYT' | 'KGZ' | 'BHS' | 'GIB' | 'COG' | 'FJI' | 'BLM' | 'CUW' | 'CUB' | 'SLE' | 'BLZ' | 'NER' | 'LBR' | 'VIR' | 'PYF' | 'GUM' | 'MRT' | 'ABW' | 'SYC' | 'GUY' | 'LSO' | 'SWZ' | 'SSD' | 'LCA' | 'MAC' | 'SMR' | 'LAO' | 'BRN' | 'TCD' | 'BMU' | 'VGB' | 'PRK' | 'BTN' | 'BDI' | 'FRO' | 'TJK' | 'GMB' | 'STP' | 'ANT' | 'VCT' | 'DJI' | 'CPV' | 'TKM' | 'ATG' | 'TCA' | 'KNA' | 'GRD' | 'ASM' | 'VUT' | 'GNQ' | 'GRL' | 'SXM' | 'MNP' | 'COM' | 'TLS' | 'SJM' | 'CAF' | 'DMA' | 'MAF' | 'WSM' | 'BES' | 'MHL' | 'AIA' | 'TON' | 'COK' | 'SLB' | 'SPM' | 'GNB' | 'ATA' | 'TUV' | 'ALA' | 'IOT' | 'ERI' | 'PLW' | 'FSM' | 'NRU' | 'PCN' | 'FLK' | 'MSR' | 'VAT' | 'KIR' | 'SHN' | 'NIU' | 'WLF' | 'HMD' | 'CXR' | 'NFK' | 'ATF' | 'CCK' | 'SGS' | 'BVT' | 'UMI' | 'ESH' | 'TKL' | 'X-SOUTH_ASIA' | 'X-SOUTH_EAST_EUROPE' | 'X-NORTHERN_AFRICA' | 'X-PACIFIC' | 'X-SOUTH_WEST_EUROPE' | 'X-SOUTHERN_AFRICA' | 'X-WEST_INDIES' | 'X-SOUTH_AMERICA' | 'X-SOUTH_WEST_ASIA' | 'X-CENTRAL_EUROPE' | 'X-EASTERN_EUROPE' | 'X-WESTERN_EUROPE' | 'X-CENTRAL_AMERICA' | 'X-WESTERN_AFRICA' | 'X-SOUTH_ATLANTIC_OCEAN' | 'X-SOUTH_EAST_ASIA' | 'X-CENTRAL_AFRICA' | 'X-NORTH_AMERICA' | 'X-EAST_ASIA' | 'X-NORTHERN_EUROPE' | 'X-EASTERN_AFRICA' | 'X-SOUTHERN_INDIAN_OCEAN' | 'X-SOUTHERN_EUROPE' | 'X-CENTRAL_ASIA' | 'X-NORTHERN_ASIA' | 'X-ASIA' | 'X-EUROPE' | 'X-AFRICA' | 'X-OCEANIA' | 'X-AMERICAS' | 'X-ANTARCTICA' | 'X-ATLANTIC_OCEAN' | 'X-INDIAN_OCEAN' | 'X-MIDDLE_EAST' | 'X-MENA' | 'X-EMEA' | 'X-EUROPEAN_UNION' | 'X-EFTA' | 'X-APAC' | 'X-LATAM' | 'X-ANGLOSPHERE' | 'X-DACH' | 'X-NORDICS' | 'X-BENELUX' | 'X-GCC' | 'X-BRICS' | 'X-G20' | 'X-OECD' | 'X-SANCTIONED';
+                } | {
+                    type: 'geography';
+                    location: {
+                        strategy: 'radial-distance';
+                        center: {
+                            name?: string | null;
+                            address?: string | null;
+                            latitude: number;
+                            longitude: number;
+                        };
+                        radius: {
+                            unit: 'miles';
+                            quantity: number;
+                        } | {
+                            unit: 'kilometers';
+                            quantity: number;
+                        };
+                    } | {
+                        strategy: 'free-form-city';
+                        city: string;
+                        countryCode?: string | null;
+                        radius: {
+                            unit: 'miles';
+                            quantity: number;
+                        } | {
+                            unit: 'kilometers';
+                            quantity: number;
+                        };
+                    } | {
+                        strategy: 'polygon';
+                        vertices: Array<{
+                            latitude: number;
+                            longitude: number;
+                        }>;
+                    } | {
+                        strategy: 'preset-region';
+                        region: 'sf-bay-area' | 'sf-north-bay' | 'sf-east-bay' | 'sf-south-bay' | 'sf-peninsula' | 'greater-new-york' | 'chicagoland' | 'washington-dmv' | 'greater-los-angeles' | 'inland-empire' | 'greater-philadelphia' | 'boston-route-128' | 'greater-austin' | 'toronto-golden-horseshoe' | 'greater-london' | 'greater-tokyo' | 'research-triangle' | 'seattle-puget-sound' | 'dallas-fort-worth' | 'miami-south-florida' | 'slc-silicon-slopes' | 'denver-front-range';
+                    };
+                }> | null;
+            } | null;
+            tlds?: {
+                anyOf?: Array<string> | null;
+                noneOf?: Array<string> | null;
+            } | null;
+            numWordsInName?: {
+                lowerBound?: number | null;
+                upperBound?: number | null;
+            } | null;
+            status?: {
+                anyOf?: Array<'active' | 'acquired' | 'closed'> | null;
+                noneOf?: Array<'active' | 'acquired' | 'closed'> | null;
+            } | null;
+            technologies?: {
+                anyOf?: Array<{
+                    type: 'predefined';
+                    technology: 'Python' | 'JavaScript' | 'Java' | 'C#' | 'C++' | 'Go' | 'Rust' | 'TypeScript' | 'PHP' | 'Ruby' | 'Kotlin' | 'Swift' | 'Scala' | 'SQL' | 'Node.js' | 'React' | 'Angular' | 'Vue.js' | 'Next.js' | 'Django' | 'Flask' | 'Spring Boot' | 'Express' | 'Laravel' | 'WordPress' | 'Shopify' | 'Magento' | 'Docker' | 'Kubernetes' | 'AWS' | 'Google Cloud' | 'Azure' | 'Cloudflare' | 'Nginx' | 'Apache' | 'Redis' | 'PostgreSQL' | 'MongoDB' | 'MySQL' | 'SQLite' | 'Elasticsearch' | 'RabbitMQ' | 'Kafka' | 'Terraform' | 'Ansible' | 'Prometheus' | 'Grafana' | 'Sentry' | 'PagerDuty' | 'New Relic' | 'Datadog' | 'Splunk' | 'GitHub' | 'GitLab' | 'Bitbucket' | 'Jenkins' | 'CircleCI' | 'Travis CI' | 'Azure DevOps' | 'Jira' | 'Confluence' | 'Slack' | 'Microsoft Teams' | 'Tableau' | 'Power BI' | 'Looker' | 'Mixpanel' | 'Amplitude' | 'Google Analytics' | 'Segment' | 'HubSpot' | 'Salesforce' | 'Stripe' | 'Intercom' | 'Zendesk' | 'Cursor' | 'Windsurf' | 'TensorFlow' | 'PyTorch' | 'Keras' | 'Scikit-learn' | 'OpenAI' | 'Anthropic' | 'GraphQL' | 'Tailwind CSS' | 'Bootstrap' | 'Cassandra' | 'DynamoDB' | 'BigQuery' | 'Redshift' | 'ClickHouse' | 'Neo4j' | 'InfluxDB' | 'TimescaleDB' | 'CockroachDB' | 'Supabase' | 'PlanetScale' | 'Prisma' | 'Hasura' | 'NestJS' | 'Fastify' | 'Railway' | 'Fly.io' | 'Render' | 'Firebase' | 'Playwright' | 'Cypress' | 'Selenium' | 'Puppeteer' | 'Helm' | 'ELK Stack' | 'dbt' | 'Airflow' | 'Apache Spark' | 'Hadoop' | 'NumPy' | 'Jupyter' | 'Elixir' | 'LangChain' | 'Kubeflow' | 'Weights & Biases' | 'CUDA' | 'Algolia' | 'OpenSearch' | 'Solr' | 'WooCommerce' | 'Contentful' | 'Netlify' | 'Vercel' | 'Databricks' | 'Snowflake' | 'Notion' | 'Twilio' | 'Klaviyo' | 'Webflow' | 'Rippling' | 'Gusto' | 'Zapier' | 'Marketo' | 'ServiceNow' | 'Cloudinary';
+                } | {
+                    type: 'custom';
+                    name: string;
+                }> | null;
+                allOf?: Array<{
+                    type: 'predefined';
+                    technology: 'Python' | 'JavaScript' | 'Java' | 'C#' | 'C++' | 'Go' | 'Rust' | 'TypeScript' | 'PHP' | 'Ruby' | 'Kotlin' | 'Swift' | 'Scala' | 'SQL' | 'Node.js' | 'React' | 'Angular' | 'Vue.js' | 'Next.js' | 'Django' | 'Flask' | 'Spring Boot' | 'Express' | 'Laravel' | 'WordPress' | 'Shopify' | 'Magento' | 'Docker' | 'Kubernetes' | 'AWS' | 'Google Cloud' | 'Azure' | 'Cloudflare' | 'Nginx' | 'Apache' | 'Redis' | 'PostgreSQL' | 'MongoDB' | 'MySQL' | 'SQLite' | 'Elasticsearch' | 'RabbitMQ' | 'Kafka' | 'Terraform' | 'Ansible' | 'Prometheus' | 'Grafana' | 'Sentry' | 'PagerDuty' | 'New Relic' | 'Datadog' | 'Splunk' | 'GitHub' | 'GitLab' | 'Bitbucket' | 'Jenkins' | 'CircleCI' | 'Travis CI' | 'Azure DevOps' | 'Jira' | 'Confluence' | 'Slack' | 'Microsoft Teams' | 'Tableau' | 'Power BI' | 'Looker' | 'Mixpanel' | 'Amplitude' | 'Google Analytics' | 'Segment' | 'HubSpot' | 'Salesforce' | 'Stripe' | 'Intercom' | 'Zendesk' | 'Cursor' | 'Windsurf' | 'TensorFlow' | 'PyTorch' | 'Keras' | 'Scikit-learn' | 'OpenAI' | 'Anthropic' | 'GraphQL' | 'Tailwind CSS' | 'Bootstrap' | 'Cassandra' | 'DynamoDB' | 'BigQuery' | 'Redshift' | 'ClickHouse' | 'Neo4j' | 'InfluxDB' | 'TimescaleDB' | 'CockroachDB' | 'Supabase' | 'PlanetScale' | 'Prisma' | 'Hasura' | 'NestJS' | 'Fastify' | 'Railway' | 'Fly.io' | 'Render' | 'Firebase' | 'Playwright' | 'Cypress' | 'Selenium' | 'Puppeteer' | 'Helm' | 'ELK Stack' | 'dbt' | 'Airflow' | 'Apache Spark' | 'Hadoop' | 'NumPy' | 'Jupyter' | 'Elixir' | 'LangChain' | 'Kubeflow' | 'Weights & Biases' | 'CUDA' | 'Algolia' | 'OpenSearch' | 'Solr' | 'WooCommerce' | 'Contentful' | 'Netlify' | 'Vercel' | 'Databricks' | 'Snowflake' | 'Notion' | 'Twilio' | 'Klaviyo' | 'Webflow' | 'Rippling' | 'Gusto' | 'Zapier' | 'Marketo' | 'ServiceNow' | 'Cloudinary';
+                } | {
+                    type: 'custom';
+                    name: string;
+                }> | null;
+                noneOf?: Array<{
+                    type: 'predefined';
+                    technology: 'Python' | 'JavaScript' | 'Java' | 'C#' | 'C++' | 'Go' | 'Rust' | 'TypeScript' | 'PHP' | 'Ruby' | 'Kotlin' | 'Swift' | 'Scala' | 'SQL' | 'Node.js' | 'React' | 'Angular' | 'Vue.js' | 'Next.js' | 'Django' | 'Flask' | 'Spring Boot' | 'Express' | 'Laravel' | 'WordPress' | 'Shopify' | 'Magento' | 'Docker' | 'Kubernetes' | 'AWS' | 'Google Cloud' | 'Azure' | 'Cloudflare' | 'Nginx' | 'Apache' | 'Redis' | 'PostgreSQL' | 'MongoDB' | 'MySQL' | 'SQLite' | 'Elasticsearch' | 'RabbitMQ' | 'Kafka' | 'Terraform' | 'Ansible' | 'Prometheus' | 'Grafana' | 'Sentry' | 'PagerDuty' | 'New Relic' | 'Datadog' | 'Splunk' | 'GitHub' | 'GitLab' | 'Bitbucket' | 'Jenkins' | 'CircleCI' | 'Travis CI' | 'Azure DevOps' | 'Jira' | 'Confluence' | 'Slack' | 'Microsoft Teams' | 'Tableau' | 'Power BI' | 'Looker' | 'Mixpanel' | 'Amplitude' | 'Google Analytics' | 'Segment' | 'HubSpot' | 'Salesforce' | 'Stripe' | 'Intercom' | 'Zendesk' | 'Cursor' | 'Windsurf' | 'TensorFlow' | 'PyTorch' | 'Keras' | 'Scikit-learn' | 'OpenAI' | 'Anthropic' | 'GraphQL' | 'Tailwind CSS' | 'Bootstrap' | 'Cassandra' | 'DynamoDB' | 'BigQuery' | 'Redshift' | 'ClickHouse' | 'Neo4j' | 'InfluxDB' | 'TimescaleDB' | 'CockroachDB' | 'Supabase' | 'PlanetScale' | 'Prisma' | 'Hasura' | 'NestJS' | 'Fastify' | 'Railway' | 'Fly.io' | 'Render' | 'Firebase' | 'Playwright' | 'Cypress' | 'Selenium' | 'Puppeteer' | 'Helm' | 'ELK Stack' | 'dbt' | 'Airflow' | 'Apache Spark' | 'Hadoop' | 'NumPy' | 'Jupyter' | 'Elixir' | 'LangChain' | 'Kubeflow' | 'Weights & Biases' | 'CUDA' | 'Algolia' | 'OpenSearch' | 'Solr' | 'WooCommerce' | 'Contentful' | 'Netlify' | 'Vercel' | 'Databricks' | 'Snowflake' | 'Notion' | 'Twilio' | 'Klaviyo' | 'Webflow' | 'Rippling' | 'Gusto' | 'Zapier' | 'Marketo' | 'ServiceNow' | 'Cloudinary';
+                } | {
+                    type: 'custom';
+                    name: string;
+                }> | null;
+            } | null;
+            crunchbaseCategories?: {
+                anyOf?: Array<{
+                    group?: string | null;
+                    category: string;
+                    type: 'category';
+                }> | null;
+                allOf?: Array<{
+                    group?: string | null;
+                    category: string;
+                    type: 'category';
+                }> | null;
+                noneOf?: Array<{
+                    group?: string | null;
+                    category: string;
+                    type: 'category';
+                }> | null;
+            } | null;
+            crunchbaseCategoryGroups?: {
+                anyOf?: Array<{
+                    group: string;
+                    type: 'group';
+                }> | null;
+                allOf?: Array<{
+                    group: string;
+                    type: 'group';
+                }> | null;
+                noneOf?: Array<{
+                    group: string;
+                    type: 'group';
+                }> | null;
+            } | null;
+            investorsV2?: {
+                anyOf?: Array<{
+                    investorIdentifier: {
+                        type: 'domain';
+                        domain: string;
+                    } | {
+                        type: 'linkedin-url';
+                        linkedin_url: string;
+                    } | {
+                        type: 'linkedin-slug';
+                        linkedin_slug: string;
+                    } | {
+                        type: 'linkedin-org-id';
+                        org_id: string;
+                    };
+                    investedAt?: {
+                        strategy: 'absolute';
+                        range?: {
+                            lowerBound?: string | null;
+                            upperBound?: string | null;
+                        } | null;
+                    } | {
+                        strategy: 'relative';
+                        window?: {
+                            method: 'lastN';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                            quantity: number;
+                        } | {
+                            method: 'within';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        } | {
+                            method: 'calendar';
+                            which: 'current' | 'previous';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                        } | null;
+                    } | null;
+                    investmentRounds?: {
+                        anyOf: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'>;
+                    } | null;
+                }> | null;
+                allOf?: Array<{
+                    investorIdentifier: {
+                        type: 'domain';
+                        domain: string;
+                    } | {
+                        type: 'linkedin-url';
+                        linkedin_url: string;
+                    } | {
+                        type: 'linkedin-slug';
+                        linkedin_slug: string;
+                    } | {
+                        type: 'linkedin-org-id';
+                        org_id: string;
+                    };
+                    investedAt?: {
+                        strategy: 'absolute';
+                        range?: {
+                            lowerBound?: string | null;
+                            upperBound?: string | null;
+                        } | null;
+                    } | {
+                        strategy: 'relative';
+                        window?: {
+                            method: 'lastN';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                            quantity: number;
+                        } | {
+                            method: 'within';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        } | {
+                            method: 'calendar';
+                            which: 'current' | 'previous';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                        } | null;
+                    } | null;
+                    investmentRounds?: {
+                        anyOf: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'>;
+                    } | null;
+                }> | null;
+                noneOf?: Array<{
+                    investorIdentifier: {
+                        type: 'domain';
+                        domain: string;
+                    } | {
+                        type: 'linkedin-url';
+                        linkedin_url: string;
+                    } | {
+                        type: 'linkedin-slug';
+                        linkedin_slug: string;
+                    } | {
+                        type: 'linkedin-org-id';
+                        org_id: string;
+                    };
+                    investedAt?: {
+                        strategy: 'absolute';
+                        range?: {
+                            lowerBound?: string | null;
+                            upperBound?: string | null;
+                        } | null;
+                    } | {
+                        strategy: 'relative';
+                        window?: {
+                            method: 'lastN';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                            quantity: number;
+                        } | {
+                            method: 'within';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        } | {
+                            method: 'calendar';
+                            which: 'current' | 'previous';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                        } | null;
+                    } | null;
+                    investmentRounds?: {
+                        anyOf: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'>;
+                    } | null;
+                }> | null;
+            } | null;
+            technologiesV2?: {
+                anyOf?: Array<string> | null;
+                allOf?: Array<string> | null;
+                noneOf?: Array<string> | null;
+            } | null;
+            fundingRoundsV2?: {
+                anyOf?: Array<{
+                    roundTypes?: {
+                        anyOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                        noneOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                    } | null;
+                    roundDate?: {
+                        strategy: 'absolute';
+                        range?: {
+                            lowerBound?: string | null;
+                            upperBound?: string | null;
+                        } | null;
+                    } | {
+                        strategy: 'relative';
+                        window?: {
+                            method: 'within';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        } | {
+                            method: 'calendar';
+                            which: 'current' | 'previous';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                        } | null;
+                    } | null;
+                    investors?: {
+                        anyOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                        allOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                        noneOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                    } | null;
+                }> | null;
+                allOf?: Array<{
+                    roundTypes?: {
+                        anyOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                        noneOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                    } | null;
+                    roundDate?: {
+                        strategy: 'absolute';
+                        range?: {
+                            lowerBound?: string | null;
+                            upperBound?: string | null;
+                        } | null;
+                    } | {
+                        strategy: 'relative';
+                        window?: {
+                            method: 'within';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        } | {
+                            method: 'calendar';
+                            which: 'current' | 'previous';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                        } | null;
+                    } | null;
+                    investors?: {
+                        anyOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                        allOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                        noneOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                    } | null;
+                }> | null;
+                noneOf?: Array<{
+                    roundTypes?: {
+                        anyOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                        noneOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                    } | null;
+                    roundDate?: {
+                        strategy: 'absolute';
+                        range?: {
+                            lowerBound?: string | null;
+                            upperBound?: string | null;
+                        } | null;
+                    } | {
+                        strategy: 'relative';
+                        window?: {
+                            method: 'within';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        } | {
+                            method: 'calendar';
+                            which: 'current' | 'previous';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                        } | null;
+                    } | null;
+                    investors?: {
+                        anyOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                        allOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                        noneOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                    } | null;
+                }> | null;
+            } | null;
+            revenueRangeUSD?: {
+                lowerBound?: number | null;
+                upperBound?: number | null;
+            } | null;
+            revenueRangesUSD?: {
+                anyOf?: Array<{
+                    lowerBound?: number | null;
+                    upperBound?: number | null;
+                }> | null;
+                noneOf?: Array<{
+                    lowerBound?: number | null;
+                    upperBound?: number | null;
+                }> | null;
+            } | null;
+            employeeTrendsV2?: {
+                obeysAll?: Array<{
+                    type: 'percent_change';
+                    windowMonths: 1 | 2 | 3 | 6 | 12 | 18 | 24 | 36;
+                    change: {
+                        lowerBound?: number | null;
+                        upperBound?: number | null;
+                    };
+                } | {
+                    type: 'numeric_change';
+                    windowMonths: 1 | 2 | 3 | 6 | 12 | 18 | 24 | 36;
+                    change: {
+                        lowerBound?: number | null;
+                        upperBound?: number | null;
+                    };
+                }> | null;
+                obeysAny?: Array<{
+                    type: 'percent_change';
+                    windowMonths: 1 | 2 | 3 | 6 | 12 | 18 | 24 | 36;
+                    change: {
+                        lowerBound?: number | null;
+                        upperBound?: number | null;
+                    };
+                } | {
+                    type: 'numeric_change';
+                    windowMonths: 1 | 2 | 3 | 6 | 12 | 18 | 24 | 36;
+                    change: {
+                        lowerBound?: number | null;
+                        upperBound?: number | null;
+                    };
+                }> | null;
+                obeysNone?: Array<{
+                    type: 'percent_change';
+                    windowMonths: 1 | 2 | 3 | 6 | 12 | 18 | 24 | 36;
+                    change: {
+                        lowerBound?: number | null;
+                        upperBound?: number | null;
+                    };
+                } | {
+                    type: 'numeric_change';
+                    windowMonths: 1 | 2 | 3 | 6 | 12 | 18 | 24 | 36;
+                    change: {
+                        lowerBound?: number | null;
+                        upperBound?: number | null;
+                    };
+                }> | null;
+            } | null;
+            tags?: {
+                anyOf?: Array<'raised-from-top-vc' | 'is-government' | 'is-school' | 'venture-backed-startup'> | null;
+                allOf?: Array<'raised-from-top-vc' | 'is-government' | 'is-school' | 'venture-backed-startup'> | null;
+                noneOf?: Array<'raised-from-top-vc' | 'is-government' | 'is-school' | 'venture-backed-startup'> | null;
+            } | null;
+            /**
+             * Filter companies by the industries they are tagged with on LinkedIn. To get the list of valid values, each with its company count, use the `getIndustries` endpoint (`GET /v1/enums/industries`), and hide values with very small counts from your filter UI, since a value with only a handful of companies behind it is a no-op filter. This filter matches LinkedIn's own industry tags, which are narrow and granular. For broader matching use `industriesV2` (Fiber's standardized categories, listed as `fiberIndustries` in the same response) or `crunchbaseCategories` / `crunchbaseCategoryGroups` for Crunchbase's taxonomy — the three are separate classifications and are not interchangeable.
+             */
+            linkedinIndustries?: {
+                anyOf?: Array<string> | null;
+                noneOf?: Array<string> | null;
+            } | null;
+        } | null;
+        /**
+         * IDs of your company exclusion lists, up to 20. Companies in these lists, and in your organization-wide exclusion lists, are never returned — for example your existing customers. Create and fill lists with the company exclusion list endpoints.
+         */
+        companyExclusionListIDs?: Array<string> | null;
+    };
+    path?: never;
+    query?: never;
+    url: '/v1/lookalikes/single';
+};
+
+export type LookalikesSingleErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        /**
+         * The error message.
+         */
+        message: string;
+        /**
+         * Present on 402 responses. Contains a link to get more credits.
+         */
+        outOfCreditsAlert?: {
+            /**
+             * URL to top up credits or restart billing cycle to get fresh credits.
+             */
+            getMoreCreditsUrl: string;
+            /**
+             * Human-readable credits warning.
+             */
+            message: string;
+            /**
+             * Number of credits remaining in the current billing period.
+             */
+            availableCredits: number;
+        } | null;
+        [key: string]: unknown | string | {
+            /**
+             * URL to top up credits or restart billing cycle to get fresh credits.
+             */
+            getMoreCreditsUrl: string;
+            /**
+             * Human-readable credits warning.
+             */
+            message: string;
+            /**
+             * Number of credits remaining in the current billing period.
+             */
+            availableCredits: number;
+        } | null | undefined;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    422: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    429: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    500: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    503: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+};
+
+export type LookalikesSingleError = LookalikesSingleErrors[keyof LookalikesSingleErrors];
+
+export type LookalikesSingleResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        output: {
+            /**
+             * The company you asked about, as we identified it.
+             */
+            company: {
+                /**
+                 * Company name.
+                 */
+                name: string;
+                /**
+                 * The company's primary domain.
+                 */
+                domain?: string | null;
+            };
+            /**
+             * Similar companies, best first.
+             */
+            results: Array<{
+                /**
+                 * Company name.
+                 */
+                name: string;
+                /**
+                 * The company's primary domain.
+                 */
+                domain?: string | null;
+                /**
+                 * How closely this company resembles the companies you asked about (1-10; higher is more similar).
+                 */
+                similarityScore?: number;
+                /**
+                 * How attractive this company is as a new target for your list (1-10; higher is better).
+                 */
+                opportunityScore?: number;
+                /**
+                 * How strong a match this company is. 'definite' results are the strongest matches; 'stretch' results are worth a human look.
+                 */
+                matchConfidence?: 'stretch' | 'likely' | 'definite';
+                /**
+                 * Why this company is a match for the companies you asked about.
+                 */
+                rationale?: string;
+            }>;
+            /**
+             * Present when results could not be produced right now; retrying shortly usually works. You are not charged for such a response.
+             */
+            notice?: string | null;
+        };
+        chargeInfo: {
+            method: 'charged-now';
+            creditsCharged: number;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'charging-later';
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'charged-for-async-process';
+            creditsCharged: number;
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'free';
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'credits-refunded';
+            creditsRefunded: number;
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        };
+        /**
+         * Warnings about extraneous fields in request
+         */
+        warnings?: Array<{
+            /**
+             * Full path to extraneous field (e.g., 'searchParams.ExtraField')
+             */
+            field: string;
+            /**
+             * Warning message
+             */
+            message: string;
+        }> | null;
+        /**
+         * Tips, recommendations, and suggestions for using this API effectively.
+         */
+        advice?: Array<string> | null;
+    };
+};
+
+export type LookalikesSingleResponse = LookalikesSingleResponses[keyof LookalikesSingleResponses];
 
 export type GithubToLinkedInTriggerData = {
     body: {
@@ -122023,6 +129195,312 @@ export type GithubRepoContributorsResponses = {
 
 export type GithubRepoContributorsResponse = GithubRepoContributorsResponses[keyof GithubRepoContributorsResponses];
 
+export type GithubRepoForkersData = {
+    body: {
+        /**
+         * Your Fiber API key
+         */
+        apiKey: string;
+        /**
+         * Repository to list forks of. Accepts a URL (for example 'https://github.com/tenstorrent/tt-metal') or 'owner/repo'.
+         */
+        repoUrl: string;
+        /**
+         * Pagination token from a prior response's `nextPageToken`. Omit (or pass null) to fetch the first page.
+         */
+        nextPageToken?: string | null;
+    };
+    path?: never;
+    query?: never;
+    url: '/v1/github/repo-forkers';
+};
+
+export type GithubRepoForkersErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        /**
+         * The error message.
+         */
+        message: string;
+        /**
+         * Present on 402 responses. Contains a link to get more credits.
+         */
+        outOfCreditsAlert?: {
+            /**
+             * URL to top up credits or restart billing cycle to get fresh credits.
+             */
+            getMoreCreditsUrl: string;
+            /**
+             * Human-readable credits warning.
+             */
+            message: string;
+            /**
+             * Number of credits remaining in the current billing period.
+             */
+            availableCredits: number;
+        } | null;
+        [key: string]: unknown | string | {
+            /**
+             * URL to top up credits or restart billing cycle to get fresh credits.
+             */
+            getMoreCreditsUrl: string;
+            /**
+             * Human-readable credits warning.
+             */
+            message: string;
+            /**
+             * Number of credits remaining in the current billing period.
+             */
+            availableCredits: number;
+        } | null | undefined;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    422: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    429: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    500: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    503: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+};
+
+export type GithubRepoForkersError = GithubRepoForkersErrors[keyof GithubRepoForkersErrors];
+
+export type GithubRepoForkersResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        output: {
+            /**
+             * People who forked this repository, newest first, up to 100 per page. Organization and bot accounts are omitted, so a page can be empty while `nextPageToken` is still set. Keep paging until it is null.
+             */
+            forkers: Array<{
+                /**
+                 * GitHub username.
+                 */
+                username: string;
+                /**
+                 * Profile URL, for example 'https://github.com/torvalds'.
+                 */
+                profileUrl: string;
+                /**
+                 * URL of the fork.
+                 */
+                repoUrl: string;
+                /**
+                 * When this person forked the repository, as an ISO-8601 timestamp.
+                 */
+                forkedAt: string;
+            }>;
+            /**
+             * Total forks of this repository, including forks owned by organizations and bots, which are not listed in `forkers`.
+             */
+            forkCount: number;
+            /**
+             * Token to retrieve the next page. Pass as `nextPageToken` in the next request. Null if no more pages.
+             */
+            nextPageToken?: string | null;
+        };
+        chargeInfo: {
+            method: 'charged-now';
+            creditsCharged: number;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'charging-later';
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'charged-for-async-process';
+            creditsCharged: number;
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'free';
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'credits-refunded';
+            creditsRefunded: number;
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        };
+        /**
+         * Warnings about extraneous fields in request
+         */
+        warnings?: Array<{
+            /**
+             * Full path to extraneous field (e.g., 'searchParams.ExtraField')
+             */
+            field: string;
+            /**
+             * Warning message
+             */
+            message: string;
+        }> | null;
+        /**
+         * Tips, recommendations, and suggestions for using this API effectively.
+         */
+        advice?: Array<string> | null;
+    };
+};
+
+export type GithubRepoForkersResponse = GithubRepoForkersResponses[keyof GithubRepoForkersResponses];
+
 export type GithubUserProfileData = {
     body: {
         /**
@@ -122175,7 +129653,7 @@ export type GithubUserProfileResponses = {
              */
             username: string;
             /**
-             * Profile URL.
+             * Profile URL, for example 'https://github.com/torvalds'.
              */
             profileUrl: string;
             /**
@@ -134396,7 +141874,14 @@ export type GetScoutingReportResponses = {
                 milestones: Array<{
                     type: string;
                     description: string;
+                    /**
+                     * Milestone date in ISO format, or null when the exact date is unknown.
+                     */
                     date?: string | null;
+                    /**
+                     * Calendar year of the milestone. Present even when the exact date is unknown.
+                     */
+                    year?: number | null;
                 }>;
                 fundingInfo?: {
                     stage?: string | null;
@@ -134507,6 +141992,31 @@ export type GetScoutingReportResponses = {
                         formatted_address?: string | null;
                     } | null;
                 }>;
+                /**
+                 * The company's headquarters: the geocoded, primary-marked office location. Null when no primary location is known.
+                 */
+                headquartersLocation: {
+                    address?: string | null;
+                    is_primary?: boolean | null;
+                    location?: {
+                        street_address?: string | null;
+                        neighborhood?: string | null;
+                        city?: string | null;
+                        state_name?: string | null;
+                        state_code?: string | null;
+                        county?: string | null;
+                        postal_code?: string | null;
+                        country_code?: string | null;
+                        country_name?: string | null;
+                        coordinates?: {
+                            lat: number;
+                            lon: number;
+                        } | null;
+                        timezone?: string | null;
+                        full_address?: string | null;
+                        formatted_address?: string | null;
+                    } | null;
+                } | null;
             };
         };
         chargeInfo: {
@@ -137156,6 +144666,8 @@ export type ListTrackerCompanyListsResponses = {
                 } & JobPostingWithKeywordResponse) | ({
                     type: 'job_posting_in_function';
                 } & JobPostingInFunctionResponse) | ({
+                    type: 'job_posting_closed';
+                } & JobPostingClosedResponse) | ({
                     type: 'news_with_keyword';
                 } & NewsWithKeywordResponse) | ({
                     type: 'company_news';
@@ -137377,6 +144889,8 @@ export type CreateTrackerCompanyListData = {
         } & JobPostingWithKeyword) | ({
             type: 'job_posting_in_function';
         } & JobPostingInFunction) | ({
+            type: 'job_posting_closed';
+        } & JobPostingClosed) | ({
             type: 'news_with_keyword';
         } & NewsWithKeyword) | ({
             type: 'company_news';
@@ -137791,6 +145305,31 @@ export type CreateTrackerCompanyListData = {
                     };
                     year: number;
                 }> | null;
+            } | null;
+            vestingSchedule?: {
+                scope?: 'main' | 'any' | null;
+                shapes?: Array<'frontloaded' | 'backloaded' | 'even' | 'erratic'> | null;
+                totalYears?: {
+                    lowerBound?: number | null;
+                    upperBound?: number | null;
+                } | null;
+                cadences?: Array<'annually' | 'semi-annually' | 'quarterly' | 'monthly' | 'other' | 'mixed'> | null;
+                hasOneYearCliff?: boolean | null;
+            } | null;
+            salaries?: {
+                jobFamilySlugs?: Array<string> | null;
+                medianTotalCompensationUsd?: {
+                    lowerBound?: number | null;
+                    upperBound?: number | null;
+                } | null;
+                maxLevelTotalCompensationUsd?: {
+                    lowerBound?: number | null;
+                    upperBound?: number | null;
+                } | null;
+                minLevelTotalCompensationUsd?: {
+                    lowerBound?: number | null;
+                    upperBound?: number | null;
+                } | null;
             } | null;
             jobPostingsV2?: {
                 anyOf?: Array<{
@@ -138757,6 +146296,206 @@ export type CreateTrackerCompanyListData = {
                 allOf?: Array<string> | null;
                 noneOf?: Array<string> | null;
             } | null;
+            fundingRoundsV2?: {
+                anyOf?: Array<{
+                    roundTypes?: {
+                        anyOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                        noneOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                    } | null;
+                    roundDate?: {
+                        strategy: 'absolute';
+                        range?: {
+                            lowerBound?: string | null;
+                            upperBound?: string | null;
+                        } | null;
+                    } | {
+                        strategy: 'relative';
+                        window?: {
+                            method: 'within';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        } | {
+                            method: 'calendar';
+                            which: 'current' | 'previous';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                        } | null;
+                    } | null;
+                    investors?: {
+                        anyOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                        allOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                        noneOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                    } | null;
+                }> | null;
+                allOf?: Array<{
+                    roundTypes?: {
+                        anyOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                        noneOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                    } | null;
+                    roundDate?: {
+                        strategy: 'absolute';
+                        range?: {
+                            lowerBound?: string | null;
+                            upperBound?: string | null;
+                        } | null;
+                    } | {
+                        strategy: 'relative';
+                        window?: {
+                            method: 'within';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        } | {
+                            method: 'calendar';
+                            which: 'current' | 'previous';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                        } | null;
+                    } | null;
+                    investors?: {
+                        anyOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                        allOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                        noneOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                    } | null;
+                }> | null;
+                noneOf?: Array<{
+                    roundTypes?: {
+                        anyOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                        noneOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                    } | null;
+                    roundDate?: {
+                        strategy: 'absolute';
+                        range?: {
+                            lowerBound?: string | null;
+                            upperBound?: string | null;
+                        } | null;
+                    } | {
+                        strategy: 'relative';
+                        window?: {
+                            method: 'within';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        } | {
+                            method: 'calendar';
+                            which: 'current' | 'previous';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                        } | null;
+                    } | null;
+                    investors?: {
+                        anyOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                        allOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                        noneOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                    } | null;
+                }> | null;
+            } | null;
             revenueRangeUSD?: {
                 lowerBound?: number | null;
                 upperBound?: number | null;
@@ -138824,7 +146563,7 @@ export type CreateTrackerCompanyListData = {
                 noneOf?: Array<'raised-from-top-vc' | 'is-government' | 'is-school' | 'venture-backed-startup'> | null;
             } | null;
             /**
-             * Filter companies by the industries they are tagged with on LinkedIn. To get the list of valid values, each with its company count, use the `getIndustries` endpoint (`GET /v1/enums/industries`), and hide values with very small counts from your filter UI, since a value with only a handful of companies behind it is a no-op filter. Values must match the enum exactly — a misspelled or retired value returns zero results with no error or warning. This filter matches LinkedIn's own industry tags, which are narrow and granular. For broader matching use `industriesV2` (Fiber's standardized categories, listed as `fiberIndustries` in the same response) or `crunchbaseCategories` / `crunchbaseCategoryGroups` for Crunchbase's taxonomy — the three are separate classifications and are not interchangeable.
+             * Filter companies by the industries they are tagged with on LinkedIn. To get the list of valid values, each with its company count, use the `getIndustries` endpoint (`GET /v1/enums/industries`), and hide values with very small counts from your filter UI, since a value with only a handful of companies behind it is a no-op filter. This filter matches LinkedIn's own industry tags, which are narrow and granular. For broader matching use `industriesV2` (Fiber's standardized categories, listed as `fiberIndustries` in the same response) or `crunchbaseCategories` / `crunchbaseCategoryGroups` for Crunchbase's taxonomy — the three are separate classifications and are not interchangeable.
              */
             linkedinIndustries?: {
                 anyOf?: Array<string> | null;
@@ -139007,6 +146746,8 @@ export type CreateTrackerCompanyListResponses = {
             } & JobPostingWithKeywordResponse) | ({
                 type: 'job_posting_in_function';
             } & JobPostingInFunctionResponse) | ({
+                type: 'job_posting_closed';
+            } & JobPostingClosedResponse) | ({
                 type: 'news_with_keyword';
             } & NewsWithKeywordResponse) | ({
                 type: 'company_news';
@@ -139663,6 +147404,8 @@ export type GetTrackerCompanyListResponses = {
             } & JobPostingWithKeywordResponse) | ({
                 type: 'job_posting_in_function';
             } & JobPostingInFunctionResponse) | ({
+                type: 'job_posting_closed';
+            } & JobPostingClosedResponse) | ({
                 type: 'news_with_keyword';
             } & NewsWithKeywordResponse) | ({
                 type: 'company_news';
@@ -139891,6 +147634,8 @@ export type UpdateTrackerCompanyListData = {
         } & JobPostingWithKeyword) | ({
             type: 'job_posting_in_function';
         } & JobPostingInFunction) | ({
+            type: 'job_posting_closed';
+        } & JobPostingClosed) | ({
             type: 'news_with_keyword';
         } & NewsWithKeyword) | ({
             type: 'company_news';
@@ -139947,6 +147692,8 @@ export type UpdateTrackerCompanyListData = {
         } & JobPostingWithKeyword) | ({
             type: 'job_posting_in_function';
         } & JobPostingInFunction) | ({
+            type: 'job_posting_closed';
+        } & JobPostingClosed) | ({
             type: 'news_with_keyword';
         } & NewsWithKeyword) | ({
             type: 'company_news';
@@ -140183,6 +147930,8 @@ export type UpdateTrackerCompanyListResponses = {
             } & JobPostingWithKeywordResponse) | ({
                 type: 'job_posting_in_function';
             } & JobPostingInFunctionResponse) | ({
+                type: 'job_posting_closed';
+            } & JobPostingClosedResponse) | ({
                 type: 'news_with_keyword';
             } & NewsWithKeywordResponse) | ({
                 type: 'company_news';
@@ -140376,7 +148125,7 @@ export type UpdateTrackerCompanyListResponse = UpdateTrackerCompanyListResponses
 export type RemoveTrackerCompaniesData = {
     body: {
         /**
-         * Companies to remove. Uses the same identifier format as add-companies.
+         * Companies to remove. Uses the same identifier format as add-companies. Up to 10,000 per call.
          */
         companies: Array<{
             /**
@@ -140697,7 +148446,7 @@ export type AddTrackerCompaniesData = {
          */
         apiKey: string;
         /**
-         * Companies to add. At least one identifier required per company.
+         * Companies to add. At least one identifier required per company. Up to 10,000 per call.
          */
         companies: Array<{
             /**
@@ -141913,6 +149662,9 @@ export type CreateTrackerPersonListData = {
                 } | {
                     identifier: 'linkedin-user-id';
                     user_id: string;
+                } | {
+                    identifier: 'crunchbase-slug';
+                    crunchbase_slug: string;
                 }> | null;
                 noneOf?: Array<{
                     identifier: 'linkedin-slug';
@@ -141923,6 +149675,9 @@ export type CreateTrackerPersonListData = {
                 } | {
                     identifier: 'linkedin-user-id';
                     user_id: string;
+                } | {
+                    identifier: 'crunchbase-slug';
+                    crunchbase_slug: string;
                 }> | null;
             } | null;
             startedInRole?: {
@@ -142170,8 +149925,8 @@ export type CreateTrackerPersonListData = {
                     } | {
                         method: 'level';
                         criteria: {
-                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                         };
                     } | null;
                     fieldOfStudy?: {
@@ -142296,8 +150051,8 @@ export type CreateTrackerPersonListData = {
                     } | {
                         method: 'level';
                         criteria: {
-                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                         };
                     } | null;
                     fieldOfStudy?: {
@@ -142739,8 +150494,8 @@ export type CreateTrackerPersonListData = {
                     } | {
                         method: 'level';
                         criteria: {
-                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                         };
                     } | null;
                     schoolNameKeywords?: {
@@ -142873,8 +150628,8 @@ export type CreateTrackerPersonListData = {
                     } | {
                         method: 'level';
                         criteria: {
-                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
-                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture'> | null;
+                            anyOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
+                            noneOf?: Array<'High School' | 'Associate' | 'Bachelor' | 'Master' | 'Doctorate' | 'Business' | 'Law' | 'Medicine' | 'Dentistry' | 'Nursing' | 'Pharmacy' | 'Public Health' | 'Public Policy' | 'Education' | 'Social Work' | 'Divinity' | 'Architecture' | 'Certificate'> | null;
                         };
                     } | null;
                     schoolNameKeywords?: {
@@ -143622,6 +151377,31 @@ export type CreateTrackerPersonListData = {
                     };
                     year: number;
                 }> | null;
+            } | null;
+            vestingSchedule?: {
+                scope?: 'main' | 'any' | null;
+                shapes?: Array<'frontloaded' | 'backloaded' | 'even' | 'erratic'> | null;
+                totalYears?: {
+                    lowerBound?: number | null;
+                    upperBound?: number | null;
+                } | null;
+                cadences?: Array<'annually' | 'semi-annually' | 'quarterly' | 'monthly' | 'other' | 'mixed'> | null;
+                hasOneYearCliff?: boolean | null;
+            } | null;
+            salaries?: {
+                jobFamilySlugs?: Array<string> | null;
+                medianTotalCompensationUsd?: {
+                    lowerBound?: number | null;
+                    upperBound?: number | null;
+                } | null;
+                maxLevelTotalCompensationUsd?: {
+                    lowerBound?: number | null;
+                    upperBound?: number | null;
+                } | null;
+                minLevelTotalCompensationUsd?: {
+                    lowerBound?: number | null;
+                    upperBound?: number | null;
+                } | null;
             } | null;
             jobPostingsV2?: {
                 anyOf?: Array<{
@@ -144588,6 +152368,206 @@ export type CreateTrackerPersonListData = {
                 allOf?: Array<string> | null;
                 noneOf?: Array<string> | null;
             } | null;
+            fundingRoundsV2?: {
+                anyOf?: Array<{
+                    roundTypes?: {
+                        anyOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                        noneOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                    } | null;
+                    roundDate?: {
+                        strategy: 'absolute';
+                        range?: {
+                            lowerBound?: string | null;
+                            upperBound?: string | null;
+                        } | null;
+                    } | {
+                        strategy: 'relative';
+                        window?: {
+                            method: 'within';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        } | {
+                            method: 'calendar';
+                            which: 'current' | 'previous';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                        } | null;
+                    } | null;
+                    investors?: {
+                        anyOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                        allOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                        noneOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                    } | null;
+                }> | null;
+                allOf?: Array<{
+                    roundTypes?: {
+                        anyOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                        noneOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                    } | null;
+                    roundDate?: {
+                        strategy: 'absolute';
+                        range?: {
+                            lowerBound?: string | null;
+                            upperBound?: string | null;
+                        } | null;
+                    } | {
+                        strategy: 'relative';
+                        window?: {
+                            method: 'within';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        } | {
+                            method: 'calendar';
+                            which: 'current' | 'previous';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                        } | null;
+                    } | null;
+                    investors?: {
+                        anyOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                        allOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                        noneOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                    } | null;
+                }> | null;
+                noneOf?: Array<{
+                    roundTypes?: {
+                        anyOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                        noneOf?: Array<'pre_seed' | 'venture_other' | 'private_equity' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j'> | null;
+                    } | null;
+                    roundDate?: {
+                        strategy: 'absolute';
+                        range?: {
+                            lowerBound?: string | null;
+                            upperBound?: string | null;
+                        } | null;
+                    } | {
+                        strategy: 'relative';
+                        window?: {
+                            method: 'within';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                            lowerBound?: number | null;
+                            upperBound?: number | null;
+                        } | {
+                            method: 'calendar';
+                            which: 'current' | 'previous';
+                            period: 'day' | 'week' | 'month' | 'quarter' | 'year';
+                        } | null;
+                    } | null;
+                    investors?: {
+                        anyOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                        allOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                        noneOf?: Array<{
+                            type: 'domain';
+                            domain: string;
+                        } | {
+                            type: 'linkedin-url';
+                            linkedin_url: string;
+                        } | {
+                            type: 'linkedin-slug';
+                            linkedin_slug: string;
+                        } | {
+                            type: 'linkedin-org-id';
+                            org_id: string;
+                        }> | null;
+                    } | null;
+                }> | null;
+            } | null;
             revenueRangeUSD?: {
                 lowerBound?: number | null;
                 upperBound?: number | null;
@@ -144655,7 +152635,7 @@ export type CreateTrackerPersonListData = {
                 noneOf?: Array<'raised-from-top-vc' | 'is-government' | 'is-school' | 'venture-backed-startup'> | null;
             } | null;
             /**
-             * Filter companies by the industries they are tagged with on LinkedIn. To get the list of valid values, each with its company count, use the `getIndustries` endpoint (`GET /v1/enums/industries`), and hide values with very small counts from your filter UI, since a value with only a handful of companies behind it is a no-op filter. Values must match the enum exactly — a misspelled or retired value returns zero results with no error or warning. This filter matches LinkedIn's own industry tags, which are narrow and granular. For broader matching use `industriesV2` (Fiber's standardized categories, listed as `fiberIndustries` in the same response) or `crunchbaseCategories` / `crunchbaseCategoryGroups` for Crunchbase's taxonomy — the three are separate classifications and are not interchangeable.
+             * Filter companies by the industries they are tagged with on LinkedIn. To get the list of valid values, each with its company count, use the `getIndustries` endpoint (`GET /v1/enums/industries`), and hide values with very small counts from your filter UI, since a value with only a handful of companies behind it is a no-op filter. This filter matches LinkedIn's own industry tags, which are narrow and granular. For broader matching use `industriesV2` (Fiber's standardized categories, listed as `fiberIndustries` in the same response) or `crunchbaseCategories` / `crunchbaseCategoryGroups` for Crunchbase's taxonomy — the three are separate classifications and are not interchangeable.
              */
             linkedinIndustries?: {
                 anyOf?: Array<string> | null;
@@ -146237,7 +154217,7 @@ export type UpdateTrackerPersonListResponse = UpdateTrackerPersonListResponses[k
 export type RemoveTrackerPeopleData = {
     body: {
         /**
-         * People to remove. Uses the same identifier format as add-people.
+         * People to remove. Uses the same identifier format as add-people. Up to 10,000 per call.
          */
         people: Array<{
             /**
@@ -146252,6 +154232,10 @@ export type RemoveTrackerPeopleData = {
              * The handle in a profile URL — e.g. `williamhgates` in https://www.linkedin.com/in/williamhgates/.
              */
             linkedinSlug?: string | null;
+            /**
+             * The person's unique identifier from their Crunchbase URL — e.g. `bill-gates` in https://www.crunchbase.com/person/bill-gates. The full URL is accepted too. When a LinkedIn identifier is also given, the LinkedIn identifier decides who is tracked.
+             */
+            crunchbaseSlug?: string | null;
         }>;
     };
     path: {
@@ -146405,7 +154389,7 @@ export type RemoveTrackerPeopleResponses = {
              */
             removed: number;
             /**
-             * Number of identifiers not found or already inactive.
+             * Number of people that could not be removed: not found, already inactive, or not a valid identifier.
              */
             notFound: number;
             /**
@@ -146554,7 +154538,7 @@ export type AddTrackerPeopleData = {
          */
         apiKey: string;
         /**
-         * People to add. At least one identifier required per person.
+         * People to add. At least one identifier required per person. Up to 10,000 per call.
          */
         people: Array<{
             /**
@@ -146569,6 +154553,10 @@ export type AddTrackerPeopleData = {
              * The handle in a profile URL — e.g. `williamhgates` in https://www.linkedin.com/in/williamhgates/.
              */
             linkedinSlug?: string | null;
+            /**
+             * The person's unique identifier from their Crunchbase URL — e.g. `bill-gates` in https://www.crunchbase.com/person/bill-gates. The full URL is accepted too. When a LinkedIn identifier is also given, the LinkedIn identifier decides who is tracked.
+             */
+            crunchbaseSlug?: string | null;
         }>;
         /**
          * When provided, generates signals immediately for recent events (funding rounds, news, job postings, social posts) without waiting for the first tracking cycle. Only certain rule types support initial signals.
@@ -146888,6 +154876,317 @@ export type AddTrackerPeopleResponses = {
 
 export type AddTrackerPeopleResponse = AddTrackerPeopleResponses[keyof AddTrackerPeopleResponses];
 
+export type ListTrackerUnresolvedIdentifiersData = {
+    body?: never;
+    path: {
+        /**
+         * The unique ID of the tracker list.
+         */
+        listId: string;
+    };
+    query: {
+        /**
+         * Your Fiber API key
+         */
+        apiKey: string;
+        /**
+         * Pass the nextCursor value from the previous response to fetch the next page. Omit or pass null to start from the beginning.
+         */
+        cursor?: string | null;
+        /**
+         * Number of results per page.
+         */
+        pageSize?: number;
+    };
+    url: '/v1/tracker/person-lists/{listId}/unresolved-identifiers';
+};
+
+export type ListTrackerUnresolvedIdentifiersErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        /**
+         * The error message.
+         */
+        message: string;
+        /**
+         * Present on 402 responses. Contains a link to get more credits.
+         */
+        outOfCreditsAlert?: {
+            /**
+             * URL to top up credits or restart billing cycle to get fresh credits.
+             */
+            getMoreCreditsUrl: string;
+            /**
+             * Human-readable credits warning.
+             */
+            message: string;
+            /**
+             * Number of credits remaining in the current billing period.
+             */
+            availableCredits: number;
+        } | null;
+        [key: string]: unknown | string | {
+            /**
+             * URL to top up credits or restart billing cycle to get fresh credits.
+             */
+            getMoreCreditsUrl: string;
+            /**
+             * Human-readable credits warning.
+             */
+            message: string;
+            /**
+             * Number of credits remaining in the current billing period.
+             */
+            availableCredits: number;
+        } | null | undefined;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    422: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    429: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    500: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    503: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+};
+
+export type ListTrackerUnresolvedIdentifiersError = ListTrackerUnresolvedIdentifiersErrors[keyof ListTrackerUnresolvedIdentifiersErrors];
+
+export type ListTrackerUnresolvedIdentifiersResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        output: {
+            /**
+             * Identifiers that could not be resolved to a profile and are NOT counted in personCount — most commonly because the profile does not exist (deleted account or malformed identifier). Use this to reconcile the identifiers you sent against personCount.
+             */
+            unresolvedIdentifiers: Array<{
+                /**
+                 * The LinkedIn vanity slug of the person (extracted from the URL if you provided one), as stored when they were added to the list.
+                 */
+                identifier: string;
+                /**
+                 * Why this identifier failed to resolve. 'profile_not_found' means no profile exists for it — a deleted account or a malformed identifier.
+                 */
+                reason: 'profile_not_found';
+                /**
+                 * When this identifier was last checked for resolution. Null if it was never checked.
+                 */
+                lastCheckedAt?: string | null;
+            }>;
+            /**
+             * Total number of unresolved identifiers on this list, across all pages.
+             */
+            totalUnresolvedCount: number;
+            /**
+             * Number of identifiers still being resolved in the background. They count toward personCount until resolution finishes, at which point they either resolve or move to unresolvedIdentifiers.
+             */
+            pendingIdentifierCount: number;
+            /**
+             * Cursor for fetching the next page. Null when there are no more results.
+             */
+            nextCursor: string | null;
+        };
+        chargeInfo: {
+            method: 'charged-now';
+            creditsCharged: number;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'charging-later';
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'charged-for-async-process';
+            creditsCharged: number;
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'free';
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'credits-refunded';
+            creditsRefunded: number;
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        };
+        /**
+         * Warnings about extraneous fields in request
+         */
+        warnings?: Array<{
+            /**
+             * Full path to extraneous field (e.g., 'searchParams.ExtraField')
+             */
+            field: string;
+            /**
+             * Warning message
+             */
+            message: string;
+        }> | null;
+        /**
+         * Tips, recommendations, and suggestions for using this API effectively.
+         */
+        advice?: Array<string> | null;
+    };
+};
+
+export type ListTrackerUnresolvedIdentifiersResponse = ListTrackerUnresolvedIdentifiersResponses[keyof ListTrackerUnresolvedIdentifiersResponses];
+
 export type GetTrackerOverviewData = {
     body?: never;
     path?: never;
@@ -147061,6 +155360,49 @@ export type GetTrackerOverviewResponses = {
                  */
                 estimatedMonthlyCredits: number;
             };
+            /**
+             * Your organization's limits on tracked companies and people, with current usage. Change them with POST /v1/tracker/entity-limit.
+             */
+            entityLimits?: {
+                /**
+                 * Limit and usage for tracked companies.
+                 */
+                companies: {
+                    /**
+                     * The most that can be tracked across your active lists. Null when there is no limit.
+                     */
+                    limit?: number | null;
+                    /**
+                     * Currently tracked in active lists. Entities in paused lists are not counted until the list is resumed.
+                     */
+                    tracked: number;
+                    /**
+                     * How many more can be added before the limit is reached. Null when there is no limit.
+                     */
+                    remaining?: number | null;
+                };
+                /**
+                 * Limit and usage for tracked people.
+                 */
+                people: {
+                    /**
+                     * The most that can be tracked across your active lists. Null when there is no limit.
+                     */
+                    limit?: number | null;
+                    /**
+                     * Currently tracked in active lists. Entities in paused lists are not counted until the list is resumed.
+                     */
+                    tracked: number;
+                    /**
+                     * How many more can be added before the limit is reached. Null when there is no limit.
+                     */
+                    remaining?: number | null;
+                };
+                /**
+                 * Credits it would cost to refresh every list once if both limits were full, at the highest per-entity rate your lists can be billed at for that volume. Null unless both limits are set.
+                 */
+                estimatedCreditsPerRefreshAtLimits?: number | null;
+            } | null;
             /**
              * All non-archived company tracker lists with refresh estimates. May include inactive lists.
              */
@@ -147765,6 +156107,325 @@ export type GetTrackerPricingTiersResponses = {
 
 export type GetTrackerPricingTiersResponse = GetTrackerPricingTiersResponses[keyof GetTrackerPricingTiersResponses];
 
+export type UpdateTrackerEntityLimitData = {
+    body: {
+        /**
+         * Your Fiber API key
+         */
+        apiKey: string;
+        /**
+         * Which limit to change: the one on tracked companies or the one on tracked people.
+         */
+        entityType: 'company' | 'person';
+        /**
+         * set: pin an absolute limit. increase/decrease: adjust the current limit by count. remove: remove the limit. increase and decrease have no effect when there is no limit; use set to establish one first.
+         */
+        operation: 'set' | 'increase' | 'decrease' | 'remove';
+        /**
+         * Number of companies or people. Required for set (zero or greater), increase and decrease (greater than zero); omit it for remove.
+         */
+        count?: number | null;
+    };
+    path?: never;
+    query?: never;
+    url: '/v1/tracker/entity-limit';
+};
+
+export type UpdateTrackerEntityLimitErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        /**
+         * The error message.
+         */
+        message: string;
+        /**
+         * Present on 402 responses. Contains a link to get more credits.
+         */
+        outOfCreditsAlert?: {
+            /**
+             * URL to top up credits or restart billing cycle to get fresh credits.
+             */
+            getMoreCreditsUrl: string;
+            /**
+             * Human-readable credits warning.
+             */
+            message: string;
+            /**
+             * Number of credits remaining in the current billing period.
+             */
+            availableCredits: number;
+        } | null;
+        [key: string]: unknown | string | {
+            /**
+             * URL to top up credits or restart billing cycle to get fresh credits.
+             */
+            getMoreCreditsUrl: string;
+            /**
+             * Human-readable credits warning.
+             */
+            message: string;
+            /**
+             * Number of credits remaining in the current billing period.
+             */
+            availableCredits: number;
+        } | null | undefined;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    422: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    429: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    500: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    503: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+};
+
+export type UpdateTrackerEntityLimitError = UpdateTrackerEntityLimitErrors[keyof UpdateTrackerEntityLimitErrors];
+
+export type UpdateTrackerEntityLimitResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        output: {
+            /**
+             * Limit and usage for tracked companies.
+             */
+            companies: {
+                /**
+                 * The most that can be tracked across your active lists. Null when there is no limit.
+                 */
+                limit?: number | null;
+                /**
+                 * Currently tracked in active lists. Entities in paused lists are not counted until the list is resumed.
+                 */
+                tracked: number;
+                /**
+                 * How many more can be added before the limit is reached. Null when there is no limit.
+                 */
+                remaining?: number | null;
+            };
+            /**
+             * Limit and usage for tracked people.
+             */
+            people: {
+                /**
+                 * The most that can be tracked across your active lists. Null when there is no limit.
+                 */
+                limit?: number | null;
+                /**
+                 * Currently tracked in active lists. Entities in paused lists are not counted until the list is resumed.
+                 */
+                tracked: number;
+                /**
+                 * How many more can be added before the limit is reached. Null when there is no limit.
+                 */
+                remaining?: number | null;
+            };
+            /**
+             * Credits it would cost to refresh every list once if both limits were full, at the highest per-entity rate your lists can be billed at for that volume. Null unless both limits are set.
+             */
+            estimatedCreditsPerRefreshAtLimits?: number | null;
+        };
+        chargeInfo: {
+            method: 'charged-now';
+            creditsCharged: number;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'charging-later';
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'charged-for-async-process';
+            creditsCharged: number;
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'free';
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'credits-refunded';
+            creditsRefunded: number;
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        };
+        /**
+         * Warnings about extraneous fields in request
+         */
+        warnings?: Array<{
+            /**
+             * Full path to extraneous field (e.g., 'searchParams.ExtraField')
+             */
+            field: string;
+            /**
+             * Warning message
+             */
+            message: string;
+        }> | null;
+        /**
+         * Tips, recommendations, and suggestions for using this API effectively.
+         */
+        advice?: Array<string> | null;
+    };
+};
+
+export type UpdateTrackerEntityLimitResponse = UpdateTrackerEntityLimitResponses[keyof UpdateTrackerEntityLimitResponses];
+
 export type FireTrackerDummyData = {
     body?: never;
     path: {
@@ -148094,6 +156755,8 @@ export type PreviewTrackerSignalData = {
         } & JobPostingWithKeyword) | ({
             type: 'job_posting_in_function';
         } & JobPostingInFunction) | ({
+            type: 'job_posting_closed';
+        } & JobPostingClosed) | ({
             type: 'news_with_keyword';
         } & NewsWithKeyword) | ({
             type: 'company_news';
@@ -156642,6 +165305,3792 @@ export type RedditSearchResponses = {
 
 export type RedditSearchResponse = RedditSearchResponses[keyof RedditSearchResponses];
 
+export type FacebookProfileData = {
+    body: {
+        /**
+         * Your Fiber API key
+         */
+        apiKey: string;
+        /**
+         * Facebook page or profile URL, e.g. https://www.facebook.com/nasa. Works for business and organization pages.
+         */
+        url: string;
+    };
+    path?: never;
+    query?: never;
+    url: '/v1/facebook/profile';
+};
+
+export type FacebookProfileErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        /**
+         * The error message.
+         */
+        message: string;
+        /**
+         * Present on 402 responses. Contains a link to get more credits.
+         */
+        outOfCreditsAlert?: {
+            /**
+             * URL to top up credits or restart billing cycle to get fresh credits.
+             */
+            getMoreCreditsUrl: string;
+            /**
+             * Human-readable credits warning.
+             */
+            message: string;
+            /**
+             * Number of credits remaining in the current billing period.
+             */
+            availableCredits: number;
+        } | null;
+        [key: string]: unknown | string | {
+            /**
+             * URL to top up credits or restart billing cycle to get fresh credits.
+             */
+            getMoreCreditsUrl: string;
+            /**
+             * Human-readable credits warning.
+             */
+            message: string;
+            /**
+             * Number of credits remaining in the current billing period.
+             */
+            availableCredits: number;
+        } | null | undefined;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    422: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    429: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    500: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    503: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+};
+
+export type FacebookProfileError = FacebookProfileErrors[keyof FacebookProfileErrors];
+
+export type FacebookProfileResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        output: {
+            /**
+             * Unique profile ID.
+             */
+            id: string;
+            /**
+             * Display name of the page or profile.
+             */
+            name: string;
+            /**
+             * Numeric page ID. Pass as `pageId` when fetching this page's posts to make that request faster.
+             */
+            pageId?: string | null;
+            /**
+             * URL of the Facebook page or profile.
+             */
+            url?: string | null;
+            /**
+             * Category the page lists itself under (e.g. 'Coffee shop').
+             */
+            category?: string | null;
+            /**
+             * Number of followers.
+             */
+            followerCount?: number | null;
+            /**
+             * Number of page likes.
+             */
+            likeCount?: number | null;
+            /**
+             * Short intro text from the page.
+             */
+            intro?: string | null;
+            /**
+             * Public contact email listed on the page.
+             */
+            email?: string | null;
+            /**
+             * Public contact phone number listed on the page.
+             */
+            phone?: string | null;
+            /**
+             * Website URL listed on the page.
+             */
+            website?: string | null;
+            /**
+             * Physical address listed on the page.
+             */
+            address?: string | null;
+        };
+        chargeInfo: {
+            method: 'charged-now';
+            creditsCharged: number;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'charging-later';
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'charged-for-async-process';
+            creditsCharged: number;
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'free';
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'credits-refunded';
+            creditsRefunded: number;
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        };
+        /**
+         * Warnings about extraneous fields in request
+         */
+        warnings?: Array<{
+            /**
+             * Full path to extraneous field (e.g., 'searchParams.ExtraField')
+             */
+            field: string;
+            /**
+             * Warning message
+             */
+            message: string;
+        }> | null;
+        /**
+         * Tips, recommendations, and suggestions for using this API effectively.
+         */
+        advice?: Array<string> | null;
+    };
+};
+
+export type FacebookProfileResponse = FacebookProfileResponses[keyof FacebookProfileResponses];
+
+export type FacebookProfilePostsData = {
+    body: {
+        /**
+         * Your Fiber API key
+         */
+        apiKey: string;
+        /**
+         * Facebook page or profile URL.
+         */
+        url: string;
+        /**
+         * Numeric page ID from the profile response. Optional; makes the request faster.
+         */
+        pageId?: string | null;
+        /**
+         * Pagination token from a previous response's `nextPageToken`. Omit for the first page.
+         */
+        nextPageToken?: string | null;
+    };
+    path?: never;
+    query?: never;
+    url: '/v1/facebook/profile/posts';
+};
+
+export type FacebookProfilePostsErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        /**
+         * The error message.
+         */
+        message: string;
+        /**
+         * Present on 402 responses. Contains a link to get more credits.
+         */
+        outOfCreditsAlert?: {
+            /**
+             * URL to top up credits or restart billing cycle to get fresh credits.
+             */
+            getMoreCreditsUrl: string;
+            /**
+             * Human-readable credits warning.
+             */
+            message: string;
+            /**
+             * Number of credits remaining in the current billing period.
+             */
+            availableCredits: number;
+        } | null;
+        [key: string]: unknown | string | {
+            /**
+             * URL to top up credits or restart billing cycle to get fresh credits.
+             */
+            getMoreCreditsUrl: string;
+            /**
+             * Human-readable credits warning.
+             */
+            message: string;
+            /**
+             * Number of credits remaining in the current billing period.
+             */
+            availableCredits: number;
+        } | null | undefined;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    422: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    429: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    500: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    503: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+};
+
+export type FacebookProfilePostsError = FacebookProfilePostsErrors[keyof FacebookProfilePostsErrors];
+
+export type FacebookProfilePostsResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        output: {
+            /**
+             * Posts for this page.
+             */
+            posts: Array<{
+                /**
+                 * Unique post ID.
+                 */
+                id: string;
+                /**
+                 * URL of the post.
+                 */
+                url?: string | null;
+                /**
+                 * Post text or caption.
+                 */
+                text?: string | null;
+                /**
+                 * Author of the post.
+                 */
+                author?: {
+                    /**
+                     * Author's Facebook ID.
+                     */
+                    id?: string | null;
+                    /**
+                     * Author's display name.
+                     */
+                    name?: string | null;
+                    /**
+                     * URL of the author's Facebook profile or page.
+                     */
+                    url?: string | null;
+                } | null;
+                /**
+                 * ISO 8601 timestamp of when the post was published.
+                 */
+                publishedAt?: string | null;
+                /**
+                 * Number of reactions on the post.
+                 */
+                reactionCount?: number | null;
+                /**
+                 * Number of comments on the post.
+                 */
+                commentCount?: number | null;
+                /**
+                 * Number of shares of the post.
+                 */
+                shareCount?: number | null;
+                /**
+                 * Feedback ID of the post. Pass as `feedbackId` when fetching its comments to make that request faster.
+                 */
+                feedbackId?: string | null;
+            }>;
+            /**
+             * Token to retrieve the next page. Pass as `nextPageToken` in the next request. Null if there are no more pages.
+             */
+            nextPageToken?: string | null;
+        };
+        chargeInfo: {
+            method: 'charged-now';
+            creditsCharged: number;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'charging-later';
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'charged-for-async-process';
+            creditsCharged: number;
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'free';
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'credits-refunded';
+            creditsRefunded: number;
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        };
+        /**
+         * Warnings about extraneous fields in request
+         */
+        warnings?: Array<{
+            /**
+             * Full path to extraneous field (e.g., 'searchParams.ExtraField')
+             */
+            field: string;
+            /**
+             * Warning message
+             */
+            message: string;
+        }> | null;
+        /**
+         * Tips, recommendations, and suggestions for using this API effectively.
+         */
+        advice?: Array<string> | null;
+    };
+};
+
+export type FacebookProfilePostsResponse = FacebookProfilePostsResponses[keyof FacebookProfilePostsResponses];
+
+export type FacebookProfileReelsData = {
+    body: {
+        /**
+         * Your Fiber API key
+         */
+        apiKey: string;
+        /**
+         * Facebook page or profile URL.
+         */
+        url: string;
+        /**
+         * Pagination token from a previous response's `nextPageToken`. Omit for the first page.
+         */
+        nextPageToken?: string | null;
+    };
+    path?: never;
+    query?: never;
+    url: '/v1/facebook/profile/reels';
+};
+
+export type FacebookProfileReelsErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        /**
+         * The error message.
+         */
+        message: string;
+        /**
+         * Present on 402 responses. Contains a link to get more credits.
+         */
+        outOfCreditsAlert?: {
+            /**
+             * URL to top up credits or restart billing cycle to get fresh credits.
+             */
+            getMoreCreditsUrl: string;
+            /**
+             * Human-readable credits warning.
+             */
+            message: string;
+            /**
+             * Number of credits remaining in the current billing period.
+             */
+            availableCredits: number;
+        } | null;
+        [key: string]: unknown | string | {
+            /**
+             * URL to top up credits or restart billing cycle to get fresh credits.
+             */
+            getMoreCreditsUrl: string;
+            /**
+             * Human-readable credits warning.
+             */
+            message: string;
+            /**
+             * Number of credits remaining in the current billing period.
+             */
+            availableCredits: number;
+        } | null | undefined;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    422: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    429: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    500: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    503: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+};
+
+export type FacebookProfileReelsError = FacebookProfileReelsErrors[keyof FacebookProfileReelsErrors];
+
+export type FacebookProfileReelsResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        output: {
+            /**
+             * Reels for this page.
+             */
+            reels: Array<{
+                /**
+                 * Unique Reel ID.
+                 */
+                id: string;
+                /**
+                 * URL of the Reel.
+                 */
+                url?: string | null;
+                /**
+                 * Reel description or caption.
+                 */
+                text?: string | null;
+                /**
+                 * Number of plays.
+                 */
+                playCount?: number | null;
+            }>;
+            /**
+             * Token to retrieve the next page. Pass as `nextPageToken` in the next request. Null if there are no more pages.
+             */
+            nextPageToken?: string | null;
+        };
+        chargeInfo: {
+            method: 'charged-now';
+            creditsCharged: number;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'charging-later';
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'charged-for-async-process';
+            creditsCharged: number;
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'free';
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'credits-refunded';
+            creditsRefunded: number;
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        };
+        /**
+         * Warnings about extraneous fields in request
+         */
+        warnings?: Array<{
+            /**
+             * Full path to extraneous field (e.g., 'searchParams.ExtraField')
+             */
+            field: string;
+            /**
+             * Warning message
+             */
+            message: string;
+        }> | null;
+        /**
+         * Tips, recommendations, and suggestions for using this API effectively.
+         */
+        advice?: Array<string> | null;
+    };
+};
+
+export type FacebookProfileReelsResponse = FacebookProfileReelsResponses[keyof FacebookProfileReelsResponses];
+
+export type FacebookProfilePhotosData = {
+    body: {
+        /**
+         * Your Fiber API key
+         */
+        apiKey: string;
+        /**
+         * Facebook page or profile URL.
+         */
+        url: string;
+        /**
+         * Pagination token from a previous response's `nextPageToken`. Omit for the first page.
+         */
+        nextPageToken?: string | null;
+    };
+    path?: never;
+    query?: never;
+    url: '/v1/facebook/profile/photos';
+};
+
+export type FacebookProfilePhotosErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        /**
+         * The error message.
+         */
+        message: string;
+        /**
+         * Present on 402 responses. Contains a link to get more credits.
+         */
+        outOfCreditsAlert?: {
+            /**
+             * URL to top up credits or restart billing cycle to get fresh credits.
+             */
+            getMoreCreditsUrl: string;
+            /**
+             * Human-readable credits warning.
+             */
+            message: string;
+            /**
+             * Number of credits remaining in the current billing period.
+             */
+            availableCredits: number;
+        } | null;
+        [key: string]: unknown | string | {
+            /**
+             * URL to top up credits or restart billing cycle to get fresh credits.
+             */
+            getMoreCreditsUrl: string;
+            /**
+             * Human-readable credits warning.
+             */
+            message: string;
+            /**
+             * Number of credits remaining in the current billing period.
+             */
+            availableCredits: number;
+        } | null | undefined;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    422: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    429: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    500: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    503: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+};
+
+export type FacebookProfilePhotosError = FacebookProfilePhotosErrors[keyof FacebookProfilePhotosErrors];
+
+export type FacebookProfilePhotosResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        output: {
+            /**
+             * Photos for this page.
+             */
+            photos: Array<{
+                /**
+                 * Unique photo ID.
+                 */
+                id: string;
+                /**
+                 * URL of the photo's Facebook page.
+                 */
+                url?: string | null;
+                /**
+                 * Direct URL to the photo image.
+                 */
+                imageUrl?: string | null;
+            }>;
+            /**
+             * Token to retrieve the next page. Pass as `nextPageToken` in the next request. Null if there are no more pages.
+             */
+            nextPageToken?: string | null;
+        };
+        chargeInfo: {
+            method: 'charged-now';
+            creditsCharged: number;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'charging-later';
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'charged-for-async-process';
+            creditsCharged: number;
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'free';
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'credits-refunded';
+            creditsRefunded: number;
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        };
+        /**
+         * Warnings about extraneous fields in request
+         */
+        warnings?: Array<{
+            /**
+             * Full path to extraneous field (e.g., 'searchParams.ExtraField')
+             */
+            field: string;
+            /**
+             * Warning message
+             */
+            message: string;
+        }> | null;
+        /**
+         * Tips, recommendations, and suggestions for using this API effectively.
+         */
+        advice?: Array<string> | null;
+    };
+};
+
+export type FacebookProfilePhotosResponse = FacebookProfilePhotosResponses[keyof FacebookProfilePhotosResponses];
+
+export type FacebookProfileEventsData = {
+    body: {
+        /**
+         * Your Fiber API key
+         */
+        apiKey: string;
+        /**
+         * Facebook page URL.
+         */
+        url: string;
+        /**
+         * Pagination token from a previous response's `nextPageToken`. Omit for the first page.
+         */
+        nextPageToken?: string | null;
+    };
+    path?: never;
+    query?: never;
+    url: '/v1/facebook/profile/events';
+};
+
+export type FacebookProfileEventsErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        /**
+         * The error message.
+         */
+        message: string;
+        /**
+         * Present on 402 responses. Contains a link to get more credits.
+         */
+        outOfCreditsAlert?: {
+            /**
+             * URL to top up credits or restart billing cycle to get fresh credits.
+             */
+            getMoreCreditsUrl: string;
+            /**
+             * Human-readable credits warning.
+             */
+            message: string;
+            /**
+             * Number of credits remaining in the current billing period.
+             */
+            availableCredits: number;
+        } | null;
+        [key: string]: unknown | string | {
+            /**
+             * URL to top up credits or restart billing cycle to get fresh credits.
+             */
+            getMoreCreditsUrl: string;
+            /**
+             * Human-readable credits warning.
+             */
+            message: string;
+            /**
+             * Number of credits remaining in the current billing period.
+             */
+            availableCredits: number;
+        } | null | undefined;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    422: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    429: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    500: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    503: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+};
+
+export type FacebookProfileEventsError = FacebookProfileEventsErrors[keyof FacebookProfileEventsErrors];
+
+export type FacebookProfileEventsResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        output: {
+            /**
+             * Events for this page.
+             */
+            events: Array<{
+                /**
+                 * Unique event ID.
+                 */
+                id: string;
+                /**
+                 * Event name.
+                 */
+                name?: string | null;
+                /**
+                 * URL of the event's Facebook page.
+                 */
+                url?: string | null;
+                /**
+                 * ISO 8601 timestamp of when the event starts.
+                 */
+                startTime?: string | null;
+            }>;
+            /**
+             * Token to retrieve the next page. Pass as `nextPageToken` in the next request. Null if there are no more pages.
+             */
+            nextPageToken?: string | null;
+        };
+        chargeInfo: {
+            method: 'charged-now';
+            creditsCharged: number;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'charging-later';
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'charged-for-async-process';
+            creditsCharged: number;
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'free';
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'credits-refunded';
+            creditsRefunded: number;
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        };
+        /**
+         * Warnings about extraneous fields in request
+         */
+        warnings?: Array<{
+            /**
+             * Full path to extraneous field (e.g., 'searchParams.ExtraField')
+             */
+            field: string;
+            /**
+             * Warning message
+             */
+            message: string;
+        }> | null;
+        /**
+         * Tips, recommendations, and suggestions for using this API effectively.
+         */
+        advice?: Array<string> | null;
+    };
+};
+
+export type FacebookProfileEventsResponse = FacebookProfileEventsResponses[keyof FacebookProfileEventsResponses];
+
+export type FacebookPostDetailsData = {
+    body: {
+        /**
+         * Your Fiber API key
+         */
+        apiKey: string;
+        /**
+         * Facebook post, video, or Reel URL.
+         */
+        url: string;
+    };
+    path?: never;
+    query?: never;
+    url: '/v1/facebook/post/details';
+};
+
+export type FacebookPostDetailsErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        /**
+         * The error message.
+         */
+        message: string;
+        /**
+         * Present on 402 responses. Contains a link to get more credits.
+         */
+        outOfCreditsAlert?: {
+            /**
+             * URL to top up credits or restart billing cycle to get fresh credits.
+             */
+            getMoreCreditsUrl: string;
+            /**
+             * Human-readable credits warning.
+             */
+            message: string;
+            /**
+             * Number of credits remaining in the current billing period.
+             */
+            availableCredits: number;
+        } | null;
+        [key: string]: unknown | string | {
+            /**
+             * URL to top up credits or restart billing cycle to get fresh credits.
+             */
+            getMoreCreditsUrl: string;
+            /**
+             * Human-readable credits warning.
+             */
+            message: string;
+            /**
+             * Number of credits remaining in the current billing period.
+             */
+            availableCredits: number;
+        } | null | undefined;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    422: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    429: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    500: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    503: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+};
+
+export type FacebookPostDetailsError = FacebookPostDetailsErrors[keyof FacebookPostDetailsErrors];
+
+export type FacebookPostDetailsResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        output: {
+            /**
+             * Unique post ID.
+             */
+            id: string;
+            /**
+             * URL of the post.
+             */
+            url?: string | null;
+            /**
+             * Post text or caption.
+             */
+            text?: string | null;
+            /**
+             * Author of the post.
+             */
+            author?: {
+                /**
+                 * Author's Facebook ID.
+                 */
+                id?: string | null;
+                /**
+                 * Author's display name.
+                 */
+                name?: string | null;
+                /**
+                 * URL of the author's Facebook profile or page.
+                 */
+                url?: string | null;
+            } | null;
+            /**
+             * ISO 8601 timestamp of when the post was published.
+             */
+            publishedAt?: string | null;
+            /**
+             * Number of reactions on the post.
+             */
+            reactionCount?: number | null;
+            /**
+             * Number of comments on the post.
+             */
+            commentCount?: number | null;
+            /**
+             * Number of shares of the post.
+             */
+            shareCount?: number | null;
+            /**
+             * Feedback ID of the post. Pass as `feedbackId` when fetching its comments to make that request faster.
+             */
+            feedbackId?: string | null;
+        };
+        chargeInfo: {
+            method: 'charged-now';
+            creditsCharged: number;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'charging-later';
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'charged-for-async-process';
+            creditsCharged: number;
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'free';
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'credits-refunded';
+            creditsRefunded: number;
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        };
+        /**
+         * Warnings about extraneous fields in request
+         */
+        warnings?: Array<{
+            /**
+             * Full path to extraneous field (e.g., 'searchParams.ExtraField')
+             */
+            field: string;
+            /**
+             * Warning message
+             */
+            message: string;
+        }> | null;
+        /**
+         * Tips, recommendations, and suggestions for using this API effectively.
+         */
+        advice?: Array<string> | null;
+    };
+};
+
+export type FacebookPostDetailsResponse = FacebookPostDetailsResponses[keyof FacebookPostDetailsResponses];
+
+export type FacebookPostTranscriptData = {
+    body: {
+        /**
+         * Your Fiber API key
+         */
+        apiKey: string;
+        /**
+         * Facebook post, video, or Reel URL.
+         */
+        url: string;
+    };
+    path?: never;
+    query?: never;
+    url: '/v1/facebook/post/transcript';
+};
+
+export type FacebookPostTranscriptErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        /**
+         * The error message.
+         */
+        message: string;
+        /**
+         * Present on 402 responses. Contains a link to get more credits.
+         */
+        outOfCreditsAlert?: {
+            /**
+             * URL to top up credits or restart billing cycle to get fresh credits.
+             */
+            getMoreCreditsUrl: string;
+            /**
+             * Human-readable credits warning.
+             */
+            message: string;
+            /**
+             * Number of credits remaining in the current billing period.
+             */
+            availableCredits: number;
+        } | null;
+        [key: string]: unknown | string | {
+            /**
+             * URL to top up credits or restart billing cycle to get fresh credits.
+             */
+            getMoreCreditsUrl: string;
+            /**
+             * Human-readable credits warning.
+             */
+            message: string;
+            /**
+             * Number of credits remaining in the current billing period.
+             */
+            availableCredits: number;
+        } | null | undefined;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    422: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    429: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    500: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    503: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+};
+
+export type FacebookPostTranscriptError = FacebookPostTranscriptErrors[keyof FacebookPostTranscriptErrors];
+
+export type FacebookPostTranscriptResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        output: {
+            /**
+             * Full transcript text of the video or Reel.
+             */
+            transcript: string;
+        };
+        chargeInfo: {
+            method: 'charged-now';
+            creditsCharged: number;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'charging-later';
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'charged-for-async-process';
+            creditsCharged: number;
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'free';
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'credits-refunded';
+            creditsRefunded: number;
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        };
+        /**
+         * Warnings about extraneous fields in request
+         */
+        warnings?: Array<{
+            /**
+             * Full path to extraneous field (e.g., 'searchParams.ExtraField')
+             */
+            field: string;
+            /**
+             * Warning message
+             */
+            message: string;
+        }> | null;
+        /**
+         * Tips, recommendations, and suggestions for using this API effectively.
+         */
+        advice?: Array<string> | null;
+    };
+};
+
+export type FacebookPostTranscriptResponse = FacebookPostTranscriptResponses[keyof FacebookPostTranscriptResponses];
+
+export type FacebookPostCommentsData = {
+    body: {
+        /**
+         * Your Fiber API key
+         */
+        apiKey: string;
+        /**
+         * Facebook post, video, or Reel URL.
+         */
+        url: string;
+        /**
+         * Feedback ID of the post, from the post details response. Optional; makes the request much faster.
+         */
+        feedbackId?: string | null;
+        /**
+         * Which comments to return. `top` is Facebook's ranked view, which can hide some comments; `all` returns every comment, and reply tokens from an `all` page return unfiltered replies. Keep the same value across pages.
+         */
+        sort?: 'top' | 'all' | null;
+        /**
+         * Pagination token from a previous response's `nextPageToken`. Omit for the first page.
+         */
+        nextPageToken?: string | null;
+    };
+    path?: never;
+    query?: never;
+    url: '/v1/facebook/post/comments';
+};
+
+export type FacebookPostCommentsErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        /**
+         * The error message.
+         */
+        message: string;
+        /**
+         * Present on 402 responses. Contains a link to get more credits.
+         */
+        outOfCreditsAlert?: {
+            /**
+             * URL to top up credits or restart billing cycle to get fresh credits.
+             */
+            getMoreCreditsUrl: string;
+            /**
+             * Human-readable credits warning.
+             */
+            message: string;
+            /**
+             * Number of credits remaining in the current billing period.
+             */
+            availableCredits: number;
+        } | null;
+        [key: string]: unknown | string | {
+            /**
+             * URL to top up credits or restart billing cycle to get fresh credits.
+             */
+            getMoreCreditsUrl: string;
+            /**
+             * Human-readable credits warning.
+             */
+            message: string;
+            /**
+             * Number of credits remaining in the current billing period.
+             */
+            availableCredits: number;
+        } | null | undefined;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    422: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    429: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    500: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    503: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+};
+
+export type FacebookPostCommentsError = FacebookPostCommentsErrors[keyof FacebookPostCommentsErrors];
+
+export type FacebookPostCommentsResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        output: {
+            /**
+             * Comments for this page.
+             */
+            comments: Array<{
+                /**
+                 * Unique comment ID.
+                 */
+                id: string;
+                /**
+                 * Comment text.
+                 */
+                text?: string | null;
+                /**
+                 * Author of the comment.
+                 */
+                author?: {
+                    /**
+                     * Author's Facebook ID.
+                     */
+                    id?: string | null;
+                    /**
+                     * Author's display name.
+                     */
+                    name?: string | null;
+                    /**
+                     * URL of the author's Facebook profile or page.
+                     */
+                    url?: string | null;
+                } | null;
+                /**
+                 * Number of reactions on the comment.
+                 */
+                reactionCount?: number | null;
+                /**
+                 * Number of replies to the comment.
+                 */
+                replyCount?: number | null;
+                /**
+                 * Feedback ID of the comment. Pass as `feedbackId` (with `expansionToken`) when fetching this comment's replies.
+                 */
+                feedbackId?: string | null;
+                /**
+                 * Expansion token of the comment. Pass as `expansionToken` (with `feedbackId`) when fetching this comment's replies.
+                 */
+                expansionToken?: string | null;
+            }>;
+            /**
+             * Token to retrieve the next page. Pass as `nextPageToken` in the next request. Null if there are no more pages.
+             */
+            nextPageToken?: string | null;
+        };
+        chargeInfo: {
+            method: 'charged-now';
+            creditsCharged: number;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'charging-later';
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'charged-for-async-process';
+            creditsCharged: number;
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'free';
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'credits-refunded';
+            creditsRefunded: number;
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        };
+        /**
+         * Warnings about extraneous fields in request
+         */
+        warnings?: Array<{
+            /**
+             * Full path to extraneous field (e.g., 'searchParams.ExtraField')
+             */
+            field: string;
+            /**
+             * Warning message
+             */
+            message: string;
+        }> | null;
+        /**
+         * Tips, recommendations, and suggestions for using this API effectively.
+         */
+        advice?: Array<string> | null;
+    };
+};
+
+export type FacebookPostCommentsResponse = FacebookPostCommentsResponses[keyof FacebookPostCommentsResponses];
+
+export type FacebookCommentRepliesData = {
+    body: {
+        /**
+         * Your Fiber API key
+         */
+        apiKey: string;
+        /**
+         * Feedback ID of the parent comment, from the post comments response. This is not the comment ID.
+         */
+        feedbackId: string;
+        /**
+         * Expansion token of the parent comment, from the post comments response.
+         */
+        expansionToken: string;
+        /**
+         * Pagination token from a previous response's `nextPageToken`. Omit for the first page.
+         */
+        nextPageToken?: string | null;
+    };
+    path?: never;
+    query?: never;
+    url: '/v1/facebook/post/comment-replies';
+};
+
+export type FacebookCommentRepliesErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        /**
+         * The error message.
+         */
+        message: string;
+        /**
+         * Present on 402 responses. Contains a link to get more credits.
+         */
+        outOfCreditsAlert?: {
+            /**
+             * URL to top up credits or restart billing cycle to get fresh credits.
+             */
+            getMoreCreditsUrl: string;
+            /**
+             * Human-readable credits warning.
+             */
+            message: string;
+            /**
+             * Number of credits remaining in the current billing period.
+             */
+            availableCredits: number;
+        } | null;
+        [key: string]: unknown | string | {
+            /**
+             * URL to top up credits or restart billing cycle to get fresh credits.
+             */
+            getMoreCreditsUrl: string;
+            /**
+             * Human-readable credits warning.
+             */
+            message: string;
+            /**
+             * Number of credits remaining in the current billing period.
+             */
+            availableCredits: number;
+        } | null | undefined;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    422: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    429: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    500: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    503: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+};
+
+export type FacebookCommentRepliesError = FacebookCommentRepliesErrors[keyof FacebookCommentRepliesErrors];
+
+export type FacebookCommentRepliesResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        output: {
+            /**
+             * Replies for this page.
+             */
+            replies: Array<{
+                /**
+                 * Unique comment ID.
+                 */
+                id: string;
+                /**
+                 * Comment text.
+                 */
+                text?: string | null;
+                /**
+                 * Author of the comment.
+                 */
+                author?: {
+                    /**
+                     * Author's Facebook ID.
+                     */
+                    id?: string | null;
+                    /**
+                     * Author's display name.
+                     */
+                    name?: string | null;
+                    /**
+                     * URL of the author's Facebook profile or page.
+                     */
+                    url?: string | null;
+                } | null;
+                /**
+                 * Number of reactions on the comment.
+                 */
+                reactionCount?: number | null;
+                /**
+                 * Number of replies to the comment.
+                 */
+                replyCount?: number | null;
+                /**
+                 * Feedback ID of the comment. Pass as `feedbackId` (with `expansionToken`) when fetching this comment's replies.
+                 */
+                feedbackId?: string | null;
+                /**
+                 * Expansion token of the comment. Pass as `expansionToken` (with `feedbackId`) when fetching this comment's replies.
+                 */
+                expansionToken?: string | null;
+            }>;
+            /**
+             * Token to retrieve the next page. Pass as `nextPageToken` in the next request. Null if there are no more pages.
+             */
+            nextPageToken?: string | null;
+        };
+        chargeInfo: {
+            method: 'charged-now';
+            creditsCharged: number;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'charging-later';
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'charged-for-async-process';
+            creditsCharged: number;
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'free';
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'credits-refunded';
+            creditsRefunded: number;
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        };
+        /**
+         * Warnings about extraneous fields in request
+         */
+        warnings?: Array<{
+            /**
+             * Full path to extraneous field (e.g., 'searchParams.ExtraField')
+             */
+            field: string;
+            /**
+             * Warning message
+             */
+            message: string;
+        }> | null;
+        /**
+         * Tips, recommendations, and suggestions for using this API effectively.
+         */
+        advice?: Array<string> | null;
+    };
+};
+
+export type FacebookCommentRepliesResponse = FacebookCommentRepliesResponses[keyof FacebookCommentRepliesResponses];
+
+export type FacebookGroupDetailsData = {
+    body: {
+        /**
+         * Your Fiber API key
+         */
+        apiKey: string;
+        /**
+         * Public Facebook group URL, e.g. https://www.facebook.com/groups/homemakingtips.
+         */
+        url: string;
+    };
+    path?: never;
+    query?: never;
+    url: '/v1/facebook/group/details';
+};
+
+export type FacebookGroupDetailsErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        /**
+         * The error message.
+         */
+        message: string;
+        /**
+         * Present on 402 responses. Contains a link to get more credits.
+         */
+        outOfCreditsAlert?: {
+            /**
+             * URL to top up credits or restart billing cycle to get fresh credits.
+             */
+            getMoreCreditsUrl: string;
+            /**
+             * Human-readable credits warning.
+             */
+            message: string;
+            /**
+             * Number of credits remaining in the current billing period.
+             */
+            availableCredits: number;
+        } | null;
+        [key: string]: unknown | string | {
+            /**
+             * URL to top up credits or restart billing cycle to get fresh credits.
+             */
+            getMoreCreditsUrl: string;
+            /**
+             * Human-readable credits warning.
+             */
+            message: string;
+            /**
+             * Number of credits remaining in the current billing period.
+             */
+            availableCredits: number;
+        } | null | undefined;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    422: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    429: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    500: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    503: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+};
+
+export type FacebookGroupDetailsError = FacebookGroupDetailsErrors[keyof FacebookGroupDetailsErrors];
+
+export type FacebookGroupDetailsResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        output: {
+            /**
+             * Unique group ID.
+             */
+            id: string;
+            /**
+             * Group name.
+             */
+            name: string;
+            /**
+             * URL of the Facebook group.
+             */
+            url?: string | null;
+            /**
+             * Group description.
+             */
+            description?: string | null;
+            /**
+             * Group privacy (e.g. 'Public' or 'Private').
+             */
+            privacy?: string | null;
+            /**
+             * Number of members.
+             */
+            memberCount?: number | null;
+        };
+        chargeInfo: {
+            method: 'charged-now';
+            creditsCharged: number;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'charging-later';
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'charged-for-async-process';
+            creditsCharged: number;
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'free';
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'credits-refunded';
+            creditsRefunded: number;
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        };
+        /**
+         * Warnings about extraneous fields in request
+         */
+        warnings?: Array<{
+            /**
+             * Full path to extraneous field (e.g., 'searchParams.ExtraField')
+             */
+            field: string;
+            /**
+             * Warning message
+             */
+            message: string;
+        }> | null;
+        /**
+         * Tips, recommendations, and suggestions for using this API effectively.
+         */
+        advice?: Array<string> | null;
+    };
+};
+
+export type FacebookGroupDetailsResponse = FacebookGroupDetailsResponses[keyof FacebookGroupDetailsResponses];
+
+export type FacebookGroupPostsData = {
+    body: {
+        /**
+         * Your Fiber API key
+         */
+        apiKey: string;
+        /**
+         * Public Facebook group URL.
+         */
+        url: string;
+        /**
+         * Numeric group ID from the group details response. Optional; makes the request faster.
+         */
+        groupId?: string | null;
+        /**
+         * How to order the group's posts. Omit for Facebook's default order.
+         */
+        sort?: 'top_posts' | 'recent_activity' | 'chronological' | null;
+        /**
+         * Pagination token from a previous response's `nextPageToken`. Omit for the first page.
+         */
+        nextPageToken?: string | null;
+    };
+    path?: never;
+    query?: never;
+    url: '/v1/facebook/group/posts';
+};
+
+export type FacebookGroupPostsErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        /**
+         * The error message.
+         */
+        message: string;
+        /**
+         * Present on 402 responses. Contains a link to get more credits.
+         */
+        outOfCreditsAlert?: {
+            /**
+             * URL to top up credits or restart billing cycle to get fresh credits.
+             */
+            getMoreCreditsUrl: string;
+            /**
+             * Human-readable credits warning.
+             */
+            message: string;
+            /**
+             * Number of credits remaining in the current billing period.
+             */
+            availableCredits: number;
+        } | null;
+        [key: string]: unknown | string | {
+            /**
+             * URL to top up credits or restart billing cycle to get fresh credits.
+             */
+            getMoreCreditsUrl: string;
+            /**
+             * Human-readable credits warning.
+             */
+            message: string;
+            /**
+             * Number of credits remaining in the current billing period.
+             */
+            availableCredits: number;
+        } | null | undefined;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    422: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    429: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    500: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    503: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+};
+
+export type FacebookGroupPostsError = FacebookGroupPostsErrors[keyof FacebookGroupPostsErrors];
+
+export type FacebookGroupPostsResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        output: {
+            /**
+             * The group's posts for this page.
+             */
+            posts: Array<{
+                /**
+                 * Unique post ID.
+                 */
+                id: string;
+                /**
+                 * URL of the post.
+                 */
+                url?: string | null;
+                /**
+                 * Post text or caption.
+                 */
+                text?: string | null;
+                /**
+                 * Author of the post.
+                 */
+                author?: {
+                    /**
+                     * Author's Facebook ID.
+                     */
+                    id?: string | null;
+                    /**
+                     * Author's display name.
+                     */
+                    name?: string | null;
+                    /**
+                     * URL of the author's Facebook profile or page.
+                     */
+                    url?: string | null;
+                } | null;
+                /**
+                 * ISO 8601 timestamp of when the post was published.
+                 */
+                publishedAt?: string | null;
+                /**
+                 * Number of reactions on the post.
+                 */
+                reactionCount?: number | null;
+                /**
+                 * Number of comments on the post.
+                 */
+                commentCount?: number | null;
+                /**
+                 * Number of shares of the post.
+                 */
+                shareCount?: number | null;
+                /**
+                 * Feedback ID of the post. Pass as `feedbackId` when fetching its comments to make that request faster.
+                 */
+                feedbackId?: string | null;
+            }>;
+            /**
+             * Token to retrieve the next page. Pass as `nextPageToken` in the next request. Null if there are no more pages.
+             */
+            nextPageToken?: string | null;
+        };
+        chargeInfo: {
+            method: 'charged-now';
+            creditsCharged: number;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'charging-later';
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'charged-for-async-process';
+            creditsCharged: number;
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'free';
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'credits-refunded';
+            creditsRefunded: number;
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        };
+        /**
+         * Warnings about extraneous fields in request
+         */
+        warnings?: Array<{
+            /**
+             * Full path to extraneous field (e.g., 'searchParams.ExtraField')
+             */
+            field: string;
+            /**
+             * Warning message
+             */
+            message: string;
+        }> | null;
+        /**
+         * Tips, recommendations, and suggestions for using this API effectively.
+         */
+        advice?: Array<string> | null;
+    };
+};
+
+export type FacebookGroupPostsResponse = FacebookGroupPostsResponses[keyof FacebookGroupPostsResponses];
+
+export type FacebookVideoSearchData = {
+    body: {
+        /**
+         * Your Fiber API key
+         */
+        apiKey: string;
+        /**
+         * Keyword to search public Facebook videos and Reels for.
+         */
+        query: string;
+        /**
+         * Pagination token from a previous response's `nextPageToken`. Omit for the first page.
+         */
+        nextPageToken?: string | null;
+    };
+    path?: never;
+    query?: never;
+    url: '/v1/facebook/search/videos';
+};
+
+export type FacebookVideoSearchErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        /**
+         * The error message.
+         */
+        message: string;
+        /**
+         * Present on 402 responses. Contains a link to get more credits.
+         */
+        outOfCreditsAlert?: {
+            /**
+             * URL to top up credits or restart billing cycle to get fresh credits.
+             */
+            getMoreCreditsUrl: string;
+            /**
+             * Human-readable credits warning.
+             */
+            message: string;
+            /**
+             * Number of credits remaining in the current billing period.
+             */
+            availableCredits: number;
+        } | null;
+        [key: string]: unknown | string | {
+            /**
+             * URL to top up credits or restart billing cycle to get fresh credits.
+             */
+            getMoreCreditsUrl: string;
+            /**
+             * Human-readable credits warning.
+             */
+            message: string;
+            /**
+             * Number of credits remaining in the current billing period.
+             */
+            availableCredits: number;
+        } | null | undefined;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    422: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    429: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    500: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+    /**
+     * Default Response
+     */
+    503: {
+        /**
+         * The error message.
+         */
+        message: string;
+        [key: string]: unknown | string;
+    };
+};
+
+export type FacebookVideoSearchError = FacebookVideoSearchErrors[keyof FacebookVideoSearchErrors];
+
+export type FacebookVideoSearchResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        output: {
+            /**
+             * Matching videos and Reels for this page.
+             */
+            videos: Array<{
+                /**
+                 * Unique video ID.
+                 */
+                id: string;
+                /**
+                 * URL of the video or Reel.
+                 */
+                url?: string | null;
+                /**
+                 * Video title.
+                 */
+                title?: string | null;
+                /**
+                 * Author of the video.
+                 */
+                author?: {
+                    /**
+                     * Author's Facebook ID.
+                     */
+                    id?: string | null;
+                    /**
+                     * Author's display name.
+                     */
+                    name?: string | null;
+                    /**
+                     * URL of the author's Facebook profile or page.
+                     */
+                    url?: string | null;
+                } | null;
+                /**
+                 * Number of views.
+                 */
+                viewCount?: number | null;
+            }>;
+            /**
+             * Token to retrieve the next page. Pass as `nextPageToken` in the next request. Null if there are no more pages.
+             */
+            nextPageToken?: string | null;
+        };
+        chargeInfo: {
+            method: 'charged-now';
+            creditsCharged: number;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'charging-later';
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'charged-for-async-process';
+            creditsCharged: number;
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'free';
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        } | {
+            method: 'credits-refunded';
+            creditsRefunded: number;
+            message: string;
+            /**
+             * Contains a link to get more credits, a warning message, and the remaining credit count.
+             */
+            lowCreditAlert?: {
+                /**
+                 * URL to top up credits or restart billing cycle to get fresh credits.
+                 */
+                getMoreCreditsUrl: string;
+                /**
+                 * Human-readable credits warning.
+                 */
+                message: string;
+                /**
+                 * Number of credits remaining in the current billing period.
+                 */
+                availableCredits: number;
+            } | null;
+        };
+        /**
+         * Warnings about extraneous fields in request
+         */
+        warnings?: Array<{
+            /**
+             * Full path to extraneous field (e.g., 'searchParams.ExtraField')
+             */
+            field: string;
+            /**
+             * Warning message
+             */
+            message: string;
+        }> | null;
+        /**
+         * Tips, recommendations, and suggestions for using this API effectively.
+         */
+        advice?: Array<string> | null;
+    };
+};
+
+export type FacebookVideoSearchResponse = FacebookVideoSearchResponses[keyof FacebookVideoSearchResponses];
+
 export type InstagramProfileData = {
     body: {
         /**
@@ -162488,7 +174937,7 @@ export type TrackerSignalDetectedWebhookPayload = {
              */
             domain?: string | null;
             /**
-             * Crunchbase organization slug of the tracked company (companies) — permalink https://www.crunchbase.com/organization/{slug}. Null or omitted when not known, and always null for person entities.
+             * The tracked company's or person's Crunchbase slug — e.g. `acme-corp` in https://www.crunchbase.com/organization/acme-corp, or `bill-gates` in https://www.crunchbase.com/person/bill-gates. Null or omitted when not known. For people, only set when they were added by their Crunchbase slug.
              */
             crunchbaseSlug?: string | null;
             /**
@@ -162535,7 +174984,7 @@ export type TrackerSignalDetectedWebhookPayload = {
         /**
          * Array of objects describing what changed. Shape depends on signal type.
          */
-        changeData: Array<FundingStageChange | LocationDeltaChange | CompanyLocationChange | FundingRoundChange | JobPostingChange | NewsArticleChange | LinkedInPostChange | ContactUpdateChange | PromotionChange | DemotionChange | RoleTenureChange | CompanyTenureChange | LayoffEventChange | TrackedEmployeeChange | InvestorChange | AcquisitionChange | AcceleratorChange | CertificationChange | DepartmentSizeChange | PersonReactionChange | PersonCommentChange | DepartedFromListChange | ScalarDeltaChange | PersonExperienceChange | TenureChange | NumericDeltaChange | NamedItemChange>;
+        changeData: Array<FundingStageChange | LocationDeltaChange | CompanyLocationChange | FundingRoundChange | JobPostingClosedChange | JobPostingChange | NewsArticleChange | LinkedInPostChange | ContactUpdateChange | PromotionChange | DemotionChange | RoleTenureChange | CompanyTenureChange | LayoffEventChange | TrackedEmployeeChange | InvestorChange | AcquisitionChange | AcceleratorChange | CertificationChange | DepartmentSizeChange | PersonReactionChange | PersonCommentChange | DepartedFromListChange | BaselineCapturedChange | ScalarDeltaChange | PersonExperienceChange | TenureChange | NumericDeltaChange | NamedItemChange>;
         /**
          * URLs providing proof or more information about this signal.
          */
