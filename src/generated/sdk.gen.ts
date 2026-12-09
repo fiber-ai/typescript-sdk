@@ -2221,7 +2221,7 @@ export const standardizeCompanyBulk = <ThrowOnError extends boolean = false>(opt
  * If the person's name, company, or other identifiers are also available, use the Kitchen Sink endpoint instead — it accepts all available signals and produces better matches.
  * To avoid 429 errors, space requests evenly (such as 1/60th the rate limit per second) rather than bursting them all at once.
  *
- * Billing: you are charged for one lookup operation per request — a hit bills `emailToLinkedinUrl`, a completed miss that queried providers bills `emailToLinkedinMiss`. Cached not-found results and rejected inputs are not billed.
+ * Billing: you are charged for one lookup operation per request — a hit bills `emailToLinkedinUrl`, a completed miss bills `emailToLinkedinMiss` (including a not-found served from cache). Inputs rejected as invalid or flagged are not billed.
  *
  * <span>⚡ <strong>Rate limit:</strong> 600 requests per 1 minute</span>
  *
