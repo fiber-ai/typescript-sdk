@@ -43456,19 +43456,6 @@ export type CompanySearchResponses = {
                 long_description?: string | null;
                 is_subsidiary?: boolean | null;
                 parent?: string | null;
-                parent_company?: {
-                    linkedin_org_id?: string | null;
-                    linkedin_slug?: string | null;
-                    crunchbase_slug?: string | null;
-                    crunchbase_uuid?: string | null;
-                } | null;
-                acquired_by?: {
-                    acquired_on?: string | null;
-                    price_usd?: number | null;
-                    acquirer_linkedin_org_id?: string | null;
-                    acquirer_linkedin_slug?: string | null;
-                    acquirer_crunchbase_slug?: string | null;
-                } | null;
                 num_funding_rounds?: number | null;
                 funding_rounds?: Array<{
                     round_type?: 'angel' | 'convertible_note' | 'corporate_round' | 'debt_financing' | 'equity_crowdfunding' | 'grant' | 'initial_coin_offering' | 'non_equity_assistance' | 'post_ipo_debt' | 'post_ipo_equity' | 'post_ipo_secondary' | 'pre_seed' | 'private_equity' | 'product_crowdfunding' | 'secondary_market' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j' | 'series_unknown' | 'undisclosed' | null;
@@ -43483,15 +43470,6 @@ export type CompanySearchResponses = {
                     investor_name?: string | null;
                     linkedin_slug?: string | null;
                     investor_types?: Array<string> | null;
-                }> | null;
-                acquisitions?: Array<{
-                    price_usd?: number | null;
-                    acquiree_name?: string | null;
-                    acquisition_date?: string | null;
-                    acquiree_linkedin_org_id?: string | null;
-                    acquiree_linkedin_slug?: string | null;
-                    acquiree_crunchbase_slug?: string | null;
-                    acquiree_crunchbase_uuid?: string | null;
                 }> | null;
                 best_funding_round?: {
                     round_type?: 'angel' | 'convertible_note' | 'corporate_round' | 'debt_financing' | 'equity_crowdfunding' | 'grant' | 'initial_coin_offering' | 'non_equity_assistance' | 'post_ipo_debt' | 'post_ipo_equity' | 'post_ipo_secondary' | 'pre_seed' | 'private_equity' | 'product_crowdfunding' | 'secondary_market' | 'seed' | 'series_a' | 'series_b' | 'series_c' | 'series_d' | 'series_e' | 'series_f' | 'series_g' | 'series_h' | 'series_i' | 'series_j' | 'series_unknown' | 'undisclosed' | null;
@@ -43584,6 +43562,372 @@ export type CompanySearchResponses = {
                     marketing?: Array<string> | null;
                     payment?: Array<string> | null;
                 } | null;
+                /**
+                 * Similar company pages, with each company's details.
+                 */
+                li_similar_pages?: Array<{
+                    /**
+                     * LinkedIn organization ID of the related company. Null when the company was not found.
+                     */
+                    li_org_id?: string | null;
+                    /**
+                     * Company name.
+                     */
+                    name?: string | null;
+                    /**
+                     * LinkedIn company page slug.
+                     */
+                    linkedin_slug?: string | null;
+                    /**
+                     * LinkedIn company page URL.
+                     */
+                    linkedin_url?: string | null;
+                    /**
+                     * Crunchbase slug.
+                     */
+                    crunchbase_slug?: string | null;
+                    /**
+                     * Estimated number of employees.
+                     */
+                    employee_count?: number | null;
+                    /**
+                     * Primary website domain.
+                     */
+                    domain?: string | null;
+                    /**
+                     * Company logo URL.
+                     */
+                    logo_url?: string | null;
+                    /**
+                     * Industry, as listed on LinkedIn.
+                     */
+                    industry?: string | null;
+                    /**
+                     * Where the company is based, e.g. to show its country.
+                     */
+                    location?: {
+                        street_address?: string | null;
+                        street_address_line_2?: string | null;
+                        neighborhood?: string | null;
+                        city?: string | null;
+                        state_name?: string | null;
+                        state_code?: string | null;
+                        county?: string | null;
+                        postal_code?: string | null;
+                        country_code?: string | null;
+                        country_name?: string | null;
+                        coordinates?: {
+                            lat: number;
+                            lon: number;
+                        } | null;
+                        timezone?: string | null;
+                        full_address?: string | null;
+                        formatted_address?: string | null;
+                    } | null;
+                    /**
+                     * The LinkedIn page ID as listed on this company. Can be a legacy negative ID; use `li_org_id` to identify the company.
+                     */
+                    linkedin_page_id: string;
+                }> | null;
+                /**
+                 * Affiliated company pages, with each company's details.
+                 */
+                li_affiliated_pages?: Array<{
+                    /**
+                     * LinkedIn organization ID of the related company. Null when the company was not found.
+                     */
+                    li_org_id?: string | null;
+                    /**
+                     * Company name.
+                     */
+                    name?: string | null;
+                    /**
+                     * LinkedIn company page slug.
+                     */
+                    linkedin_slug?: string | null;
+                    /**
+                     * LinkedIn company page URL.
+                     */
+                    linkedin_url?: string | null;
+                    /**
+                     * Crunchbase slug.
+                     */
+                    crunchbase_slug?: string | null;
+                    /**
+                     * Estimated number of employees.
+                     */
+                    employee_count?: number | null;
+                    /**
+                     * Primary website domain.
+                     */
+                    domain?: string | null;
+                    /**
+                     * Company logo URL.
+                     */
+                    logo_url?: string | null;
+                    /**
+                     * Industry, as listed on LinkedIn.
+                     */
+                    industry?: string | null;
+                    /**
+                     * Where the company is based, e.g. to show its country.
+                     */
+                    location?: {
+                        street_address?: string | null;
+                        street_address_line_2?: string | null;
+                        neighborhood?: string | null;
+                        city?: string | null;
+                        state_name?: string | null;
+                        state_code?: string | null;
+                        county?: string | null;
+                        postal_code?: string | null;
+                        country_code?: string | null;
+                        country_name?: string | null;
+                        coordinates?: {
+                            lat: number;
+                            lon: number;
+                        } | null;
+                        timezone?: string | null;
+                        full_address?: string | null;
+                        formatted_address?: string | null;
+                    } | null;
+                    /**
+                     * The LinkedIn page ID as listed on this company. Can be a legacy negative ID; use `li_org_id` to identify the company.
+                     */
+                    linkedin_page_id: string;
+                }> | null;
+                /**
+                 * Showcase pages of this company, with each page's details.
+                 */
+                li_showcase_pages?: Array<{
+                    /**
+                     * LinkedIn organization ID of the related company. Null when the company was not found.
+                     */
+                    li_org_id?: string | null;
+                    /**
+                     * Company name.
+                     */
+                    name?: string | null;
+                    /**
+                     * LinkedIn company page slug.
+                     */
+                    linkedin_slug?: string | null;
+                    /**
+                     * LinkedIn company page URL.
+                     */
+                    linkedin_url?: string | null;
+                    /**
+                     * Crunchbase slug.
+                     */
+                    crunchbase_slug?: string | null;
+                    /**
+                     * Estimated number of employees.
+                     */
+                    employee_count?: number | null;
+                    /**
+                     * Primary website domain.
+                     */
+                    domain?: string | null;
+                    /**
+                     * Company logo URL.
+                     */
+                    logo_url?: string | null;
+                    /**
+                     * Industry, as listed on LinkedIn.
+                     */
+                    industry?: string | null;
+                    /**
+                     * Where the company is based, e.g. to show its country.
+                     */
+                    location?: {
+                        street_address?: string | null;
+                        street_address_line_2?: string | null;
+                        neighborhood?: string | null;
+                        city?: string | null;
+                        state_name?: string | null;
+                        state_code?: string | null;
+                        county?: string | null;
+                        postal_code?: string | null;
+                        country_code?: string | null;
+                        country_name?: string | null;
+                        coordinates?: {
+                            lat: number;
+                            lon: number;
+                        } | null;
+                        timezone?: string | null;
+                        full_address?: string | null;
+                        formatted_address?: string | null;
+                    } | null;
+                    /**
+                     * The LinkedIn page ID as listed on this company. Can be a legacy negative ID; use `li_org_id` to identify the company.
+                     */
+                    linkedin_page_id: string;
+                }> | null;
+                /**
+                 * Current owner of this company, with its details.
+                 */
+                parent_company?: {
+                    linkedin_org_id?: string | null;
+                    linkedin_slug?: string | null;
+                    crunchbase_slug?: string | null;
+                    crunchbase_uuid?: string | null;
+                    /**
+                     * Company name.
+                     */
+                    name?: string | null;
+                    /**
+                     * LinkedIn company page URL.
+                     */
+                    linkedin_url?: string | null;
+                    /**
+                     * Estimated number of employees.
+                     */
+                    employee_count?: number | null;
+                    /**
+                     * Primary website domain.
+                     */
+                    domain?: string | null;
+                    /**
+                     * Company logo URL.
+                     */
+                    logo_url?: string | null;
+                    /**
+                     * Industry, as listed on LinkedIn.
+                     */
+                    industry?: string | null;
+                    /**
+                     * Where the company is based, e.g. to show its country.
+                     */
+                    location?: {
+                        street_address?: string | null;
+                        street_address_line_2?: string | null;
+                        neighborhood?: string | null;
+                        city?: string | null;
+                        state_name?: string | null;
+                        state_code?: string | null;
+                        county?: string | null;
+                        postal_code?: string | null;
+                        country_code?: string | null;
+                        country_name?: string | null;
+                        coordinates?: {
+                            lat: number;
+                            lon: number;
+                        } | null;
+                        timezone?: string | null;
+                        full_address?: string | null;
+                        formatted_address?: string | null;
+                    } | null;
+                } | null;
+                /**
+                 * Latest deal that bought this company, with the buyer's details.
+                 */
+                acquired_by?: {
+                    acquired_on?: string | null;
+                    price_usd?: number | null;
+                    acquirer_linkedin_org_id?: string | null;
+                    acquirer_linkedin_slug?: string | null;
+                    acquirer_crunchbase_slug?: string | null;
+                    /**
+                     * Company name.
+                     */
+                    acquirer_name?: string | null;
+                    /**
+                     * LinkedIn company page URL.
+                     */
+                    acquirer_linkedin_url?: string | null;
+                    /**
+                     * Estimated number of employees.
+                     */
+                    acquirer_employee_count?: number | null;
+                    /**
+                     * Primary website domain.
+                     */
+                    acquirer_domain?: string | null;
+                    /**
+                     * Company logo URL.
+                     */
+                    acquirer_logo_url?: string | null;
+                    /**
+                     * Industry, as listed on LinkedIn.
+                     */
+                    acquirer_industry?: string | null;
+                    /**
+                     * Where the company is based, e.g. to show its country.
+                     */
+                    acquirer_location?: {
+                        street_address?: string | null;
+                        street_address_line_2?: string | null;
+                        neighborhood?: string | null;
+                        city?: string | null;
+                        state_name?: string | null;
+                        state_code?: string | null;
+                        county?: string | null;
+                        postal_code?: string | null;
+                        country_code?: string | null;
+                        country_name?: string | null;
+                        coordinates?: {
+                            lat: number;
+                            lon: number;
+                        } | null;
+                        timezone?: string | null;
+                        full_address?: string | null;
+                        formatted_address?: string | null;
+                    } | null;
+                } | null;
+                /**
+                 * Companies this company acquired, with each one's details.
+                 */
+                acquisitions?: Array<{
+                    price_usd?: number | null;
+                    acquiree_name?: string | null;
+                    acquisition_date?: string | null;
+                    acquiree_linkedin_org_id?: string | null;
+                    acquiree_linkedin_slug?: string | null;
+                    acquiree_crunchbase_slug?: string | null;
+                    acquiree_crunchbase_uuid?: string | null;
+                    /**
+                     * LinkedIn company page URL.
+                     */
+                    acquiree_linkedin_url?: string | null;
+                    /**
+                     * Estimated number of employees.
+                     */
+                    acquiree_employee_count?: number | null;
+                    /**
+                     * Primary website domain.
+                     */
+                    acquiree_domain?: string | null;
+                    /**
+                     * Company logo URL.
+                     */
+                    acquiree_logo_url?: string | null;
+                    /**
+                     * Industry, as listed on LinkedIn.
+                     */
+                    acquiree_industry?: string | null;
+                    /**
+                     * Where the company is based, e.g. to show its country.
+                     */
+                    acquiree_location?: {
+                        street_address?: string | null;
+                        street_address_line_2?: string | null;
+                        neighborhood?: string | null;
+                        city?: string | null;
+                        state_name?: string | null;
+                        state_code?: string | null;
+                        county?: string | null;
+                        postal_code?: string | null;
+                        country_code?: string | null;
+                        country_name?: string | null;
+                        coordinates?: {
+                            lat: number;
+                            lon: number;
+                        } | null;
+                        timezone?: string | null;
+                        full_address?: string | null;
+                        formatted_address?: string | null;
+                    } | null;
+                }> | null;
                 /**
                  * The people and job postings that made this company match. Only returned when `includeMatches` is true.
                  */
@@ -69176,6 +69520,14 @@ export type SyncTurboContactEnrichmentResponses = {
                     email: string;
                     type: string;
                     status?: 'valid' | 'risky' | 'unknown' | 'invalid' | null;
+                    /**
+                     * Confidence score ranking deliverability for this email. Higher values indicate higher likelihood of delivery.
+                     */
+                    deliverabilityScore?: number | null;
+                    /**
+                     * Whether the domain accepts email to any address (catch-all). Catch-all domains make individual address verification unreliable — the address may appear valid but not actually be monitored.
+                     */
+                    isCatchAll?: boolean | null;
                 }>;
                 /**
                  * Work emails whose domain does not match the person's current company (or the company you specified). Not included in emails; present only when at least one was found.
@@ -69184,6 +69536,14 @@ export type SyncTurboContactEnrichmentResponses = {
                     email: string;
                     type: string;
                     status?: 'valid' | 'risky' | 'unknown' | 'invalid' | null;
+                    /**
+                     * Confidence score ranking deliverability for this email. Higher values indicate higher likelihood of delivery.
+                     */
+                    deliverabilityScore?: number | null;
+                    /**
+                     * Whether the domain accepts email to any address (catch-all). Catch-all domains make individual address verification unreliable — the address may appear valid but not actually be monitored.
+                     */
+                    isCatchAll?: boolean | null;
                 }>;
                 phoneNumbers: Array<{
                     number: string;
@@ -69860,6 +70220,14 @@ export type SyncQuickContactRevealResponses = {
                      * Email verification result. Only emails with `valid` have passed deliverability verification; `unknown` emails were returned without an affirmative verification and should be treated cautiously for outbound sending.
                      */
                     status?: 'valid' | 'risky' | 'unknown' | 'invalid' | null;
+                    /**
+                     * Confidence score ranking deliverability for this email. Higher values indicate higher likelihood of delivery.
+                     */
+                    deliverabilityScore?: number | null;
+                    /**
+                     * Whether the domain accepts email to any address (catch-all). Catch-all domains make individual address verification unreliable — the address may appear valid but not actually be monitored.
+                     */
+                    isCatchAll?: boolean | null;
                 }>;
                 /**
                  * Work emails whose domain does not match the person's current company (or the company you specified). Not included in emails; present only when at least one was found.
@@ -69871,6 +70239,14 @@ export type SyncQuickContactRevealResponses = {
                      * Email verification result. Only emails with `valid` have passed deliverability verification; `unknown` emails were returned without an affirmative verification and should be treated cautiously for outbound sending.
                      */
                     status?: 'valid' | 'risky' | 'unknown' | 'invalid' | null;
+                    /**
+                     * Confidence score ranking deliverability for this email. Higher values indicate higher likelihood of delivery.
+                     */
+                    deliverabilityScore?: number | null;
+                    /**
+                     * Whether the domain accepts email to any address (catch-all). Catch-all domains make individual address verification unreliable — the address may appear valid but not actually be monitored.
+                     */
+                    isCatchAll?: boolean | null;
                 }>;
                 phoneNumbers: Array<{
                     number: string;
@@ -70501,6 +70877,14 @@ export type SyncBudgetedContactRevealResponses = {
                      * Deliverability of this address. Only `valid` has passed a deliverability check.
                      */
                     status: 'valid' | 'risky' | 'unknown' | 'invalid';
+                    /**
+                     * Confidence score ranking deliverability for this email. Higher values indicate higher likelihood of delivery.
+                     */
+                    deliverabilityScore?: number | null;
+                    /**
+                     * Whether the domain accepts email to any address (catch-all). Catch-all domains make individual address verification unreliable — the address may appear valid but not actually be monitored.
+                     */
+                    isCatchAll?: boolean | null;
                 }>;
                 /**
                  * Work emails whose domain does not match the person's current company (or the company you specified). Not included in emails; present only when at least one was found.
@@ -70515,6 +70899,14 @@ export type SyncBudgetedContactRevealResponses = {
                      * Deliverability of this address. Only `valid` has passed a deliverability check.
                      */
                     status: 'valid' | 'risky' | 'unknown' | 'invalid';
+                    /**
+                     * Confidence score ranking deliverability for this email. Higher values indicate higher likelihood of delivery.
+                     */
+                    deliverabilityScore?: number | null;
+                    /**
+                     * Whether the domain accepts email to any address (catch-all). Catch-all domains make individual address verification unreliable — the address may appear valid but not actually be monitored.
+                     */
+                    isCatchAll?: boolean | null;
                 }>;
                 phoneNumbers: Array<{
                     /**

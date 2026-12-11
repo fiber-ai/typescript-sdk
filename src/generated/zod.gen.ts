@@ -49012,52 +49012,6 @@ export const zCompanySearchResponse = z.object({
                 z.string(),
                 z.null()
             ])),
-            parent_company: z.optional(z.union([
-                z.object({
-                    linkedin_org_id: z.optional(z.union([
-                        z.string(),
-                        z.null()
-                    ])),
-                    linkedin_slug: z.optional(z.union([
-                        z.string(),
-                        z.null()
-                    ])),
-                    crunchbase_slug: z.optional(z.union([
-                        z.string(),
-                        z.null()
-                    ])),
-                    crunchbase_uuid: z.optional(z.union([
-                        z.string(),
-                        z.null()
-                    ]))
-                }),
-                z.null()
-            ])),
-            acquired_by: z.optional(z.union([
-                z.object({
-                    acquired_on: z.optional(z.union([
-                        z.string(),
-                        z.null()
-                    ])),
-                    price_usd: z.optional(z.union([
-                        z.number(),
-                        z.null()
-                    ])),
-                    acquirer_linkedin_org_id: z.optional(z.union([
-                        z.string(),
-                        z.null()
-                    ])),
-                    acquirer_linkedin_slug: z.optional(z.union([
-                        z.string(),
-                        z.null()
-                    ])),
-                    acquirer_crunchbase_slug: z.optional(z.union([
-                        z.string(),
-                        z.null()
-                    ]))
-                }),
-                z.null()
-            ])),
             num_funding_rounds: z.optional(z.union([
                 z.number(),
                 z.null()
@@ -49133,39 +49087,6 @@ export const zCompanySearchResponse = z.object({
                     ])),
                     investor_types: z.optional(z.union([
                         z.array(z.string()),
-                        z.null()
-                    ]))
-                })),
-                z.null()
-            ])),
-            acquisitions: z.optional(z.union([
-                z.array(z.object({
-                    price_usd: z.optional(z.union([
-                        z.number(),
-                        z.null()
-                    ])),
-                    acquiree_name: z.optional(z.union([
-                        z.string(),
-                        z.null()
-                    ])),
-                    acquisition_date: z.optional(z.union([
-                        z.string(),
-                        z.null()
-                    ])),
-                    acquiree_linkedin_org_id: z.optional(z.union([
-                        z.string(),
-                        z.null()
-                    ])),
-                    acquiree_linkedin_slug: z.optional(z.union([
-                        z.string(),
-                        z.null()
-                    ])),
-                    acquiree_crunchbase_slug: z.optional(z.union([
-                        z.string(),
-                        z.null()
-                    ])),
-                    acquiree_crunchbase_uuid: z.optional(z.union([
-                        z.string(),
                         z.null()
                     ]))
                 })),
@@ -49544,6 +49465,663 @@ export const zCompanySearchResponse = z.object({
                         z.null()
                     ]))
                 }),
+                z.null()
+            ])),
+            li_similar_pages: z.optional(z.union([
+                z.array(z.object({
+                    li_org_id: z.optional(z.union([
+                        z.string(),
+                        z.null()
+                    ])),
+                    name: z.optional(z.union([
+                        z.string(),
+                        z.null()
+                    ])),
+                    linkedin_slug: z.optional(z.union([
+                        z.string(),
+                        z.null()
+                    ])),
+                    linkedin_url: z.optional(z.union([
+                        z.string(),
+                        z.null()
+                    ])),
+                    crunchbase_slug: z.optional(z.union([
+                        z.string(),
+                        z.null()
+                    ])),
+                    employee_count: z.optional(z.union([
+                        z.number(),
+                        z.null()
+                    ])),
+                    domain: z.optional(z.union([
+                        z.string(),
+                        z.null()
+                    ])),
+                    logo_url: z.optional(z.union([
+                        z.string(),
+                        z.null()
+                    ])),
+                    industry: z.optional(z.union([
+                        z.string(),
+                        z.null()
+                    ])),
+                    location: z.optional(z.union([
+                        z.object({
+                            street_address: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            street_address_line_2: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            neighborhood: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            city: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            state_name: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            state_code: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            county: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            postal_code: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            country_code: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            country_name: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            coordinates: z.optional(z.union([
+                                z.object({
+                                    lat: z.number(),
+                                    lon: z.number()
+                                }),
+                                z.null()
+                            ])),
+                            timezone: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            full_address: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            formatted_address: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ]))
+                        }),
+                        z.null()
+                    ])),
+                    linkedin_page_id: z.string().min(1)
+                })),
+                z.null()
+            ])),
+            li_affiliated_pages: z.optional(z.union([
+                z.array(z.object({
+                    li_org_id: z.optional(z.union([
+                        z.string(),
+                        z.null()
+                    ])),
+                    name: z.optional(z.union([
+                        z.string(),
+                        z.null()
+                    ])),
+                    linkedin_slug: z.optional(z.union([
+                        z.string(),
+                        z.null()
+                    ])),
+                    linkedin_url: z.optional(z.union([
+                        z.string(),
+                        z.null()
+                    ])),
+                    crunchbase_slug: z.optional(z.union([
+                        z.string(),
+                        z.null()
+                    ])),
+                    employee_count: z.optional(z.union([
+                        z.number(),
+                        z.null()
+                    ])),
+                    domain: z.optional(z.union([
+                        z.string(),
+                        z.null()
+                    ])),
+                    logo_url: z.optional(z.union([
+                        z.string(),
+                        z.null()
+                    ])),
+                    industry: z.optional(z.union([
+                        z.string(),
+                        z.null()
+                    ])),
+                    location: z.optional(z.union([
+                        z.object({
+                            street_address: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            street_address_line_2: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            neighborhood: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            city: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            state_name: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            state_code: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            county: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            postal_code: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            country_code: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            country_name: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            coordinates: z.optional(z.union([
+                                z.object({
+                                    lat: z.number(),
+                                    lon: z.number()
+                                }),
+                                z.null()
+                            ])),
+                            timezone: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            full_address: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            formatted_address: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ]))
+                        }),
+                        z.null()
+                    ])),
+                    linkedin_page_id: z.string().min(1)
+                })),
+                z.null()
+            ])),
+            li_showcase_pages: z.optional(z.union([
+                z.array(z.object({
+                    li_org_id: z.optional(z.union([
+                        z.string(),
+                        z.null()
+                    ])),
+                    name: z.optional(z.union([
+                        z.string(),
+                        z.null()
+                    ])),
+                    linkedin_slug: z.optional(z.union([
+                        z.string(),
+                        z.null()
+                    ])),
+                    linkedin_url: z.optional(z.union([
+                        z.string(),
+                        z.null()
+                    ])),
+                    crunchbase_slug: z.optional(z.union([
+                        z.string(),
+                        z.null()
+                    ])),
+                    employee_count: z.optional(z.union([
+                        z.number(),
+                        z.null()
+                    ])),
+                    domain: z.optional(z.union([
+                        z.string(),
+                        z.null()
+                    ])),
+                    logo_url: z.optional(z.union([
+                        z.string(),
+                        z.null()
+                    ])),
+                    industry: z.optional(z.union([
+                        z.string(),
+                        z.null()
+                    ])),
+                    location: z.optional(z.union([
+                        z.object({
+                            street_address: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            street_address_line_2: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            neighborhood: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            city: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            state_name: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            state_code: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            county: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            postal_code: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            country_code: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            country_name: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            coordinates: z.optional(z.union([
+                                z.object({
+                                    lat: z.number(),
+                                    lon: z.number()
+                                }),
+                                z.null()
+                            ])),
+                            timezone: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            full_address: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            formatted_address: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ]))
+                        }),
+                        z.null()
+                    ])),
+                    linkedin_page_id: z.string().min(1)
+                })),
+                z.null()
+            ])),
+            parent_company: z.optional(z.union([
+                z.object({
+                    linkedin_org_id: z.optional(z.union([
+                        z.string(),
+                        z.null()
+                    ])),
+                    linkedin_slug: z.optional(z.union([
+                        z.string(),
+                        z.null()
+                    ])),
+                    crunchbase_slug: z.optional(z.union([
+                        z.string(),
+                        z.null()
+                    ])),
+                    crunchbase_uuid: z.optional(z.union([
+                        z.string(),
+                        z.null()
+                    ])),
+                    name: z.optional(z.union([
+                        z.string(),
+                        z.null()
+                    ])),
+                    linkedin_url: z.optional(z.union([
+                        z.string(),
+                        z.null()
+                    ])),
+                    employee_count: z.optional(z.union([
+                        z.number(),
+                        z.null()
+                    ])),
+                    domain: z.optional(z.union([
+                        z.string(),
+                        z.null()
+                    ])),
+                    logo_url: z.optional(z.union([
+                        z.string(),
+                        z.null()
+                    ])),
+                    industry: z.optional(z.union([
+                        z.string(),
+                        z.null()
+                    ])),
+                    location: z.optional(z.union([
+                        z.object({
+                            street_address: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            street_address_line_2: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            neighborhood: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            city: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            state_name: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            state_code: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            county: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            postal_code: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            country_code: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            country_name: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            coordinates: z.optional(z.union([
+                                z.object({
+                                    lat: z.number(),
+                                    lon: z.number()
+                                }),
+                                z.null()
+                            ])),
+                            timezone: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            full_address: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            formatted_address: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ]))
+                        }),
+                        z.null()
+                    ]))
+                }),
+                z.null()
+            ])),
+            acquired_by: z.optional(z.union([
+                z.object({
+                    acquired_on: z.optional(z.union([
+                        z.string(),
+                        z.null()
+                    ])),
+                    price_usd: z.optional(z.union([
+                        z.number(),
+                        z.null()
+                    ])),
+                    acquirer_linkedin_org_id: z.optional(z.union([
+                        z.string(),
+                        z.null()
+                    ])),
+                    acquirer_linkedin_slug: z.optional(z.union([
+                        z.string(),
+                        z.null()
+                    ])),
+                    acquirer_crunchbase_slug: z.optional(z.union([
+                        z.string(),
+                        z.null()
+                    ])),
+                    acquirer_name: z.optional(z.union([
+                        z.string(),
+                        z.null()
+                    ])),
+                    acquirer_linkedin_url: z.optional(z.union([
+                        z.string(),
+                        z.null()
+                    ])),
+                    acquirer_employee_count: z.optional(z.union([
+                        z.number(),
+                        z.null()
+                    ])),
+                    acquirer_domain: z.optional(z.union([
+                        z.string(),
+                        z.null()
+                    ])),
+                    acquirer_logo_url: z.optional(z.union([
+                        z.string(),
+                        z.null()
+                    ])),
+                    acquirer_industry: z.optional(z.union([
+                        z.string(),
+                        z.null()
+                    ])),
+                    acquirer_location: z.optional(z.union([
+                        z.object({
+                            street_address: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            street_address_line_2: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            neighborhood: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            city: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            state_name: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            state_code: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            county: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            postal_code: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            country_code: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            country_name: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            coordinates: z.optional(z.union([
+                                z.object({
+                                    lat: z.number(),
+                                    lon: z.number()
+                                }),
+                                z.null()
+                            ])),
+                            timezone: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            full_address: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            formatted_address: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ]))
+                        }),
+                        z.null()
+                    ]))
+                }),
+                z.null()
+            ])),
+            acquisitions: z.optional(z.union([
+                z.array(z.object({
+                    price_usd: z.optional(z.union([
+                        z.number(),
+                        z.null()
+                    ])),
+                    acquiree_name: z.optional(z.union([
+                        z.string(),
+                        z.null()
+                    ])),
+                    acquisition_date: z.optional(z.union([
+                        z.string(),
+                        z.null()
+                    ])),
+                    acquiree_linkedin_org_id: z.optional(z.union([
+                        z.string(),
+                        z.null()
+                    ])),
+                    acquiree_linkedin_slug: z.optional(z.union([
+                        z.string(),
+                        z.null()
+                    ])),
+                    acquiree_crunchbase_slug: z.optional(z.union([
+                        z.string(),
+                        z.null()
+                    ])),
+                    acquiree_crunchbase_uuid: z.optional(z.union([
+                        z.string(),
+                        z.null()
+                    ])),
+                    acquiree_linkedin_url: z.optional(z.union([
+                        z.string(),
+                        z.null()
+                    ])),
+                    acquiree_employee_count: z.optional(z.union([
+                        z.number(),
+                        z.null()
+                    ])),
+                    acquiree_domain: z.optional(z.union([
+                        z.string(),
+                        z.null()
+                    ])),
+                    acquiree_logo_url: z.optional(z.union([
+                        z.string(),
+                        z.null()
+                    ])),
+                    acquiree_industry: z.optional(z.union([
+                        z.string(),
+                        z.null()
+                    ])),
+                    acquiree_location: z.optional(z.union([
+                        z.object({
+                            street_address: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            street_address_line_2: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            neighborhood: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            city: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            state_name: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            state_code: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            county: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            postal_code: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            country_code: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            country_name: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            coordinates: z.optional(z.union([
+                                z.object({
+                                    lat: z.number(),
+                                    lon: z.number()
+                                }),
+                                z.null()
+                            ])),
+                            timezone: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            full_address: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ])),
+                            formatted_address: z.optional(z.union([
+                                z.string(),
+                                z.null()
+                            ]))
+                        }),
+                        z.null()
+                    ]))
+                })),
                 z.null()
             ])),
             matches: z.optional(z.union([
@@ -146491,7 +147069,15 @@ export const zSyncTurboContactEnrichmentResponse = z.object({
                     'risky',
                     'unknown',
                     'invalid'
-                ])))
+                ]))),
+                deliverabilityScore: z.optional(z.union([
+                    z.number().gte(0).lte(100),
+                    z.null()
+                ])),
+                isCatchAll: z.optional(z.union([
+                    z.boolean(),
+                    z.null()
+                ]))
             })),
             unmatchedWorkEmails: z.optional(z.array(z.object({
                 email: z.string(),
@@ -146501,7 +147087,15 @@ export const zSyncTurboContactEnrichmentResponse = z.object({
                     'risky',
                     'unknown',
                     'invalid'
-                ])))
+                ]))),
+                deliverabilityScore: z.optional(z.union([
+                    z.number().gte(0).lte(100),
+                    z.null()
+                ])),
+                isCatchAll: z.optional(z.union([
+                    z.boolean(),
+                    z.null()
+                ]))
             }))),
             phoneNumbers: z.array(z.object({
                 number: z.string(),
@@ -146781,7 +147375,15 @@ export const zSyncQuickContactRevealResponse = z.object({
                     'risky',
                     'unknown',
                     'invalid'
-                ])))
+                ]))),
+                deliverabilityScore: z.optional(z.union([
+                    z.number().gte(0).lte(100),
+                    z.null()
+                ])),
+                isCatchAll: z.optional(z.union([
+                    z.boolean(),
+                    z.null()
+                ]))
             })),
             unmatchedWorkEmails: z.optional(z.array(z.object({
                 email: z.string(),
@@ -146791,7 +147393,15 @@ export const zSyncQuickContactRevealResponse = z.object({
                     'risky',
                     'unknown',
                     'invalid'
-                ])))
+                ]))),
+                deliverabilityScore: z.optional(z.union([
+                    z.number().gte(0).lte(100),
+                    z.null()
+                ])),
+                isCatchAll: z.optional(z.union([
+                    z.boolean(),
+                    z.null()
+                ]))
             }))),
             phoneNumbers: z.array(z.object({
                 number: z.string(),
@@ -147132,7 +147742,15 @@ export const zSyncBudgetedContactRevealResponse = z.object({
                     'risky',
                     'unknown',
                     'invalid'
-                ])
+                ]),
+                deliverabilityScore: z.optional(z.union([
+                    z.number().gte(0).lte(100),
+                    z.null()
+                ])),
+                isCatchAll: z.optional(z.union([
+                    z.boolean(),
+                    z.null()
+                ]))
             })),
             unmatchedWorkEmails: z.optional(z.array(z.object({
                 email: z.string(),
@@ -147142,7 +147760,15 @@ export const zSyncBudgetedContactRevealResponse = z.object({
                     'risky',
                     'unknown',
                     'invalid'
-                ])
+                ]),
+                deliverabilityScore: z.optional(z.union([
+                    z.number().gte(0).lte(100),
+                    z.null()
+                ])),
+                isCatchAll: z.optional(z.union([
+                    z.boolean(),
+                    z.null()
+                ]))
             }))),
             phoneNumbers: z.array(z.object({
                 number: z.string(),
