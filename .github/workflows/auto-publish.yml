@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: true
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   generate:
@@ -22,7 +22,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          token: ${{ secrets.SDK_DEPLOY_PAT }}
+          persist-credentials: false
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -62,14 +62,16 @@ jobs:
 
       - name: Commit and push
         if: steps.diff.outputs.changed == 'true'
+        env:
+          BACKEND_SHA: ${{ github.event.client_payload.sha }}
+          SDK_DEPLOY_PAT: ${{ secrets.SDK_DEPLOY_PAT }}
         run: |
           VERSION=$(node -p "require('./package.json').version")
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -A
-          BACKEND_SHA="${{ github.event.client_payload.sha }}"
           git commit -m "chore: auto-generate SDK v${VERSION}${BACKEND_SHA:+ (backend ${BACKEND_SHA:0:7})}"
-          git push
+          git push "https://x-access-token:${SDK_DEPLOY_PAT}@github.com/${GITHUB_REPOSITORY}.git" HEAD
 
       - name: Summary
         if: steps.diff.outputs.changed == 'true'
